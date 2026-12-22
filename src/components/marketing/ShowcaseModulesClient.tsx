@@ -213,19 +213,17 @@ export function ShowcaseModulesClient() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold transition-all duration-150 ${
-                  isActive
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold transition-all duration-150 ${isActive
                     ? "bg-[#0284C7] text-white shadow-sm dark:bg-[#00C875] dark:text-[#030705]"
                     : "border border-[#CFE4F7] bg-[#F0F7FF] text-[#4A6580] hover:border-[#0284C7] hover:text-[#0C2340] dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:text-[#A3B5AA] dark:hover:border-[#39FF88]/50 dark:hover:text-white"
-                }`}
+                  }`}
               >
                 <span>{cat.label}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold ${
-                    isActive
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold ${isActive
                       ? "bg-white/25 text-white dark:bg-[#030705]/20 dark:text-[#030705]"
                       : "bg-white text-[#0284C7] dark:bg-[#06140D] dark:text-[#A7FFC9]"
-                  }`}
+                    }`}
                 >
                   {counts[cat.id]}
                 </span>

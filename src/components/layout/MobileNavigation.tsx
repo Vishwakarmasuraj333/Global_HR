@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -14,27 +15,30 @@ const MOBILE_GROUPS = [
     id: "product",
     label: "Product",
     links: [
-      { label: "Tour", href: "/tour" },
-      { label: "Showcase", href: "/showcase" },
-      { label: "Enterprise HRMS", href: "/hrms" },
-      { label: "How to use", href: "/how-to-use" },
+      { label: "Platform Tour", href: "/tour", image: "/images/tour-hero.jpg", pos: "object-[72%_45%]" },
+      { label: "Module Showcase", href: "/showcase", image: "/images/showcase-hero.jpg", pos: "object-[50%_38%]" },
+      { label: "Enterprise HRMS", href: "/hrms", image: "/images/powerful-bg.jpg", pos: "object-center" },
+      { label: "How to Use", href: "/how-to-use", image: "/images/at-a-glance-puzzle.jpg", pos: "object-center" },
     ],
   },
   {
     id: "company",
     label: "Company",
     links: [
-      { label: "Who we are", href: "/about-us" },
-      { label: "Partner Program", href: "/partner" },
-      { label: "Shop", href: "/shop" },
-      { label: "Reach us", href: "/contact" },
+      { label: "Who We Are", href: "/about-us", image: "/images/about-hero.jpg", pos: "object-[28%_45%]" },
+      { label: "Partner Program", href: "/partner", image: "/images/about-innovation.jpg", pos: "object-[50%_38%]" },
+      { label: "Shop", href: "/shop", image: "/images/pricing-hero.jpg", pos: "object-[78%_35%]" },
+      { label: "Reach Us", href: "/contact", image: "/images/contact-hero.jpg", pos: "object-[75%_45%]" },
     ],
   },
 ];
 
 export function MobileNavigation() {
   const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState<string | null>("product");
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
+    product: false,
+    company: false,
+  });
   const pathname = usePathname();
 
   useEffect(() => {
@@ -55,6 +59,10 @@ export function MobileNavigation() {
     };
   }, [open]);
 
+  const toggleGroup = (id: string) => {
+    setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
     <div className="lg:hidden">
       <button
@@ -71,16 +79,16 @@ export function MobileNavigation() {
       {open && (
         <>
           <div
-            className="animate-fade-in fixed inset-0 z-50 bg-[#030705]/80 backdrop-blur-sm"
+            className="animate-fade-in fixed inset-0 z-50 bg-[#030705]/70 backdrop-blur-sm"
             onClick={() => setOpen(false)}
             aria-hidden="true"
           />
           <nav
             id="mobile-nav-drawer"
             aria-label="Mobile Navigation"
-            className="animate-drawer-in fixed right-0 top-0 z-50 flex h-dvh w-80 max-w-[86vw] flex-col overflow-hidden bg-gradient-to-b from-[#F4FAFF] via-[#EFF7FF] to-[#E2F1FF] shadow-2xl border-l border-[#CFE4F7] dark:from-[#06140D] dark:via-[#071D12] dark:to-[#030705] dark:border-[#1B3B2B]"
+            className="animate-drawer-in fixed right-0 top-0 z-50 flex h-dvh w-80 max-w-[88vw] flex-col overflow-hidden bg-gradient-to-b from-[#F4FAFF] via-[#EFF7FF] to-[#E2F1FF] shadow-2xl border-l border-[#CFE4F7] dark:from-[#06140D] dark:via-[#071D12] dark:to-[#030705] dark:border-[#1B3B2B]"
           >
-            <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-75" />
+            <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-55" />
             <div className="relative z-10 flex shrink-0 items-center justify-between border-b border-[#CFE4F7] px-5 py-4 dark:border-[#1B3B2B]">
               <Link
                 href="/"
@@ -101,7 +109,7 @@ export function MobileNavigation() {
               </button>
             </div>
 
-            <div className="relative z-10 flex-1 overflow-y-auto px-4 py-4 space-y-1.5">
+            <div className="relative z-10 flex-1 overflow-y-auto px-4 py-4 space-y-2">
               <Link
                 href="/"
                 onClick={() => setOpen(false)}
@@ -132,19 +140,19 @@ export function MobileNavigation() {
                 )}
               </Link>
 
-              {/* Collapsible Dropdown Groups */}
+              {/* Collapsible Dropdown Groups with Crisp Thumbnail Previews */}
               {MOBILE_GROUPS.map((group) => {
-                const isExpanded = expanded === group.id;
+                const isExpanded = Boolean(openGroups[group.id]);
                 return (
                   <div
                     key={group.id}
-                    className="rounded-xl border border-[#CFE4F7] bg-white/80 overflow-hidden dark:border-[#1B3B2B]/80 dark:bg-[#0A1B12]/50"
+                    className="rounded-xl border border-[#CFE4F7] bg-white/95 overflow-hidden shadow-sm dark:border-[#1B3B2B] dark:bg-[#0A1B12]/90"
                   >
                     <button
                       type="button"
-                      onClick={() => setExpanded(isExpanded ? null : group.id)}
+                      onClick={() => toggleGroup(group.id)}
                       aria-expanded={isExpanded}
-                      className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-semibold text-[#0C2340] hover:bg-[#E0F2FE]/60 transition-colors dark:text-white dark:hover:bg-[#0F261A]"
+                      className="flex w-full items-center justify-between px-3.5 py-3 text-sm font-semibold text-[#0C2340] hover:bg-[#E0F2FE]/60 transition-colors dark:text-white dark:hover:bg-[#0F261A]"
                     >
                       <span>{group.label}</span>
                       <ChevronDown
@@ -156,7 +164,7 @@ export function MobileNavigation() {
                       />
                     </button>
                     {isExpanded && (
-                      <ul className="border-t border-[#CFE4F7] px-2 py-1.5 space-y-0.5 dark:border-[#1B3B2B]/60">
+                      <ul className="border-t border-[#CFE4F7] px-2 py-2 space-y-1 dark:border-[#1B3B2B]">
                         {group.links.map((link) => {
                           const active = pathname.startsWith(link.href);
                           return (
@@ -165,13 +173,23 @@ export function MobileNavigation() {
                                 href={link.href}
                                 onClick={() => setOpen(false)}
                                 className={cn(
-                                  "block rounded-lg px-3 py-2 text-[13px] font-medium transition-colors",
+                                  "flex items-center gap-3 rounded-lg p-1.5 text-[13px] font-medium transition-colors",
                                   active
                                     ? "bg-[#E0F2FE] text-[#0369A1] font-semibold dark:bg-[#00C875]/15 dark:text-[#39FF88]"
-                                    : "text-[#4A6580] hover:bg-[#E0F2FE]/60 hover:text-[#0C2340] dark:text-[#A3B5AA] dark:hover:bg-[#0F261A] dark:hover:text-white"
+                                    : "text-[#0C2340] hover:bg-[#F0F7FF] dark:text-[#E6F2EB] dark:hover:bg-[#0F261A]"
                                 )}
                               >
-                                {link.label}
+                                <span className="relative h-9 w-14 shrink-0 overflow-hidden rounded-md border border-[#DCEBFA] bg-[#E8F4FF] dark:border-[#1B3B2B] dark:bg-[#06140D]">
+                                  <Image
+                                    src={link.image}
+                                    alt={link.label}
+                                    fill
+                                    sizes="128px"
+                                    quality={90}
+                                    className={cn("object-cover brightness-105 contrast-105", link.pos)}
+                                  />
+                                </span>
+                                <span className="truncate">{link.label}</span>
                               </Link>
                             </li>
                           );

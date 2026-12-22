@@ -174,8 +174,8 @@ function NavDropdown({
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch
                     role="menuitem"
-                    onClick={onClose}
                     className="group flex items-center gap-3.5 rounded-xl border border-transparent p-2 transition-all duration-200 hover:translate-x-0.5 hover:border-[#BAE6FD] hover:bg-[#F0F7FF] hover:shadow-[0_10px_24px_-12px_rgba(2,132,199,0.3)] dark:hover:border-[#00C875]/45 dark:hover:bg-[#0D2618] dark:hover:shadow-[0_8px_24px_-12px_rgba(0,200,117,0.35)]"
                   >
                     <div className="relative h-16 w-[96px] shrink-0 overflow-hidden rounded-xl border border-[#DCEBFA] bg-[#E8F4FF] shadow-sm ring-1 ring-inset ring-black/5 dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:ring-white/10">
@@ -183,7 +183,8 @@ function NavDropdown({
                         src={item.image}
                         alt={item.label}
                         fill
-                        sizes="96px"
+                        sizes="256px"
+                        quality={90}
                         className={cn(
                           "object-cover brightness-105 contrast-105 transition-transform duration-300 group-hover:scale-110",
                           item.imagePos ?? "object-center"

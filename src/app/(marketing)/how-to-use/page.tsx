@@ -54,6 +54,9 @@ export default function HowToUsePage() {
         title="How to Use Global HR"
         description="Get your organisation up and running in four simple steps."
         accent="charcoal"
+        image="/images/at-a-glance-puzzle.jpg"
+        imageAlt="Hands connecting glowing puzzle pieces representing smooth Global HR onboarding"
+        imageClassName="object-center"
       />
 
       <section className="relative overflow-hidden py-16 bg-gradient-to-b from-[#EFF7FF] via-[#F6FAFF] to-[#E6F2FF] dark:bg-none dark:bg-[#06140D]">

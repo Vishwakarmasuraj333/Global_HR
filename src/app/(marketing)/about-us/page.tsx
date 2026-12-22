@@ -89,15 +89,15 @@ export default function AboutUsPage() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-left opacity-25 dark:opacity-40"
+          className="object-cover object-[20%_center] opacity-85 dark:opacity-60"
         />
 
-        {/* Dual-theme sky-blue / emerald overlay */}
+        {/* Dual-theme sky-blue / emerald directional overlay so smiley shines on left and text pops on right */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E6F3FF]/90 via-[#EFF7FF]/85 to-[#DFF0FF]/95 md:bg-gradient-to-r md:from-[#DFF0FF]/60 md:via-[#EFF7FF]/85 md:to-[#E6F3FF]/95 dark:from-[#030705]/85 dark:via-[#06140D]/70 dark:to-[#030705]/95 dark:md:from-[#030705]/55 dark:md:via-[#062B18]/80 dark:md:to-[#030705]/95"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F0F7FF]/90 via-[#E6F3FF]/75 to-[#DFF0FF]/85 md:bg-gradient-to-r md:from-transparent md:via-[#E6F3FF]/75 md:to-[#F0F7FF] dark:from-[#030705]/90 dark:via-[#06140D]/70 dark:to-[#030705]/85 dark:md:from-transparent dark:md:via-[#062B18]/72 dark:md:to-[#030705]/95"
         />
-        <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-[#39FF88]" />
+        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-60" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1170px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="md:ml-auto md:max-w-lg lg:max-w-xl text-center md:text-left">

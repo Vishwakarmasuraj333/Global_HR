@@ -27,6 +27,9 @@ export default async function ShopPage() {
         title="Software Plans & Licensing"
         description="Start immediately with our free 14-day trial or request a commercial quotation tailored to your organisation."
         accent="dark"
+        image="/images/pricing-hero.jpg"
+        imageAlt="Professional reviewing Global HR software licensing plans"
+        imageClassName="object-[75%_30%]"
       />
 
       <section className="relative overflow-hidden py-16 bg-gradient-to-b from-[#EFF7FF] via-[#F6FAFF] to-[#E6F2FF] dark:bg-none dark:bg-[#06140D]">

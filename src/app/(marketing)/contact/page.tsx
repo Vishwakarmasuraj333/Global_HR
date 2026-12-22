@@ -72,15 +72,15 @@ export default function ContactPage() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-25 dark:opacity-40"
+          className="object-cover object-[76%_45%] opacity-85 dark:opacity-60"
         />
 
-        {/* Dual-theme sky-blue / emerald gradient overlay */}
+        {/* Dual-theme sky-blue / emerald directional overlay so text pops and tablet shines cleanly */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E6F3FF]/90 via-[#EFF7FF]/85 to-[#DFF0FF]/95 md:bg-gradient-to-r md:from-[#E6F3FF]/95 md:via-[#EFF7FF]/80 md:to-[#DFF0FF]/55 dark:from-[#030705]/85 dark:via-[#06140D]/70 dark:to-[#030705]/95 dark:md:from-[#030705]/95 dark:md:via-[#062B18]/80 dark:md:to-[#030705]/50"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F0F7FF]/90 via-[#E6F3FF]/75 to-[#DFF0FF]/85 md:bg-gradient-to-r md:from-[#F0F7FF] md:via-[#E6F3FF]/75 md:to-transparent dark:from-[#030705]/90 dark:via-[#06140D]/70 dark:to-[#030705]/80 dark:md:from-[#030705]/95 dark:md:via-[#062B18]/72 dark:md:to-transparent"
         />
-        <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-[#39FF88]" />
+        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-60" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1170px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-xl text-center md:text-left">

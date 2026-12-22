@@ -60,17 +60,17 @@ export default function ShowcasePage() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[50%_72%] opacity-45 dark:opacity-45"
+          className="object-cover object-[50%_72%] opacity-75 dark:opacity-65"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F0F7FF]/85 via-[#E6F3FF]/70 to-[#DFF0FF]/90 dark:from-[#030705]/85 dark:via-[#06140D]/70 dark:to-[#030705]/95"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_70%_at_50%_46%,rgba(240,247,255,0.92)_0%,rgba(230,243,255,0.62)_55%,rgba(230,243,255,0.16)_100%)] dark:bg-[radial-gradient(ellipse_58%_72%_at_50%_46%,rgba(3,7,5,0.86)_0%,rgba(6,20,13,0.58)_55%,rgba(3,7,5,0.22)_100%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(56,189,248,0.22)_0%,transparent_60%)] dark:bg-[radial-gradient(ellipse_at_50%_40%,rgba(0,200,117,0.22)_0%,transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(56,189,248,0.14)_0%,transparent_60%)] dark:bg-[radial-gradient(ellipse_at_50%_40%,rgba(0,200,117,0.16)_0%,transparent_60%)]"
         />
-        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-70" />
+        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-60" />
 
         <div className="relative z-10 mx-auto max-w-[1170px] px-4 pt-12 pb-32 sm:px-6 sm:pt-12 sm:pb-36 lg:px-8 lg:pt-14 lg:pb-40 text-center">
           <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-[#00C875]/35 dark:bg-[#062B18]/75 dark:text-[#A7FFC9] backdrop-blur-sm">

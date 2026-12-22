@@ -29,6 +29,9 @@ export default async function PartnerPage() {
         title="Partner's Home"
         description="Grow with Global HR as an authorised implementation, advisory, or regional channel partner."
         accent="dark"
+        image="/images/about-innovation.jpg"
+        imageAlt="Executive holding illuminated innovation lightbulb symbolising Global HR partnerships"
+        imageClassName="object-[50%_38%]"
       />
 
       <section className="relative overflow-hidden py-16 bg-gradient-to-b from-[#EFF7FF] via-[#F6FAFF] to-[#E6F2FF] dark:bg-none dark:bg-[#06140D]">

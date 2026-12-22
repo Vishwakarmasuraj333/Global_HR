@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SectionStarfield } from "@/components/three/SectionStarfield";
 
 export function PageHero({
@@ -5,11 +6,17 @@ export function PageHero({
   title,
   description,
   accent = "dark",
+  image,
+  imageAlt,
+  imageClassName = "object-center",
 }: {
   eyebrow?: string;
   title: string;
   description: string;
   accent?: "blue" | "dark" | "charcoal";
+  image?: string;
+  imageAlt?: string;
+  imageClassName?: string;
 }) {
   const darkBg =
     accent === "blue"
@@ -20,21 +27,37 @@ export function PageHero({
 
   return (
     <section
-      className={`relative w-full overflow-hidden bg-gradient-to-br from-[#E6F3FF] via-[#EFF7FF] to-[#DFF0FF] text-[#0C2340] ${darkBg} dark:text-white py-16 sm:py-20 border-b border-[#CFE4F7] dark:border-[#1B3B2B]/80 transition-colors duration-300`}
+      className={`relative w-full overflow-hidden bg-gradient-to-br from-[#E6F3FF] via-[#EFF7FF] to-[#DFF0FF] text-[#0C2340] ${darkBg} dark:text-white py-16 sm:py-24 border-b border-[#CFE4F7] dark:border-[#1B3B2B]/80 transition-colors duration-300`}
     >
+      {image && (
+        <Image
+          src={image}
+          alt={imageAlt ?? title}
+          fill
+          priority
+          sizes="100vw"
+          className={`object-cover ${imageClassName} opacity-70 dark:opacity-55`}
+        />
+      )}
+      {image && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_72%_at_50%_50%,rgba(240,247,255,0.92)_0%,rgba(230,243,255,0.62)_55%,rgba(230,243,255,0.18)_100%)] dark:bg-[radial-gradient(ellipse_58%_72%_at_50%_50%,rgba(3,7,5,0.88)_0%,rgba(6,20,13,0.62)_55%,rgba(3,7,5,0.28)_100%)]"
+        />
+      )}
       {/* Living dual-theme starfield & subtle grid */}
       <SectionStarfield
-        density="rich"
+        density={image ? "subtle" : "rich"}
         showGrid
-        className="text-[#38BDF8] dark:text-[#39FF88]"
+        className={`text-[#38BDF8] dark:text-[#39FF88] ${image ? "opacity-55" : ""}`}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_50%_0%,rgba(56,189,248,0.28)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse_55%_70%_at_50%_0%,rgba(0,200,117,0.22)_0%,transparent_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_50%_0%,rgba(56,189,248,0.20)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse_55%_70%_at_50%_0%,rgba(0,200,117,0.18)_0%,transparent_72%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden dark:block absolute inset-0 film-grain opacity-40"
+        className="pointer-events-none hidden dark:block absolute inset-0 film-grain opacity-30"
       />
 
       <div className="relative z-10 mx-auto max-w-[1170px] px-4 sm:px-6 lg:px-8 text-center">

@@ -1,11 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth/session";
+import { verifySameOriginRequest } from "@/lib/security/csrf";
 
 const ADMIN_PREFIXES = ["/admin"];
 const AUTH_REQUIRED_PREFIXES = ["/dashboard", "/admin", "/hrms"];
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (pathname.startsWith("/api/")) {
+    const csrfError = verifySameOriginRequest(request);
+    if (csrfError) return csrfError;
+    return NextResponse.next();
+  }
 
   const requiresAuth = AUTH_REQUIRED_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix)
@@ -45,5 +52,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/admin/:path*", "/hrms/:path*"],
+  matcher: ["/dashboard/:path*", "/admin/:path*", "/hrms/:path*", "/api/:path*"],
 };

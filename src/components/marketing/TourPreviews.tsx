@@ -28,24 +28,31 @@ import {
 
 function MiniWindowChrome({ title }: { title: string }) {
   return (
-    <div className="flex items-center justify-between border-b border-slate-200 bg-[#F4F6F8] px-3 py-2">
+    <div className="flex items-center justify-between border-b border-[#CFE4F7] bg-[#F4F9FF] px-3 py-2 dark:border-[#1B3B2B] dark:bg-[#06140D]">
       <div className="flex items-center gap-2">
         <Image
-          src="/images/global-hr-logo.png"
+          src="/images/global-hr-logo-light.png"
           alt="Global HR"
-          width={56}
-          height={22}
-          className="h-4 w-auto object-contain"
+          width={64}
+          height={36}
+          className="block dark:hidden h-4 w-auto object-contain"
         />
-        <span className="hidden sm:inline-block h-3 w-px bg-slate-300" />
-        <span className="hidden sm:inline-block text-[10px] font-semibold text-slate-600">
+        <Image
+          src="/images/global-hr-logo-dark.png"
+          alt="Global HR"
+          width={64}
+          height={36}
+          className="hidden dark:block h-4 w-auto object-contain"
+        />
+        <span className="hidden sm:inline-block h-3 w-px bg-[#CFE4F7] dark:bg-[#1B3B2B]" />
+        <span className="hidden sm:inline-block text-[10px] font-semibold text-[#4A6580] dark:text-[#A3B5AA]">
           {title}
         </span>
       </div>
       <div className="flex items-center gap-1.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#E85D2A]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#23A7DF]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#BAE6FD] dark:bg-[#1B3B2B]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8] dark:bg-[#00C875]/60" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#0284C7] dark:bg-[#39FF88]" />
       </div>
     </div>
   );
@@ -77,7 +84,7 @@ export function SmartDashboardPreview() {
             return (
               <div
                 key={t.label}
-                className="group/tile flex flex-col items-center justify-center rounded-sm bg-gradient-to-br from-[#F05A28] to-[#D44115] px-1.5 py-3 text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:brightness-105"
+                className="group/tile flex flex-col items-center justify-center rounded-md border border-[#BAE6FD]/60 bg-gradient-to-br from-[#0284C7] to-[#0EA5E9] dark:border-[#00C875]/35 dark:from-[#062B18] dark:to-[#0A3D22] px-1.5 py-3 text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:brightness-105"
               >
                 <Icon
                   className="h-4 w-4 mb-1 transition-transform duration-200 group-hover/tile:scale-110"

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   BarChart3,
@@ -12,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 
 export type RegisterPathway = "STANDARD" | "VENDOR" | "SUPPORT" | "PARTNER";
 
@@ -180,33 +180,26 @@ export function RegisterShell({
 
   return (
     <div className="w-full max-w-6xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-slate-200/80 bg-white shadow-elevated dark:border-[#334155] dark:bg-[#172338]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-[#CFE4F7] bg-white shadow-[0_24px_64px_-20px_rgba(2,132,199,0.2)] dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:shadow-elevated">
         {/* Left Branding & Benefits Panel */}
-        <aside className="lg:col-span-5 bg-gradient-to-br from-[#0B1F3A] via-[#102B4E] to-[#0B1F3A] p-7 sm:p-9 lg:p-10 text-white flex flex-col justify-between">
+        <aside className="lg:col-span-5 bg-gradient-to-br from-[#0C2340] via-[#0369A1] to-[#0284C7] dark:from-[#030705] dark:via-[#062B18] dark:to-[#06140D] p-7 sm:p-9 lg:p-10 text-white flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#0284C7]/20 dark:border-[#1B3B2B]/80">
           <div>
             <Link
               href="/"
               aria-label="Global HR Home"
-              className="brand-logo-plate inline-flex items-center rounded-xl bg-white px-4 py-2.5 shadow-sm ring-1 ring-slate-200/60 transition-transform duration-200 hover:scale-[1.02]"
+              className="group inline-flex items-center transition-transform duration-200 hover:scale-[1.02]"
             >
-              <Image
-                src="/images/global-hr-logo.png"
-                alt="Global HR"
-                width={132}
-                height={42}
-                className="h-9 w-auto object-contain"
-                priority
-              />
+              <BrandLogo variant="dark" size="md" />
             </Link>
 
-            <span className="mt-7 inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#38BDF8]">
+            <span className="mt-7 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#E0F2FE] dark:border-[#39FF88]/30 dark:bg-[#00C875]/15 dark:text-[#A7FFC9]">
               {meta.eyebrow}
             </span>
 
             <h2 className="mt-4 font-heading text-2xl sm:text-[26px] font-bold leading-snug text-white">
               {meta.heading}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">
+            <p className="mt-3 text-sm leading-relaxed text-sky-100/90 dark:text-slate-300">
               {meta.subheading}
             </p>
 
@@ -215,12 +208,12 @@ export function RegisterShell({
                 const Icon = item.icon;
                 return (
                   <li key={item.title} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#2563EB]/25 text-[#38BDF8] border border-white/10">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 text-[#BAE6FD] border border-white/25 dark:bg-[#00C875]/20 dark:text-[#39FF88] dark:border-[#00C875]/30">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-white">{item.title}</p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-slate-300">
+                      <p className="mt-0.5 text-xs leading-relaxed text-sky-100/85 dark:text-slate-300">
                         {item.text}
                       </p>
                     </div>
@@ -230,24 +223,24 @@ export function RegisterShell({
             </ul>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-white/10">
-            <div className="flex items-start gap-2.5 text-xs text-slate-300">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0D9488] mt-0.5" aria-hidden="true" />
+          <div className="mt-8 pt-6 border-t border-white/20 dark:border-white/10">
+            <div className="flex items-start gap-2.5 text-xs text-sky-50/90 dark:text-slate-300">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7DD3FC] dark:text-[#39FF88] mt-0.5" aria-hidden="true" />
               <p className="leading-relaxed">{meta.trialNote}</p>
             </div>
           </div>
         </aside>
 
         {/* Right Form Panel */}
-        <div className="lg:col-span-7 bg-white p-6 sm:p-9 lg:p-10 dark:bg-[#172338]">
+        <div className="lg:col-span-7 bg-white p-6 sm:p-9 lg:p-10 dark:bg-[#0A1B12]">
           <div className="mb-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] dark:text-[#38BDF8]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7] dark:text-[#39FF88]">
               {meta.eyebrow}
             </p>
-            <h1 className="mt-1 font-heading text-2xl sm:text-3xl font-bold text-[#0B1F3A] dark:text-[#F8FAFC]">
+            <h1 className="mt-1 font-heading text-2xl sm:text-3xl font-bold text-[#0C2340] dark:text-white">
               {title}
             </h1>
-            <p className="mt-1.5 text-sm text-[#64748B] dark:text-[#A7B4C8]">
+            <p className="mt-1.5 text-sm text-[#4A6580] dark:text-[#A3B5AA]">
               {subtitle}
             </p>
           </div>
@@ -268,16 +261,16 @@ export function RegisterShell({
               className={cn(
                 "group card-elevate flex items-start gap-3 rounded-xl border p-4 transition-colors",
                 active
-                  ? "border-[#2563EB] bg-white shadow-sm dark:border-[#38BDF8] dark:bg-[#172338]"
-                  : "border-white/15 bg-[#0B1F3A]/85 text-white hover:border-[#38BDF8]/60 hover:bg-[#102B4E]"
+                  ? "border-[#0284C7] bg-white shadow-sm dark:border-[#39FF88] dark:bg-[#0A1B12]"
+                  : "border-[#CFE4F7] bg-white/85 text-[#0C2340] hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#1B3B2B] dark:bg-[#06140D]/90 dark:text-white dark:hover:border-[#00C875]/70 dark:hover:bg-[#062B18]"
               )}
             >
               <span
                 className={cn(
                   "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
                   active
-                    ? "bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#38BDF8]/15 dark:text-[#38BDF8]"
-                    : "bg-white/10 text-[#38BDF8]"
+                    ? "bg-[#0284C7] text-white dark:bg-[#00C875]/20 dark:text-[#39FF88]"
+                    : "bg-[#E0F2FE] text-[#0284C7] dark:bg-[#00C875]/15 dark:text-[#39FF88]"
                 )}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -286,7 +279,7 @@ export function RegisterShell({
                 <p
                   className={cn(
                     "text-xs font-bold",
-                    active ? "text-[#0B1F3A] dark:text-[#F8FAFC]" : "text-white"
+                    "text-[#0C2340] dark:text-white"
                   )}
                 >
                   {card.label}
@@ -294,7 +287,7 @@ export function RegisterShell({
                 <p
                   className={cn(
                     "mt-0.5 text-[11px] leading-snug",
-                    active ? "text-[#64748B] dark:text-[#A7B4C8]" : "text-slate-300"
+                    "text-[#4A6580] dark:text-[#A3B5AA]"
                   )}
                 >
                   {card.desc}

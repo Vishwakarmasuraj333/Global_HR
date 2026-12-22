@@ -207,7 +207,7 @@ describe("UI & Accessibility Component Rendering", () => {
     const blue = renderToStaticMarkup(
       React.createElement(DeviceMockup, { variant: "blue" })
     );
-    expect(orange).toContain("orange tile dashboard");
+    expect(orange).toContain("operations dashboard");
     expect(blue).toContain("analytics and reporting dashboard");
   });
 });

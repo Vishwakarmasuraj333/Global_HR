@@ -32,23 +32,23 @@ export function Modal({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-[#0B1220]/65 p-4 backdrop-blur-sm"
+      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-[#030705]/78 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
     >
       <div
-        className="animate-modal-in w-full max-w-lg max-h-[90dvh] flex flex-col rounded-xl bg-white shadow-elevated border border-slate-200 overflow-hidden dark:bg-[#172338] dark:border-[#334155]"
+        className="animate-modal-in w-full max-w-lg max-h-[90dvh] flex flex-col rounded-2xl bg-white shadow-[0_28px_80px_-16px_rgba(0,0,0,0.85)] border border-[#D8E5DD] overflow-hidden dark:bg-[#0A1B12] dark:border-[#1B3B2B]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-[#334155]">
-          <h3 className="text-base font-bold text-[#172033] dark:text-[#F8FAFC]">{title}</h3>
+        <div className="flex shrink-0 items-center justify-between border-b border-[#D8E5DD] px-6 py-4 dark:border-[#1B3B2B]">
+          <h3 className="font-heading text-base font-bold text-[#091710] dark:text-white">{title}</h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors dark:text-[#A7B4C8] dark:hover:bg-[#1E293B] dark:hover:text-white"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors dark:text-[#A3B5AA] dark:hover:bg-[#133122] dark:hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>

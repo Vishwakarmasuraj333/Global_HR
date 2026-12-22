@@ -26,8 +26,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <label
             htmlFor={inputId}
             className={cn(
-              "block text-xs font-medium mb-1.5",
-              theme === "dark" ? "text-slate-300" : "text-slate-600"
+              "block text-xs font-semibold mb-1.5",
+              theme === "dark" ? "text-[#A3B5AA]" : "text-[#546B5E] dark:text-[#A3B5AA]"
             )}
           >
             {label}
@@ -40,11 +40,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             type={resolvedType}
             aria-invalid={Boolean(error)}
             className={cn(
-              "w-full h-11 px-3.5 text-sm rounded transition-colors duration-150 focus:outline-none focus:ring-2",
+              "w-full h-11 px-3.5 text-sm rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2",
               isPassword && "pr-11",
               theme === "dark"
-                ? "bg-transparent border border-slate-500 text-white placeholder:text-slate-400 focus:border-brand-blue focus:ring-brand-blue/40"
-                : "bg-white border border-slate-300 text-brand-charcoal placeholder:text-slate-400 focus:border-brand-blue focus:ring-brand-blue/30",
+                ? "bg-[#06140D]/80 border border-[#1B3B2B] text-white placeholder:text-[#6B8777] focus:border-[#00C875] focus:ring-[#00C875]/35"
+                : "bg-white border border-[#D8E5DD] text-[#091710] placeholder:text-slate-400 focus:border-[#00C875] focus:ring-[#00C875]/25 dark:bg-[#06140D] dark:border-[#1B3B2B] dark:text-white dark:placeholder:text-[#6B8777]",
               error && "border-red-500 focus:border-red-500 focus:ring-red-200",
               className
             )}
@@ -58,10 +58,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               aria-pressed={showPassword}
               title={showPassword ? "Hide password" : "Show password"}
               className={cn(
-                "absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue",
+                "absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C875]",
                 theme === "dark"
-                  ? "text-slate-400 hover:bg-white/10 hover:text-white"
-                  : "text-slate-500 hover:bg-slate-100 hover:text-brand-dark"
+                  ? "text-[#A3B5AA] hover:bg-white/10 hover:text-white"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-[#062B18] dark:text-[#A3B5AA] dark:hover:bg-[#133122] dark:hover:text-white"
               )}
             >
               {showPassword ? (
@@ -77,7 +77,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             role="alert"
             className={cn(
               "mt-1 text-xs font-medium",
-              theme === "dark" ? "text-red-400" : "text-red-600"
+              theme === "dark" ? "text-red-400" : "text-red-600 dark:text-red-400"
             )}
           >
             {error}

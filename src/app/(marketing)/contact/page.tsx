@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { SectionStarfield } from "@/components/three/SectionStarfield";
 
 export const metadata: Metadata = {
   title: "Contact Us Today — Reach Global HR",
@@ -63,7 +64,7 @@ export default function ContactPage() {
       {/* 1. HERO BANNER — Matching globalhruk.com/contact tablet & desk theme */}
       <section
         aria-labelledby="contact-hero-heading"
-        className="relative w-full overflow-hidden bg-[#5D5A54] text-white min-h-[420px] sm:min-h-[490px] lg:min-h-[540px] flex items-center"
+        className="relative w-full overflow-hidden bg-[#E6F3FF] text-[#0C2340] dark:bg-[#030705] dark:text-white min-h-[420px] sm:min-h-[490px] lg:min-h-[540px] flex items-center border-b border-[#CFE4F7] dark:border-[#1B3B2B]/60"
       >
         <Image
           src="/images/contact-hero.jpg"
@@ -71,30 +72,31 @@ export default function ContactPage() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-center opacity-25 dark:opacity-40"
         />
 
-        {/* Soft gradient overlay so white headline is crisp and high-contrast */}
+        {/* Dual-theme sky-blue / emerald gradient overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/55 md:bg-gradient-to-r md:from-[#1F2428]/78 md:via-[#2C3136]/52 md:to-black/15"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E6F3FF]/90 via-[#EFF7FF]/85 to-[#DFF0FF]/95 md:bg-gradient-to-r md:from-[#E6F3FF]/95 md:via-[#EFF7FF]/80 md:to-[#DFF0FF]/55 dark:from-[#030705]/85 dark:via-[#06140D]/70 dark:to-[#030705]/95 dark:md:from-[#030705]/95 dark:md:via-[#062B18]/80 dark:md:to-[#030705]/50"
         />
+        <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-[#39FF88]" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1170px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-xl text-center md:text-left">
-            <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-white/95 backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5 text-[#56C2F0]" aria-hidden="true" />
+            <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-[#00C875]/35 dark:bg-[#062B18]/75 dark:text-[#A7FFC9] backdrop-blur-sm">
+              <Sparkles className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#39FF88]" aria-hidden="true" />
               Reach Us
             </span>
 
             <h1
               id="contact-hero-heading"
-              className="animate-hero-up anim-delay-1 mt-4 font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-white leading-[1.15] drop-shadow-sm"
+              className="animate-hero-up anim-delay-1 mt-4 font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#0C2340] dark:text-white leading-[1.15]"
             >
               Contact Us Today
             </h1>
 
-            <p className="animate-hero-up anim-delay-2 mt-3 text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed drop-shadow-sm">
+            <p className="animate-hero-up anim-delay-2 mt-3 text-sm sm:text-base lg:text-lg text-[#4A6580] dark:text-white/90 leading-relaxed">
               Have a question about Global HR, our 14-day free trial, or a
               tailored walkthrough? Send us a message and our specialists will
               get back to you promptly.

@@ -28,13 +28,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       orange:
         "bg-[#F59E0B] text-white hover:bg-[#D98206] shadow-sm focus-visible:ring-[#F59E0B]",
       darkBlue:
-        "bg-[#0B1F3A] text-white hover:bg-[#102B4E] shadow-sm focus-visible:ring-[#2563EB] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]",
+        "bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-sm focus-visible:ring-[#0284C7] dark:bg-[#00C875] dark:text-[#030705] dark:hover:bg-[#39FF88] dark:font-bold dark:focus-visible:ring-[#39FF88]",
       primaryBlue:
-        "bg-[#2563EB] text-white hover:bg-[#1D4ED8] shadow-sm focus-visible:ring-[#2563EB]",
+        "bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-sm font-bold focus-visible:ring-[#0284C7] dark:bg-[#00C875] dark:text-[#030705] dark:hover:bg-[#39FF88] dark:shadow-glow-sm dark:focus-visible:ring-[#39FF88]",
       outline:
-        "border border-slate-300 bg-white text-[#172033] hover:bg-slate-50 dark:border-[#334155] dark:bg-[#172338] dark:text-[#F8FAFC] dark:hover:bg-[#1E293B]",
+        "border border-[#CFE4F7] bg-white text-[#0C2340] hover:bg-[#EFF7FF] dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:text-white dark:hover:bg-[#133122]",
       ghost:
-        "bg-transparent text-[#172033] hover:bg-slate-100 dark:text-[#E2E8F0] dark:hover:bg-[#1E293B]",
+        "bg-transparent text-[#091710] hover:bg-slate-100 dark:text-[#E6F2EB] dark:hover:bg-[#0F261A]",
       danger:
         "bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500",
     };

@@ -15,6 +15,7 @@ import {
 } from "@/components/marketing/TourPreviews";
 import { TourWalkthroughPlayer } from "@/components/marketing/TourWalkthroughPlayer";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { SectionStarfield } from "@/components/three/SectionStarfield";
 
 const AT_A_GLANCE_ITEMS = [
   "Personal details – including diversity, work permits, employment checks etc.",
@@ -35,7 +36,7 @@ export function ToursContent() {
       {/* 1. HERO BANNER — Executive smartphone + orange hex icons matching globalhruk.com/tour */}
       <section
         aria-labelledby="tour-hero-heading"
-        className="relative w-full overflow-hidden bg-[#1D2D3D] text-white min-h-[460px] sm:min-h-[540px] lg:min-h-[620px] flex items-center"
+        className="relative w-full overflow-hidden bg-[#E6F3FF] text-[#0C2340] dark:bg-[#030705] dark:text-white min-h-[460px] sm:min-h-[540px] lg:min-h-[620px] flex items-center border-b border-[#CFE4F7] dark:border-[#1B3B2B]/60"
       >
         <Image
           src="/images/tour-hero.jpg"
@@ -43,35 +44,36 @@ export function ToursContent() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-right"
+          className="object-cover object-[72%_center] opacity-75 dark:opacity-55"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#13202E]/78 via-[#13202E]/62 to-[#13202E]/78 md:bg-gradient-to-r md:from-[#122030]/90 md:via-[#17283A]/68 md:to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F0F7FF]/90 via-[#E6F3FF]/80 to-[#DFF0FF]/85 md:bg-gradient-to-r md:from-[#F0F7FF] md:via-[#E6F3FF]/80 md:to-transparent dark:from-[#030705]/90 dark:via-[#06140D]/75 dark:to-[#030705]/90 dark:md:from-[#030705]/95 dark:md:via-[#062B18]/75 dark:md:to-transparent"
         />
+        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-70" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1140px] px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
           <div className="max-w-xl text-center md:text-left">
-            <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-white/95 backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5 text-[#56C2F0]" aria-hidden="true" />
+            <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-[#00C875]/35 dark:bg-[#062B18]/75 dark:text-[#A7FFC9] backdrop-blur-sm">
+              <Sparkles className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#39FF88]" aria-hidden="true" />
               Interactive Product Tour
             </span>
 
             <h1
               id="tour-hero-heading"
-              className="animate-hero-up anim-delay-1 mt-4 font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-white leading-[1.15] drop-shadow-sm"
+              className="animate-hero-up anim-delay-1 mt-4 font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#0C2340] dark:text-white leading-[1.15] drop-shadow-sm"
             >
               Take a tour of Global HR
             </h1>
 
-            <p className="animate-hero-up anim-delay-2 mt-3.5 text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed drop-shadow-sm">
+            <p className="animate-hero-up anim-delay-2 mt-3.5 text-sm sm:text-base lg:text-lg text-[#4A6580] dark:text-white/90 leading-relaxed">
               Check out our easy to use HR software features for yourself.
             </p>
 
             <div className="animate-hero-up anim-delay-3 mt-7 flex flex-col sm:flex-row items-center md:items-start justify-center md:justify-start gap-3">
               <Link
                 href="/register"
-                className="group inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#087CC1] px-6 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#10243D]"
+                className="group inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#0284C7] px-6 text-sm font-bold text-white shadow-[0_8px_24px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-[#00C875] dark:text-[#030705] dark:shadow-[0_0_28px_-6px_rgba(0,200,117,0.65)] dark:hover:bg-[#39FF88] transition-all duration-200 hover:-translate-y-0.5"
               >
                 Start 14-Day Free Trial
                 <ArrowRight
@@ -81,7 +83,7 @@ export function ToursContent() {
               </Link>
               <Link
                 href="/showcase"
-                className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20"
+                className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-full border border-[#BAE6FD] bg-white/85 px-6 text-sm font-semibold text-[#0C2340] hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-white/30 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5"
               >
                 Explore 40 Modules
               </Link>
@@ -91,18 +93,18 @@ export function ToursContent() {
       </section>
 
       {/* 2. TWO FEATURE PILLARS — Access Anytime Anywhere & It's Flexible */}
-      <section className="w-full bg-white py-10 sm:py-12 border-b border-slate-100">
+      <section className="w-full bg-white py-10 sm:py-12 border-b border-[#CFE4F7] dark:bg-[#030705] dark:border-[#1B3B2B]">
         <div className="mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           <ScrollReveal direction="left">
-            <div className="group h-full flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/50 hover:shadow-card">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-blue-light text-brand-dark transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-brand-dark group-hover:text-white">
+            <div className="group h-full flex items-start gap-4 rounded-2xl border border-[#CFE4F7] bg-[#F6FAFF] p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0284C7]/50 hover:shadow-card dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:hover:border-[#00C875]/50">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0284C7] transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0284C7] group-hover:text-white dark:bg-[#062B18] dark:text-[#39FF88] dark:group-hover:bg-[#00C875] dark:group-hover:text-[#030705]">
                 <Maximize2 className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
               </div>
               <div>
-                <h2 className="font-heading text-base font-bold text-brand-charcoal">
+                <h2 className="font-heading text-base font-bold text-[#0C2340] dark:text-white">
                   Access Anytime Anywhere
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#4A6580] dark:text-[#A3B5AA]">
                   Because Global HR is cloud-based, your employees can access it
                   from almost any device — PCs, laptops, tablets, and smartphones —
                   anywhere in the world.
@@ -112,15 +114,15 @@ export function ToursContent() {
           </ScrollReveal>
 
           <ScrollReveal direction="right" delay={100}>
-            <div className="group h-full flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/50 hover:shadow-card">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-blue-light text-brand-dark transition-all duration-300 group-hover:scale-110 group-hover:rotate-45 group-hover:bg-brand-dark group-hover:text-white">
+            <div className="group h-full flex items-start gap-4 rounded-2xl border border-[#CFE4F7] bg-[#F6FAFF] p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0284C7]/50 hover:shadow-card dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:hover:border-[#00C875]/50">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0284C7] transition-all duration-300 group-hover:scale-110 group-hover:rotate-45 group-hover:bg-[#0284C7] group-hover:text-white dark:bg-[#062B18] dark:text-[#39FF88] dark:group-hover:bg-[#00C875] dark:group-hover:text-[#030705]">
                 <Settings className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
               </div>
               <div>
-                <h2 className="font-heading text-base font-bold text-brand-charcoal">
+                <h2 className="font-heading text-base font-bold text-[#0C2340] dark:text-white">
                   It&apos;s Flexible
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#4A6580] dark:text-[#A3B5AA]">
                   Build and configure a bespoke HR platform that aligns with your
                   exact processes, policies, and approval chains — without needing
                   internal IT support.
@@ -134,7 +136,7 @@ export function ToursContent() {
       {/* 3. INTERACTIVE WALKTHROUGH BAND (replaces unavailable YouTube video) */}
       <section
         aria-label="Interactive Product Walkthrough"
-        className="w-full bg-[#DCE1E6] py-12 sm:py-16"
+        className="w-full bg-gradient-to-b from-[#E6F3FF] to-[#EFF7FF] dark:bg-none dark:bg-[#06140D] py-12 sm:py-16"
       >
         <ScrollReveal direction="zoom" className="mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-8">
           <TourWalkthroughPlayer />
@@ -144,28 +146,28 @@ export function ToursContent() {
       {/* 4. WHITE BAND — Save time, work smarter */}
       <section
         aria-labelledby="tour-smart-heading"
-        className="w-full bg-white text-brand-charcoal py-14 sm:py-16 lg:py-20"
+        className="w-full bg-white text-[#0C2340] dark:bg-[#030705] dark:text-white py-14 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
           <ScrollReveal direction="left" className="lg:col-span-6 space-y-4">
             <h2
               id="tour-smart-heading"
-              className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-brand-charcoal"
+              className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#0C2340] dark:text-white"
             >
               Save time, work smarter
             </h2>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[#4A6580] dark:text-[#A3B5AA]">
               There is little point in having to struggle to learn a new HR
               system. We believe in more than that — an intuitive interface you
               actually love to use for daily HR tasks, reducing training time
               across your whole team.
             </p>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[#4A6580] dark:text-[#A3B5AA]">
               Easily record personal details, monitor attendance, approve leave,
               schedule shifts, and review documents from one clean hub designed
               around real HR workflows.
             </p>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[#4A6580] dark:text-[#A3B5AA]">
               Automated prompts and role-based dashboards keep everyone aligned
               and save HR managers hours every single week.
             </p>
@@ -176,10 +178,10 @@ export function ToursContent() {
         </div>
       </section>
 
-      {/* 5. ORANGE BAND (#EC622A) — Manage Absence/Holiday the Easy Way */}
+      {/* 5. ACCENT BAND — Manage Absence/Holiday the Easy Way */}
       <section
         aria-labelledby="tour-absence-heading"
-        className="w-full bg-[#EC622A] text-white py-14 sm:py-16 lg:py-20"
+        className="w-full bg-gradient-to-br from-[#0284C7] via-[#0369A1] to-[#0C4A6E] text-white py-14 sm:py-16 lg:py-20 border-y border-[#0284C7]/30 dark:from-[#062B18] dark:via-[#06140D] dark:to-[#030705] dark:border-[#1B3B2B]"
       >
         <div className="mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
           <ScrollReveal direction="left" delay={100} className="order-2 lg:order-1 lg:col-span-6">
@@ -211,13 +213,13 @@ export function ToursContent() {
       </section>
 
       {/* 6. CALLOUT STRIP — Is Global HR right for your Organisation? Buy it now. */}
-      <div className="w-full border-y border-slate-200 bg-[#F2F5F8] py-5 px-4 text-center">
+      <div className="w-full border-y border-[#CFE4F7] bg-[#E8F3FF] py-5 px-4 text-center dark:border-[#1B3B2B] dark:bg-[#06140D]">
         <Link
           href="/pricing-plan"
-          className="group inline-flex flex-wrap items-center justify-center gap-2 font-heading text-sm sm:text-base font-bold text-brand-dark hover:text-[#087CC1] transition-colors"
+          className="group inline-flex flex-wrap items-center justify-center gap-2 font-heading text-sm sm:text-base font-bold text-[#0C2340] hover:text-[#0284C7] dark:text-white dark:hover:text-[#39FF88] transition-colors"
         >
           <span>Is Global HR right for your Organisation?</span>
-          <span className="inline-flex items-center gap-1 underline decoration-brand-blue/60 underline-offset-4 group-hover:decoration-[#087CC1]">
+          <span className="inline-flex items-center gap-1 underline decoration-[#0284C7]/60 underline-offset-4 group-hover:decoration-[#0284C7] dark:decoration-[#39FF88]/60 dark:group-hover:decoration-[#39FF88]">
             Buy it now
             <ArrowRight
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
@@ -227,10 +229,10 @@ export function ToursContent() {
         </Link>
       </div>
 
-      {/* 7. BRIGHT BLUE BAND (#23A7DF) — Streamline performance reviews */}
+      {/* 7. ACCENT BAND — Streamline performance reviews */}
       <section
         aria-labelledby="tour-performance-heading"
-        className="w-full bg-[#23A7DF] text-white py-14 sm:py-16 lg:py-20"
+        className="w-full bg-gradient-to-br from-[#0C4A6E] via-[#0369A1] to-[#0284C7] text-white py-14 sm:py-16 lg:py-20 border-y border-[#0284C7]/30 dark:from-[#06140D] dark:via-[#062B18] dark:to-[#0A3A21] dark:border-[#1B3B2B]"
       >
         <div className="mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
           <ScrollReveal direction="left" className="lg:col-span-6 space-y-4">
@@ -268,7 +270,7 @@ export function ToursContent() {
       {/* 8. WHITE BAND — Make time tracking a breeze */}
       <section
         aria-labelledby="tour-time-heading"
-        className="w-full bg-white text-brand-charcoal py-14 sm:py-16 lg:py-20"
+        className="w-full bg-white text-[#0C2340] dark:bg-[#030705] dark:text-white py-14 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
           <ScrollReveal direction="left" delay={100} className="order-2 lg:order-1 lg:col-span-6">
@@ -277,16 +279,16 @@ export function ToursContent() {
           <ScrollReveal direction="right" className="order-1 lg:order-2 lg:col-span-6 space-y-4">
             <h2
               id="tour-time-heading"
-              className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-brand-charcoal"
+              className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#0C2340] dark:text-white"
             >
               Make time tracking a breeze
             </h2>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[#4A6580] dark:text-[#A3B5AA]">
               For many organisations, timesheets are an essential business tool,
               helping to inform resourcing and drive billing. However, they can
               take up way too much of everyone&apos;s time.
             </p>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[#4A6580] dark:text-[#A3B5AA]">
               Global HR&apos;s integrated Time module helps streamline every
               aspect of time recording, from set-up and distribution of
               timesheets to authorisation and reporting.
@@ -294,7 +296,7 @@ export function ToursContent() {
             <div className="pt-2">
               <Link
                 href="/register"
-                className="group inline-flex h-10 items-center gap-2 rounded-full bg-[#087CC1] px-5 text-xs sm:text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#10243D]"
+                className="group inline-flex h-10 items-center gap-2 rounded-full bg-[#0284C7] px-5 text-xs sm:text-sm font-bold text-white shadow-[0_8px_20px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-[#00C875] dark:text-[#030705] dark:hover:bg-[#39FF88] transition-all duration-200 hover:-translate-y-0.5"
               >
                 Try Time Module Free
                 <ArrowRight
@@ -307,10 +309,10 @@ export function ToursContent() {
         </div>
       </section>
 
-      {/* 9. EMERALD GREEN BAND (#22B573) — Improve Recruitment */}
+      {/* 9. ACCENT BAND — Improve Recruitment */}
       <section
         aria-labelledby="tour-recruitment-heading"
-        className="w-full bg-[#22B573] text-white py-14 sm:py-16 lg:py-20"
+        className="w-full bg-gradient-to-br from-[#0284C7] via-[#0369A1] to-[#0C4A6E] text-white py-14 sm:py-16 lg:py-20 border-y border-[#0284C7]/30 dark:from-[#030705] dark:via-[#062B18] dark:to-[#07331D] dark:border-[#1B3B2B]"
       >
         <div className="mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
           <ScrollReveal direction="left" className="lg:col-span-6 space-y-4">
@@ -340,11 +342,11 @@ export function ToursContent() {
       {/* 10. WHITE BAND — At a glance (golden puzzle hands medallion matching screenshot) */}
       <section
         aria-labelledby="tour-glance-heading"
-        className="w-full bg-white text-brand-charcoal py-14 sm:py-16 lg:py-20"
+        className="w-full bg-gradient-to-b from-[#EFF7FF] to-white text-[#0C2340] dark:bg-none dark:bg-[#030705] dark:text-white py-14 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 lg:items-center">
           <ScrollReveal direction="zoom" className="lg:col-span-5 flex justify-center">
-            <div className="group relative w-64 h-64 sm:w-80 sm:h-80 md:w-[360px] md:h-[360px] lg:w-[410px] lg:h-[410px] xl:w-[440px] xl:h-[440px] rounded-full overflow-hidden shadow-2xl ring-[6px] ring-brand-charcoal/90 transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_24px_60px_rgba(16,36,61,0.28)]">
+            <div className="group relative w-64 h-64 sm:w-80 sm:h-80 md:w-[360px] md:h-[360px] lg:w-[410px] lg:h-[410px] xl:w-[440px] xl:h-[440px] rounded-full overflow-hidden shadow-2xl ring-[6px] ring-[#0284C7]/25 dark:ring-[#00C875]/35 transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_24px_60px_rgba(2,132,199,0.28)] dark:hover:shadow-[0_24px_60px_rgba(0,200,117,0.25)]">
               <Image
                 src="/images/at-a-glance-puzzle.jpg"
                 alt="Two hands joining glowing golden puzzle pieces symbolising unified HR"
@@ -358,29 +360,29 @@ export function ToursContent() {
           <ScrollReveal direction="right" delay={100} className="lg:col-span-7 space-y-4">
             <h2
               id="tour-glance-heading"
-              className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-brand-charcoal"
+              className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#0C2340] dark:text-white"
             >
               At a glance
             </h2>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[#4A6580] dark:text-[#A3B5AA]">
               Global HR enables you to support every aspect of your HR strategy,
               from recruitment and on-boarding right through to leave,
               attendance, talent, performance and reward. Unite, integrate and
               optimise all of your people processes and maximise the success of
               your employees.
             </p>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[#4A6580] dark:text-[#A3B5AA]">
               Global HR is a fully configurable and powerful HR and talent
               management system. Browser-based, deployed on-premises or in the
               cloud and integrated with payroll or stand-alone, it offers a
               range of modules to suit your every need.
             </p>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[#4A6580] dark:text-[#A3B5AA]">
               At the heart of the HR system is the ability to manage all of your
               key people information in one place, including:
             </p>
 
-            <ul className="space-y-1.5 pl-5 list-disc marker:text-brand-blue text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <ul className="space-y-1.5 pl-5 list-disc marker:text-[#0284C7] dark:marker:text-[#39FF88] text-xs sm:text-sm text-[#35506B] dark:text-[#C6D6CC] leading-relaxed">
               {AT_A_GLANCE_ITEMS.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -389,7 +391,7 @@ export function ToursContent() {
             <div className="pt-4 flex flex-wrap gap-3">
               <Link
                 href="/register"
-                className="group inline-flex h-11 items-center gap-2 rounded-full bg-brand-dark px-6 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-dark-hover"
+                className="group inline-flex h-11 items-center gap-2 rounded-full bg-[#0284C7] px-6 text-sm font-bold text-white shadow-[0_8px_24px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-[#00C875] dark:text-[#030705] dark:hover:bg-[#39FF88] transition-all duration-200 hover:-translate-y-0.5"
               >
                 Start 14-Day Free Trial
                 <ArrowRight
@@ -399,7 +401,7 @@ export function ToursContent() {
               </Link>
               <Link
                 href="/pricing-plan"
-                className="inline-flex h-11 items-center rounded-full border border-slate-300 px-6 text-sm font-semibold text-brand-charcoal transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50"
+                className="inline-flex h-11 items-center rounded-full border border-[#BAE6FD] bg-white px-6 text-sm font-semibold text-[#0C2340] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E0F2FE] dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:text-white dark:hover:border-[#00C875]/60"
               >
                 View Pricing Plans
               </Link>

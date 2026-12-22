@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import {
   MapPin,
@@ -12,68 +14,81 @@ import {
   CalendarDays,
 } from "lucide-react";
 
-function OrangeTileScreen({ compact = false }: { compact?: boolean }) {
+function MiniLogo() {
+  return (
+    <span className="inline-flex items-center">
+      <Image
+        src="/images/global-hr-logo-light.png"
+        alt="Global HR"
+        width={64}
+        height={36}
+        className="block dark:hidden h-3 w-auto object-contain"
+      />
+      <Image
+        src="/images/global-hr-logo-dark.png"
+        alt="Global HR"
+        width={64}
+        height={36}
+        className="hidden dark:block h-3 w-auto object-contain"
+      />
+    </span>
+  );
+}
+
+function OperationsScreen({ compact = false }: { compact?: boolean }) {
   const tiles = [
-    { icon: MapPin, label: "Attendance" },
-    { icon: Award, label: "Performance" },
-    { icon: TrendingUp, label: "Goals" },
-    { icon: UserPlus, label: "Recruitment" },
-    { icon: Clock, label: "Leave Mgmt" },
-    { icon: Users, label: "Directory" },
+    { icon: MapPin, label: "Attendance", stat: "96.4%" },
+    { icon: Award, label: "Performance", stat: "4.8/5" },
+    { icon: TrendingUp, label: "Goals", stat: "89%" },
+    { icon: UserPlus, label: "Recruitment", stat: "14 Open" },
+    { icon: Clock, label: "Leave Mgmt", stat: "6 Req" },
+    { icon: Users, label: "Directory", stat: "248" },
   ];
 
   return (
-    <div className="relative h-full w-full bg-white text-slate-800 overflow-hidden flex flex-col">
+    <div className="relative h-full w-full bg-[#EFF7FF] text-[#0C2340] dark:bg-[#06140D] dark:text-white overflow-hidden flex flex-col">
       {/* Mini app header */}
-      <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-2.5 py-1.5">
-        <div className="flex items-center gap-1.5">
-          <Image
-            src="/images/global-hr-logo.png"
-            alt="Global HR"
-            width={44}
-            height={18}
-            className="h-3.5 w-auto object-contain"
-          />
-        </div>
+      <div className="flex items-center justify-between border-b border-[#CFE4F7] bg-white px-2.5 py-1.5 dark:border-[#1B3B2B] dark:bg-[#030705]">
+        <MiniLogo />
         <div className="flex items-center gap-1">
-          <span className="h-1.5 w-6 rounded-full bg-brand-blue/40" />
-          <span className="h-1.5 w-6 rounded-full bg-amber-400/60" />
-          <span className="h-1.5 w-4 rounded-full bg-slate-300" />
+          <span className="h-1.5 w-5 rounded-full bg-[#0284C7]/55 dark:bg-[#00C875]/60" />
+          <span className="h-1.5 w-5 rounded-full bg-[#38BDF8]/65 dark:bg-[#39FF88]/50" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7] dark:bg-[#39FF88]" />
         </div>
       </div>
 
       {/* Top mini analytics chart strip */}
       {!compact && (
-        <div className="grid grid-cols-3 gap-1.5 px-2.5 py-2 bg-slate-50/70 border-b border-slate-100">
-          <div className="rounded bg-white p-1.5 shadow-sm border border-slate-100">
+        <div className="grid grid-cols-3 gap-1.5 px-2.5 py-2 bg-[#F4F9FF] border-b border-[#CFE4F7] dark:bg-[#06140D] dark:border-[#1B3B2B]/70">
+          <div className="rounded border border-[#CFE4F7] bg-white p-1.5 dark:border-[#1B3B2B] dark:bg-[#0A1B12]">
             <div className="flex items-end gap-0.5 h-5">
-              {[45, 70, 55, 85, 60, 95].map((h, i) => (
+              {[45, 70, 55, 85, 62, 95].map((h, i) => (
                 <div
                   key={i}
                   style={{ height: `${h}%` }}
-                  className="flex-1 rounded-t-sm bg-brand-blue"
+                  className="flex-1 rounded-t-sm bg-gradient-to-t from-[#0284C7] to-[#38BDF8] dark:from-[#00C875] dark:to-[#39FF88]"
                 />
               ))}
             </div>
           </div>
-          <div className="rounded bg-white p-1.5 shadow-sm border border-slate-100">
+          <div className="rounded border border-[#CFE4F7] bg-white p-1.5 dark:border-[#1B3B2B] dark:bg-[#0A1B12]">
             <div className="flex items-end gap-0.5 h-5">
-              {[35, 50, 68, 72, 88, 92].map((h, i) => (
+              {[38, 52, 68, 74, 88, 92].map((h, i) => (
                 <div
                   key={i}
                   style={{ height: `${h}%` }}
-                  className="flex-1 rounded-t-sm bg-emerald-500"
+                  className="flex-1 rounded-t-sm bg-[#0284C7]/80 dark:bg-[#00C875]/80"
                 />
               ))}
             </div>
           </div>
-          <div className="rounded bg-white p-1.5 shadow-sm border border-slate-100">
+          <div className="rounded border border-[#CFE4F7] bg-white p-1.5 dark:border-[#1B3B2B] dark:bg-[#0A1B12]">
             <div className="flex items-end gap-0.5 h-5">
-              {[80, 65, 90, 75, 60, 85].map((h, i) => (
+              {[78, 66, 90, 74, 62, 86].map((h, i) => (
                 <div
                   key={i}
                   style={{ height: `${h}%` }}
-                  className="flex-1 rounded-t-sm bg-amber-500"
+                  className="flex-1 rounded-t-sm bg-[#38BDF8] dark:bg-[#A7FFC9]/85"
                 />
               ))}
             </div>
@@ -81,27 +96,39 @@ function OrangeTileScreen({ compact = false }: { compact?: boolean }) {
         </div>
       )}
 
-      {/* Signature orange tile grid matching screenshot */}
+      {/* Module tiles (Sky-Blue in Light Mode, Emerald in Dark Mode) */}
       <div
-        className={`flex-1 bg-[#EAECEF] p-2 grid ${
+        className={`flex-1 bg-[#EBF5FF] dark:bg-[#030705]/95 p-2 grid ${
           compact ? "grid-cols-2 gap-1.5" : "grid-cols-3 gap-1.5"
         }`}
       >
-        {tiles.slice(0, compact ? 4 : 6).map((tile) => {
+        {tiles.slice(0, compact ? 4 : 6).map((tile, idx) => {
           const Icon = tile.icon;
+          const accent = idx % 2 === 0;
           return (
             <div
               key={tile.label}
-              className="flex flex-col items-center justify-center rounded-sm bg-gradient-to-br from-[#F05A28] to-[#D94318] p-1.5 text-white shadow-sm"
+              className={`flex flex-col items-center justify-center rounded-md border p-1.5 ${
+                accent
+                  ? "border-[#BAE6FD] bg-gradient-to-br from-[#FFFFFF] to-[#E0F2FE] text-[#0C2340] dark:border-[#00C875]/45 dark:from-[#062B18] dark:to-[#0A1B12] dark:text-white"
+                  : "border-[#7DD3FC]/60 bg-gradient-to-br from-[#E0F2FE] to-[#F0F9FF] text-[#0C2340] dark:border-[#39FF88]/30 dark:from-[#0B331F] dark:to-[#06140D] dark:text-white"
+              }`}
             >
-              <Icon className={compact ? "h-3 w-3 mb-0.5" : "h-3.5 w-3.5 mb-0.5"} />
+              <Icon
+                className={`${compact ? "h-3 w-3" : "h-3.5 w-3.5"} mb-0.5 text-[#0284C7] dark:text-[#39FF88]`}
+              />
               <span
                 className={`${
                   compact ? "text-[5.5px]" : "text-[6.5px]"
-                } font-semibold tracking-tight leading-none text-center`}
+                } font-semibold tracking-tight leading-none text-center text-[#0C2340] dark:text-white`}
               >
                 {tile.label}
               </span>
+              {!compact && (
+                <span className="mt-0.5 text-[5px] font-semibold text-[#0284C7] dark:text-[#A7FFC9]">
+                  {tile.stat}
+                </span>
+              )}
             </div>
           );
         })}
@@ -110,39 +137,53 @@ function OrangeTileScreen({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function BlueAnalyticsScreen({ compact = false }: { compact?: boolean }) {
+function AnalyticsScreen({ compact = false }: { compact?: boolean }) {
   const modules = [
-    { icon: Users, label: "Headcount", value: "248", color: "bg-brand-blue" },
-    { icon: BarChart3, label: "Reviews", value: "94%", color: "bg-brand-dark" },
-    { icon: CalendarDays, label: "Leave", value: "12", color: "bg-sky-600" },
-    { icon: FileText, label: "Policies", value: "36", color: "bg-indigo-600" },
+    {
+      icon: Users,
+      label: "Headcount",
+      value: "248",
+      color: "bg-[#0284C7] text-white dark:bg-[#00C875] dark:text-[#030705]",
+    },
+    {
+      icon: BarChart3,
+      label: "Reviews",
+      value: "94%",
+      color: "bg-[#38BDF8] text-[#0C2340] dark:bg-[#39FF88] dark:text-[#030705]",
+    },
+    {
+      icon: CalendarDays,
+      label: "Leave",
+      value: "12",
+      color: "bg-[#E0F2FE] text-[#0369A1] dark:bg-[#0A3820] dark:text-[#A7FFC9]",
+    },
+    {
+      icon: FileText,
+      label: "Policies",
+      value: "36",
+      color: "bg-[#0C2340] text-white dark:bg-[#134D2E] dark:text-white",
+    },
   ];
 
   return (
-    <div className="relative h-full w-full bg-white text-slate-800 overflow-hidden flex flex-col">
+    <div className="relative h-full w-full bg-[#EFF7FF] text-[#0C2340] dark:bg-[#06140D] dark:text-white overflow-hidden flex flex-col">
       {/* Mini app top bar */}
-      <div className="flex items-center justify-between border-b border-slate-200 bg-white px-2.5 py-1.5">
-        <Image
-          src="/images/global-hr-logo.png"
-          alt="Global HR"
-          width={44}
-          height={18}
-          className="h-3.5 w-auto object-contain"
-        />
+      <div className="flex items-center justify-between border-b border-[#CFE4F7] bg-white px-2.5 py-1.5 dark:border-[#1B3B2B] dark:bg-[#030705]">
+        <MiniLogo />
         <div className="flex items-center gap-1">
-          <ShieldCheck className="h-2.5 w-2.5 text-brand-dark" />
-          <span className="text-[6px] font-semibold text-brand-dark">
+          <ShieldCheck className="h-2.5 w-2.5 text-[#0284C7] dark:text-[#39FF88]" />
+          <span className="text-[6px] font-semibold text-[#0369A1] dark:text-[#A7FFC9]">
             Enterprise HR
           </span>
         </div>
       </div>
 
-      {/* Blue banner bar */}
-      <div className="bg-brand-dark px-2.5 py-1.5 text-white flex items-center justify-between">
+      {/* Theme banner bar */}
+      <div className="bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] border-b border-[#0284C7]/20 px-2.5 py-1.5 text-white flex items-center justify-between dark:from-[#062B18] dark:to-[#0E3F24] dark:border-[#00C875]/30">
         <span className="text-[6.5px] font-semibold">
           Employee Insights &amp; Reports
         </span>
-        <span className="rounded bg-brand-blue px-1.5 py-0.5 text-[5px] font-bold">
+        <span className="rounded-full bg-white px-1.5 py-0.5 text-[4.8px] font-bold text-[#0284C7] dark:bg-[#00C875] dark:text-[#030705]">
           LIVE
         </span>
       </div>
@@ -151,43 +192,45 @@ function BlueAnalyticsScreen({ compact = false }: { compact?: boolean }) {
       <div
         className={`grid ${
           compact ? "grid-cols-2" : "grid-cols-4"
-        } gap-1.5 p-2 bg-slate-50`}
+        } gap-1.5 p-2 bg-[#EBF5FF] dark:bg-[#030705]/70`}
       >
         {modules.slice(0, compact ? 2 : 4).map((m) => {
           const Icon = m.icon;
           return (
             <div
               key={m.label}
-              className="rounded border border-slate-200 bg-white p-1.5 text-center shadow-sm"
+              className="rounded border border-[#CFE4F7] bg-white p-1.5 text-center dark:border-[#1B3B2B] dark:bg-[#0A1B12]"
             >
               <div
-                className={`mx-auto mb-1 flex h-4 w-4 items-center justify-center rounded-full ${m.color} text-white`}
+                className={`mx-auto mb-1 flex h-4 w-4 items-center justify-center rounded-full ${m.color}`}
               >
                 <Icon className="h-2.5 w-2.5" />
               </div>
-              <div className="text-[7px] font-bold text-slate-800 leading-none">
+              <div className="text-[7px] font-bold text-[#0C2340] dark:text-white leading-none">
                 {m.value}
               </div>
-              <div className="text-[5px] text-slate-500 mt-0.5">{m.label}</div>
+              <div className="text-[5px] text-[#4A6580] dark:text-[#A3B5AA] mt-0.5">
+                {m.label}
+              </div>
             </div>
           );
         })}
       </div>
 
-      {/* Progress / reporting table rows */}
-      <div className="flex-1 px-2 py-1.5 space-y-1.5 bg-white">
+      {/* Progress / reporting rows */}
+      <div className="flex-1 px-2.5 py-2 space-y-2 bg-white dark:bg-[#06140D]">
         {["Talent Pipeline", "Annual Appraisals", "Compliance Docs"].map(
           (row, idx) => (
             <div key={row} className="space-y-0.5">
-              <div className="flex items-center justify-between text-[5.5px] font-semibold text-slate-600">
+              <div className="flex items-center justify-between text-[5.5px] font-semibold text-[#4A6580] dark:text-[#A3B5AA]">
                 <span>{row}</span>
-                <span className="text-brand-dark">{[88, 94, 100][idx]}%</span>
+                <span className="text-[#0284C7] dark:text-[#39FF88]">
+                  {[88, 94, 100][idx]}%
+                </span>
               </div>
-              <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-[#E0F2FE] dark:bg-[#133122] overflow-hidden">
                 <div
-                  className={`h-full rounded-full ${
-                    idx === 2 ? "bg-emerald-500" : idx === 1 ? "bg-brand-dark" : "bg-brand-blue"
-                  }`}
+                  className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#00C875] dark:to-[#39FF88]"
                   style={{ width: `${[88, 94, 100][idx]}%` }}
                 />
               </div>
@@ -200,60 +243,67 @@ function BlueAnalyticsScreen({ compact = false }: { compact?: boolean }) {
 }
 
 /**
- * Multi-device mockup (iMac desktop, MacBook laptop, iPhone) rendered in pure CSS/React
- * so screens are razor-sharp on Retina displays and display authentic Global HR branding.
+ * Dual-theme multi-device mockup (desktop, laptop, smartphone):
+ * - Light Mode: Crisp silver-white & soft sky-blue (#0284C7 / #38BDF8)
+ * - Dark Mode: Cinematic deep emerald (#00C875 / #39FF88)
  */
 export function DeviceMockup({ variant }: { variant: "orange" | "blue" }) {
-  const Screen = variant === "orange" ? OrangeTileScreen : BlueAnalyticsScreen;
+  const Screen = variant === "orange" ? OperationsScreen : AnalyticsScreen;
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[490px] pt-2 pb-4 select-none"
+      className="relative mx-auto w-full max-w-[520px] pt-2 pb-5 select-none"
       aria-label={
         variant === "orange"
-          ? "Global HR orange tile dashboard shown on desktop, laptop, and mobile devices"
+          ? "Global HR operations dashboard shown on desktop, laptop, and mobile devices"
           : "Global HR analytics and reporting dashboard shown on desktop, laptop, and mobile devices"
       }
     >
-      {/* iMac Desktop Frame */}
-      <div className="relative mx-auto w-[86%] sm:w-[80%]">
-        <div className="rounded-t-xl border-[8px] border-[#1A1D20] bg-[#1A1D20] shadow-2xl">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-white">
+      {/* Ambient theme glow halo behind devices */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-8 top-6 bottom-6 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.28)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(0,200,117,0.22)_0%,transparent_70%)] blur-2xl"
+      />
+
+      {/* Desktop Display Frame */}
+      <div className="relative mx-auto w-[86%] sm:w-[82%] transition-transform duration-500 hover:scale-[1.015]">
+        <div className="rounded-t-2xl border-[7px] border-[#0C2340] bg-[#0C2340] shadow-[0_26px_64px_-18px_rgba(2,132,199,0.28),0_0_0_1px_rgba(186,230,253,0.75)] dark:border-[#0E1E15] dark:bg-[#0E1E15] dark:shadow-[0_28px_70px_-16px_rgba(0,0,0,0.85),0_0_0_1px_rgba(167,255,201,0.16)]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-[#EFF7FF] dark:bg-[#030705]">
             <Screen />
             <div className="device-screen-glare pointer-events-none absolute inset-0" />
           </div>
         </div>
-        {/* Silver chin */}
-        <div className="flex h-7 items-center justify-center rounded-b-xl bg-gradient-to-b from-[#E5E7EB] to-[#CBD5E1] shadow-md">
-          <span className="h-1.5 w-1.5 rounded-full bg-slate-400/70" />
+        {/* Anodized chin */}
+        <div className="flex h-6 items-center justify-center rounded-b-2xl bg-gradient-to-b from-[#E8F3FC] to-[#CFE4F7] border-x border-b border-[#BAE6FD] shadow-md dark:from-[#173225] dark:to-[#0A1811] dark:border-[#A7FFC9]/15 dark:shadow-lg">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7]/80 shadow-[0_0_8px_rgba(2,132,199,0.6)] dark:bg-[#39FF88]/70 dark:shadow-[0_0_8px_rgba(57,255,136,0.9)]" />
         </div>
         {/* Stand */}
-        <div className="mx-auto h-7 w-16 bg-gradient-to-b from-[#CBD5E1] via-[#E5E7EB] to-[#94A3B8] shadow-inner" />
-        <div className="mx-auto h-2 w-28 rounded-t-md bg-gradient-to-r from-[#94A3B8] via-[#E5E7EB] to-[#94A3B8] shadow" />
+        <div className="mx-auto h-6 w-16 bg-gradient-to-b from-[#CFE4F7] via-[#E8F3FC] to-[#B6D9F4] dark:from-[#0E2418] dark:via-[#1B3B2B] dark:to-[#07140D]" />
+        <div className="mx-auto h-2 w-28 rounded-t-md bg-gradient-to-r from-[#CFE4F7] via-[#EFF7FF] to-[#CFE4F7] shadow dark:from-[#0A1811] dark:via-[#1B3B2B] dark:to-[#0A1811]" />
       </div>
 
-      {/* MacBook Laptop overlapping bottom-right */}
-      <div className="absolute -bottom-0 right-0 w-[52%] sm:w-[50%] z-10">
-        <div className="rounded-t-lg border-[5px] border-[#1F2428] bg-[#1F2428] shadow-2xl">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1px] bg-white">
+      {/* Laptop overlapping bottom-right */}
+      <div className="absolute bottom-0 right-0 w-[52%] sm:w-[49%] z-10 transition-transform duration-500 hover:-translate-y-1">
+        <div className="rounded-t-xl border-[5px] border-[#0C2340] bg-[#0C2340] shadow-[0_20px_48px_-14px_rgba(2,132,199,0.32),0_0_0_1px_rgba(186,230,253,0.75)] dark:border-[#0B1912] dark:bg-[#0B1912] dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9),0_0_0_1px_rgba(57,255,136,0.2)]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-[#EFF7FF] dark:bg-[#030705]">
             <Screen />
             <div className="device-screen-glare pointer-events-none absolute inset-0" />
           </div>
         </div>
-        <div className="relative -mx-[6%] h-2.5 rounded-b-lg bg-gradient-to-b from-[#E2E8F0] to-[#94A3B8] shadow-md">
-          <div className="mx-auto h-1 w-10 rounded-b bg-slate-400/70" />
+        <div className="relative -mx-[6%] h-2.5 rounded-b-lg bg-gradient-to-b from-[#E8F3FC] to-[#B6D9F4] border-x border-b border-[#BAE6FD] shadow-md dark:from-[#1D3E2D] dark:to-[#091710] dark:border-[#A7FFC9]/15">
+          <div className="mx-auto h-1 w-10 rounded-b bg-[#0284C7]/35 dark:bg-[#39FF88]/30" />
         </div>
       </div>
 
       {/* Smartphone overlapping bottom-left */}
-      <div className="absolute bottom-0 left-1 sm:left-3 w-[19%] sm:w-[17%] z-20">
-        <div className="rounded-[14px] border-[4px] border-[#181B1E] bg-[#181B1E] shadow-2xl">
-          <div className="mx-auto mb-1 h-0.5 w-5 rounded-full bg-slate-600" />
-          <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[4px] bg-white">
+      <div className="absolute bottom-0 left-1 sm:left-3 w-[19%] sm:w-[17.5%] z-20 transition-transform duration-500 hover:-translate-y-1.5">
+        <div className="rounded-[15px] border-[4px] border-[#0C2340] bg-[#0C2340] shadow-[0_18px_42px_-12px_rgba(2,132,199,0.35),0_0_0_1px_rgba(186,230,253,0.75)] dark:border-[#0A1710] dark:bg-[#0A1710] dark:shadow-[0_18px_45px_-10px_rgba(0,0,0,0.95),0_0_0_1px_rgba(167,255,201,0.22)]">
+          <div className="mx-auto mb-1 h-0.5 w-5 rounded-full bg-[#38BDF8]/60 dark:bg-[#1B3B2B]" />
+          <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[5px] bg-[#EFF7FF] dark:bg-[#030705]">
             <Screen compact />
             <div className="device-screen-glare pointer-events-none absolute inset-0" />
           </div>
-          <div className="mx-auto mt-1 h-2.5 w-2.5 rounded-full border border-slate-600" />
+          <div className="mx-auto mt-1 h-2 w-2 rounded-full border border-[#38BDF8]/80 dark:border-[#00C875]/60" />
         </div>
       </div>
     </div>

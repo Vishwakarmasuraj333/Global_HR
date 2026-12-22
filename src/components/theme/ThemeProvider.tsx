@@ -28,9 +28,6 @@ function readStoredTheme(): ThemeMode {
     if (primary === "dark" || primary === "light") return primary;
     const legacy = window.localStorage.getItem(LEGACY_ADMIN_THEME_KEY);
     if (legacy === "dark" || legacy === "light") return legacy;
-    if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    }
   } catch {
     // ignore storage access issues
   }

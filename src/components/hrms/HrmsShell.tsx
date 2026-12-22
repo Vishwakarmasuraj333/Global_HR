@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
@@ -30,6 +29,7 @@ import {
 } from "lucide-react";
 import { LogoutButton } from "@/components/dashboard/LogoutButton";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { BrandLogo, BrandLogoIcon } from "@/components/brand/BrandLogo";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -221,35 +221,31 @@ export function HrmsShell({
   const renderSidebar = (isMobile: boolean) => {
     const compact = !isMobile && sidebarCollapsed;
     return (
-      <div className="flex h-full flex-col bg-[#111C2E] text-slate-200 select-none">
+      <div className="flex h-full flex-col bg-[#F4F9FF] text-[#0C2340] dark:bg-[#06140D] dark:text-[#E6F2EB] select-none transition-colors duration-200">
         {/* Brand */}
         <div
           className={cn(
-            "flex h-16 shrink-0 items-center border-b border-[#1E2E47] px-4",
+            "flex h-16 shrink-0 items-center border-b border-[#CFE4F7] dark:border-[#1B3B2B] px-4",
             compact ? "justify-center px-2" : "justify-between"
           )}
         >
           <Link
             href="/hrms"
-            className="flex items-center gap-2.5 min-w-0"
+            className="group flex items-center gap-2.5 min-w-0"
             title="Global HR Enterprise HRMS"
           >
-            <span className="brand-logo-plate flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white p-1 shadow-sm">
-              <Image
-                src="/images/global-hr-logo.png"
-                alt="Global HR"
-                width={40}
-                height={40}
-                className="h-full w-auto object-contain"
-              />
-            </span>
-            {!compact && (
-              <div className="leading-tight min-w-0">
-                <span className="block text-sm font-bold text-white truncate">
-                  Global HR
-                </span>
-                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#38BDF8] truncate">
-                  Enterprise HRMS
+            {compact ? (
+              <>
+                <BrandLogoIcon variant="light" size="sm" className="block dark:hidden h-7 w-auto max-w-[50px]" />
+                <BrandLogoIcon variant="dark" size="sm" className="hidden dark:block h-7 w-auto max-w-[50px]" />
+              </>
+            ) : (
+              <div className="flex items-center gap-2.5 min-w-0">
+                <BrandLogo variant="light" size="sm" className="block dark:hidden h-8 w-auto" />
+                <BrandLogo variant="dark" size="sm" className="hidden dark:block h-8 w-auto" />
+                <span className="inline-block h-6 w-px bg-[#CFE4F7] dark:bg-[#1B3B2B] shrink-0" />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] dark:text-[#39FF88] leading-tight">
+                  HRMS<br />Suite
                 </span>
               </div>
             )}
@@ -259,7 +255,7 @@ export function HrmsShell({
               type="button"
               onClick={() => setSidebarOpen(false)}
               aria-label="Close sidebar"
-              className="rounded-lg p-1.5 text-slate-300 hover:bg-[#1E293B] hover:text-white transition-colors"
+              className="rounded-lg p-1.5 text-[#4A6580] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-slate-300 dark:hover:bg-[#1E293B] dark:hover:text-white transition-colors"
             >
               <X className="h-5 w-5" />
             </button>
@@ -268,8 +264,8 @@ export function HrmsShell({
 
         {/* Tenant Workspace / Admin Switcher */}
         {!compact && (
-          <div className="shrink-0 border-b border-[#1E2E47] px-4 py-3">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#38BDF8]">
+          <div className="shrink-0 border-b border-[#CFE4F7] dark:border-[#1B3B2B] px-4 py-3">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] dark:text-[#39FF88]">
               Tenant Workspace
             </p>
             {isAdmin && availableOrgs.length > 0 ? (
@@ -278,7 +274,7 @@ export function HrmsShell({
                 value={activeOrgId ?? ""}
                 disabled={switchingOrg}
                 onChange={(e) => handleSwitchOrg(e.target.value)}
-                className="mt-1.5 h-8 w-full rounded-lg border border-[#334155] bg-[#0B1220] px-2.5 text-xs font-semibold text-white focus:border-[#38BDF8] focus:outline-none disabled:opacity-60"
+                className="mt-1.5 h-8 w-full rounded-lg border border-[#BAE6FD] bg-white px-2.5 text-xs font-semibold text-[#0C2340] focus:border-[#0284C7] focus:outline-none dark:border-[#1B3B2B] dark:bg-[#030705] dark:text-white dark:focus:border-[#39FF88] disabled:opacity-60"
               >
                 {availableOrgs.map((org) => (
                   <option key={org.id} value={org.id}>
@@ -287,7 +283,7 @@ export function HrmsShell({
                 ))}
               </select>
             ) : (
-              <p className="mt-0.5 truncate text-sm font-bold text-white">{orgName}</p>
+              <p className="mt-0.5 truncate text-sm font-bold text-[#0C2340] dark:text-white">{orgName}</p>
             )}
           </div>
         )}
@@ -313,12 +309,12 @@ export function HrmsShell({
                   "relative flex items-center rounded-lg py-2 text-[13px] font-medium transition-colors duration-150",
                   compact ? "justify-center px-2" : "gap-2.5 px-2.5",
                   active
-                    ? "bg-[#2563EB] text-white shadow-sm"
-                    : "text-[#A7B4C8] hover:bg-[#1E293B] hover:text-white"
+                    ? "bg-[#0284C7] text-white font-semibold shadow-sm dark:bg-[#00C875] dark:text-[#030705]"
+                    : "text-[#334E68] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-[#A3B5AA] dark:hover:bg-[#0F261A] dark:hover:text-white"
                 )}
               >
                 {active && (
-                  <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#38BDF8]" />
+                  <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#7DD3FC] dark:bg-[#A7FFC9]" />
                 )}
                 <Icon className="h-4 w-4 shrink-0" />
                 {!compact && <span className="truncate">{item.label}</span>}
@@ -328,12 +324,12 @@ export function HrmsShell({
         </nav>
 
         {/* Pinned Footer */}
-        <div className="shrink-0 border-t border-[#1E2E47] bg-[#0B1220]/70 p-3 space-y-2">
+        <div className="shrink-0 border-t border-[#CFE4F7] bg-[#EBF5FF] dark:border-[#1B3B2B] dark:bg-[#030705]/80 p-3 space-y-2">
           <Link
             href="/"
             title={compact ? "Public Website" : undefined}
             className={cn(
-              "flex items-center rounded-lg py-1.5 text-xs font-medium text-[#A7B4C8] hover:bg-[#1E293B] hover:text-white transition-colors",
+              "flex items-center rounded-lg py-1.5 text-xs font-medium text-[#334E68] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-[#A3B5AA] dark:hover:bg-[#0F261A] dark:hover:text-white transition-colors",
               compact ? "justify-center px-2" : "gap-2 px-2.5"
             )}
           >
@@ -341,10 +337,10 @@ export function HrmsShell({
             {!compact && <span>Public Website</span>}
           </Link>
           {!compact && (
-            <div className="rounded-lg bg-white/5 px-3 py-2">
-              <p className="truncate text-xs font-bold text-white">{userName}</p>
-              <p className="truncate text-[11px] text-[#A7B4C8]">{userEmail}</p>
-              <span className="mt-1 inline-block rounded-full bg-[#2563EB]/30 px-2 py-0.5 text-[10px] font-semibold text-[#7DD3FC]">
+            <div className="rounded-lg bg-white border border-[#CFE4F7] dark:bg-[#0A1B12] dark:border-[#1B3B2B] px-3 py-2">
+              <p className="truncate text-xs font-bold text-[#0C2340] dark:text-white">{userName}</p>
+              <p className="truncate text-[11px] text-[#4A6580] dark:text-[#A3B5AA]">{userEmail}</p>
+              <span className="mt-1 inline-block rounded-full bg-[#E0F2FE] text-[#0284C7] dark:bg-[#00C875]/20 px-2 py-0.5 text-[10px] font-semibold dark:text-[#39FF88]">
                 {roleName}
               </span>
             </div>
@@ -357,14 +353,14 @@ export function HrmsShell({
   return (
     <div
       className={cn(
-        "min-h-screen bg-[#F5F7FB] transition-colors duration-200",
+        "min-h-screen bg-[#F0F7FF] transition-colors duration-200",
         activeDark && "admin-dark"
       )}
     >
       {/* Desktop Fixed Full-Height Sidebar */}
       <aside
         className={cn(
-          "hidden lg:block fixed inset-y-0 left-0 z-40 h-dvh border-r border-[#1E2E47] transition-[width] duration-200",
+          "hidden lg:block fixed inset-y-0 left-0 z-40 h-dvh border-r border-[#CFE4F7] dark:border-[#1B3B2B] transition-[width] duration-200",
           sidebarCollapsed ? "w-[72px]" : "w-64"
         )}
       >
@@ -460,7 +456,7 @@ export function HrmsShell({
               >
                 <Bell className="h-4 w-4" />
                 {unread > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#2563EB] px-1 text-[10px] font-bold text-white">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#00C875] px-1 text-[10px] font-bold text-[#030705]">
                     {unread}
                   </span>
                 )}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { CustomCursor } from "@/components/layout/CustomCursor";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -45,14 +46,18 @@ const themeInitScript = `
   try {
     var t = localStorage.getItem("globalhr-theme") || localStorage.getItem("globalhr-admin-theme");
     if (t !== "dark" && t !== "light") {
-      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      t = "light";
     }
     var r = document.documentElement;
     if (t === "dark") r.classList.add("dark");
     else r.classList.remove("dark");
     r.dataset.theme = t;
     r.style.colorScheme = t;
-  } catch (e) {}
+  } catch (e) {
+    document.documentElement.classList.remove("dark");
+    document.documentElement.dataset.theme = "light";
+    document.documentElement.style.colorScheme = "light";
+  }
 })();
 `;
 
@@ -68,18 +73,21 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap"
         />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen flex flex-col font-sans bg-white text-corp-ink transition-colors duration-200 dark:bg-[#0B1220] dark:text-[#F8FAFC]">
+      <body className="min-h-screen flex flex-col font-sans bg-[#F0F7FF] text-[#0C2340] transition-colors duration-300 dark:bg-[#030705] dark:text-[#FFFFFF] selection:bg-[#38BDF8]/30 selection:text-[#0C2340] dark:selection:bg-[#00C875]/30 dark:selection:text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#0B1F3A] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#0284C7] focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white dark:focus:bg-[#00C875] dark:focus:text-[#030705] focus:shadow-lg"
         >
           Skip to main content
         </a>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <CustomCursor />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

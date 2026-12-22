@@ -15,6 +15,7 @@ import {
 import { TrialSection } from "@/components/home/TrialSection";
 import { WhyGlobalHrAccordion } from "@/components/marketing/WhyGlobalHrAccordion";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { SectionStarfield } from "@/components/three/SectionStarfield";
 
 export const metadata: Metadata = {
   title: "Who We Are — About Global HR",
@@ -80,7 +81,7 @@ export default function AboutUsPage() {
       {/* 1. HERO BANNER — Matching globalhruk.com/about-us customer happiness theme */}
       <section
         aria-labelledby="about-hero-heading"
-        className="relative w-full overflow-hidden bg-[#6F6C67] text-white min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] flex items-center"
+        className="relative w-full overflow-hidden bg-[#E6F3FF] text-[#0C2340] dark:bg-[#030705] dark:text-white min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] flex items-center border-b border-[#CFE4F7] dark:border-[#1B3B2B]/60"
       >
         <Image
           src="/images/about-hero.jpg"
@@ -88,30 +89,31 @@ export default function AboutUsPage() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-left"
+          className="object-cover object-left opacity-25 dark:opacity-40"
         />
 
-        {/* Smooth overlay ensuring crisp text contrast on both mobile and desktop */}
+        {/* Dual-theme sky-blue / emerald overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/55 md:bg-gradient-to-r md:from-black/15 md:via-[#3E3D3A]/55 md:to-[#2C2C2A]/82"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E6F3FF]/90 via-[#EFF7FF]/85 to-[#DFF0FF]/95 md:bg-gradient-to-r md:from-[#DFF0FF]/60 md:via-[#EFF7FF]/85 md:to-[#E6F3FF]/95 dark:from-[#030705]/85 dark:via-[#06140D]/70 dark:to-[#030705]/95 dark:md:from-[#030705]/55 dark:md:via-[#062B18]/80 dark:md:to-[#030705]/95"
         />
+        <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-[#39FF88]" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1170px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="md:ml-auto md:max-w-lg lg:max-w-xl text-center md:text-left">
-            <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-white/95 backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5 text-[#56C2F0]" aria-hidden="true" />
+            <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-[#00C875]/35 dark:bg-[#062B18]/75 dark:text-[#A7FFC9] backdrop-blur-sm">
+              <Sparkles className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#39FF88]" aria-hidden="true" />
               Who We Are
             </span>
 
             <h1
               id="about-hero-heading"
-              className="animate-hero-up anim-delay-1 mt-4 font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-[1.16] drop-shadow-sm"
+              className="animate-hero-up anim-delay-1 mt-4 font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#0C2340] dark:text-white leading-[1.16]"
             >
               We strive to make our customers happy
             </h1>
 
-            <p className="animate-hero-up anim-delay-2 mt-3.5 text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed drop-shadow-sm">
+            <p className="animate-hero-up anim-delay-2 mt-3.5 text-sm sm:text-base lg:text-lg text-[#1E3A5F] dark:text-white/90 leading-relaxed">
               As a team we have a long track record of delivering successful HR
               solutions on an international basis.
             </p>
@@ -119,14 +121,14 @@ export default function AboutUsPage() {
             <div className="animate-hero-up anim-delay-3 mt-7 flex flex-col sm:flex-row items-center md:items-start justify-center md:justify-start gap-3">
               <Link
                 href="/showcase"
-                className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-brand-dark px-6 text-sm font-semibold text-white shadow-lg shadow-black/20 hover:bg-brand-dark-hover transition-colors"
+                className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#0284C7] px-6 text-sm font-bold text-white shadow-[0_8px_24px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-[#00C875] dark:text-[#030705] dark:shadow-[0_0_24px_-6px_rgba(0,200,117,0.6)] dark:hover:bg-[#39FF88] transition-colors"
               >
                 Explore Showcase
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-full border border-white/35 bg-white/15 px-6 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/25 transition-colors"
+                className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-full border border-[#BAE6FD] bg-white/85 px-6 text-sm font-semibold text-[#0C2340] hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-white/35 dark:bg-white/15 dark:text-white dark:hover:bg-white/25 backdrop-blur-sm transition-colors"
               >
                 Reach Us
               </Link>

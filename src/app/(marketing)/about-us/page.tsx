@@ -135,6 +135,10 @@ export default function AboutUsPage() {
             </div>
           </div>
         </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7]/75 to-transparent dark:via-[#39FF88]/80"
+        />
       </section>
 
       {/* 2. WHAT MAKES US SPECIAL? */}

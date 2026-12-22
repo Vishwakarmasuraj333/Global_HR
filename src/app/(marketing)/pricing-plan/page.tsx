@@ -88,6 +88,10 @@ export default function PricingPage() {
             ))}
           </ul>
         </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7]/75 to-transparent dark:via-[#39FF88]/80"
+        />
       </section>
 
       {/* 2. INTRO + 5-TIER PRICING CARDS + FULL COMPARISON MATRIX */}
@@ -132,20 +136,22 @@ export default function PricingPage() {
       >
         <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-70" />
         <div className="relative z-10 mx-auto max-w-[1170px] px-4 sm:px-6 lg:px-8 text-center">
-          <h2
-            id="pricing-cta-heading"
-            className="font-heading text-2xl sm:text-3xl font-bold text-[#0C2340] dark:text-white"
-          >
-            Is Global HR right for your business?
-          </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-[#4A6580] dark:text-[#A3B5AA]">
-            Contact us for a personalised tour — or launch your free trial right
-            away.
-          </p>
+          <ScrollReveal direction="down">
+            <h2
+              id="pricing-cta-heading"
+              className="font-heading text-2xl sm:text-3xl font-bold text-[#0C2340] dark:text-white"
+            >
+              Is Global HR right for your business?
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-[#4A6580] dark:text-[#A3B5AA]">
+              Contact us for a personalised tour — or launch your free trial right
+              away.
+            </p>
+          </ScrollReveal>
 
-          <div className="mt-8 sm:mt-10">
+          <ScrollReveal direction="up" delay={100} className="mt-8 sm:mt-10">
             <TrialForm variant="light" sourceForm="cta_section" />
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>

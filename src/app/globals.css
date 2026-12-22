@@ -715,6 +715,18 @@
   animation: spinSlow 28s linear infinite;
 }
 
+.animate-globe-spin {
+  animation: spinSlow 9s linear infinite;
+}
+
+.animate-logo-orbit {
+  animation: spinSlow 7s linear infinite;
+}
+
+.animate-logo-orbit-reverse {
+  animation: spinSlow 5.5s linear infinite reverse;
+}
+
 .animate-fade-in {
   animation: fadeIn 0.2s ease-out both;
 }
@@ -1090,6 +1102,9 @@ html:not(.dark) section[aria-labelledby="cta-heading"] button[type="submit"] > s
   .animate-pulse-glow,
   .animate-scan-beam,
   .animate-spin-slow,
+  .animate-globe-spin,
+  .animate-logo-orbit,
+  .animate-logo-orbit-reverse,
   .animate-fade-in,
   .animate-drawer-in,
   .animate-drawer-in-left,

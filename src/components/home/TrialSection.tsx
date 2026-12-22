@@ -217,26 +217,36 @@ export function TrialSection() {
 
               {/* Elevated Global HR Brand Core Medallion centered inside the 3D Wave Sphere */}
               <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
-                <div className="relative flex h-[86px] w-[86px] sm:h-[104px] sm:w-[104px] items-center justify-center rounded-full border border-[#BAE6FD] bg-white/95 p-3 shadow-[0_18px_46px_-8px_rgba(2,132,199,0.42),0_0_0_6px_rgba(255,255,255,0.65)] backdrop-blur-xl dark:border-[#39FF88]/50 dark:bg-[#06140D]/90 dark:shadow-[0_18px_50px_-8px_rgba(0,200,117,0.45),0_0_0_6px_rgba(6,20,13,0.55)]">
+                <div className="relative flex h-[96px] w-[96px] sm:h-[118px] sm:w-[118px] items-center justify-center rounded-full shadow-[0_18px_46px_-8px_rgba(2,132,199,0.45)] dark:shadow-[0_18px_50px_-8px_rgba(0,200,117,0.5)]">
                   {/* Soft pulsing inner halo ring */}
                   <span
                     aria-hidden="true"
                     className="animate-ping absolute inset-0 rounded-full border border-[#38BDF8]/40 dark:border-[#39FF88]/35 [animation-duration:3.2s]"
                   />
-                  {/* Counter-rotating subtle orbit ring */}
+                  {/* Outer dotted orbital track + glowing satellite dot */}
                   <span
                     aria-hidden="true"
-                    className="animate-spin-slow absolute -inset-[7px] rounded-full border border-dotted border-[#0284C7]/45 dark:border-[#39FF88]/40"
-                    style={{ animationDirection: "reverse" }}
+                    className="animate-logo-orbit absolute -inset-[10px] rounded-full border border-dotted border-[#0284C7]/50 dark:border-[#39FF88]/50"
+                  >
+                    <span className="absolute -top-[3.5px] left-1/2 -translate-x-1/2 h-[7px] w-[7px] rounded-full bg-[#0284C7] shadow-[0_0_10px_rgba(2,132,199,0.9)] dark:bg-[#39FF88] dark:shadow-[0_0_12px_rgba(57,255,136,1)]" />
+                  </span>
+                  {/* Razor-thin sweeping conic energy arc (cross-browser, zero mask artifacts) */}
+                  <span
+                    aria-hidden="true"
+                    className="animate-logo-orbit-reverse absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,rgba(186,230,253,0.55)_0deg,rgba(2,132,199,0.95)_85deg,rgba(56,189,248,1)_125deg,rgba(186,230,253,0.35)_175deg,rgba(186,230,253,0.55)_360deg)] dark:bg-[conic-gradient(from_0deg,rgba(27,59,43,0.7)_0deg,rgba(0,200,117,0.95)_85deg,rgba(57,255,136,1)_125deg,rgba(27,59,43,0.55)_175deg,rgba(27,59,43,0.7)_360deg)]"
                   />
-                  <div className="relative h-full w-full">
-                    <Image
-                      src="/images/global-hr-globe.png"
-                      alt="Global HR emblem"
-                      fill
-                      sizes="104px"
-                      className="object-contain drop-shadow-[0_4px_10px_rgba(2,132,199,0.28)] dark:drop-shadow-[0_0_12px_rgba(57,255,136,0.35)]"
-                    />
+                  {/* Crisp solid inner glass disc shielding the gradient so only a razor-thin ring glows */}
+                  <div className="relative z-10 flex h-[calc(100%-6px)] w-[calc(100%-6px)] items-center justify-center rounded-full bg-white p-3 dark:bg-[#06140D]">
+                    {/* Smoothly rotating Global HR pure-globe emblem */}
+                    <div className="animate-globe-spin relative h-full w-full will-change-transform">
+                      <Image
+                        src="/images/global-hr-globe.png"
+                        alt="Global HR emblem"
+                        fill
+                        sizes="112px"
+                        className="object-contain drop-shadow-[0_4px_10px_rgba(2,132,199,0.28)] dark:drop-shadow-[0_0_10px_rgba(57,255,136,0.35)]"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>

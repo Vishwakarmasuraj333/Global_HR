@@ -214,15 +214,15 @@ export function ShowcaseModulesClient() {
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(cat.id)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold transition-all duration-150 ${isActive
-                    ? "bg-[#0284C7] text-white shadow-sm dark:bg-[#00C875] dark:text-[#030705]"
-                    : "border border-[#CFE4F7] bg-[#F0F7FF] text-[#4A6580] hover:border-[#0284C7] hover:text-[#0C2340] dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:text-[#A3B5AA] dark:hover:border-[#39FF88]/50 dark:hover:text-white"
+                    ? "bg-[#0284C7] text-white shadow-sm dark:bg-[#FFFFFF] dark:text-[#050506]"
+                    : "border border-[#CFE4F7] bg-[#F0F7FF] text-[#4A6580] hover:border-[#0284C7] hover:text-[#0C2340] dark:border-[#27272A] dark:bg-[#121216] dark:text-[#A1A1AA] dark:hover:border-[#FFFFFF]/50 dark:hover:text-white"
                   }`}
               >
                 <span>{cat.label}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold ${isActive
-                      ? "bg-white/25 text-white dark:bg-[#030705]/20 dark:text-[#030705]"
-                      : "bg-white text-[#0284C7] dark:bg-[#06140D] dark:text-[#A7FFC9]"
+                      ? "bg-white/25 text-white dark:bg-[#050506]/20 dark:text-[#050506]"
+                      : "bg-white text-[#0284C7] dark:bg-[#0D0D10] dark:text-[#D4D4D8]"
                     }`}
                 >
                   {counts[cat.id]}
@@ -263,14 +263,14 @@ export function ShowcaseModulesClient() {
                 key={mod.id}
                 type="button"
                 onClick={() => setSelected(mod)}
-                className="group relative flex flex-col overflow-hidden rounded-xl border border-[#CFE4F7] bg-white text-left shadow-sm transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#0284C7] hover:shadow-[0_18px_36px_-10px_rgba(2,132,199,0.28)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2 dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:hover:border-[#00C875]/70 dark:hover:shadow-[0_18px_36px_-10px_rgba(0,200,117,0.38)] dark:focus-visible:ring-[#00C875] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group relative flex flex-col overflow-hidden rounded-xl border border-[#CFE4F7] bg-white text-left shadow-sm transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#0284C7] hover:shadow-[0_18px_36px_-10px_rgba(2,132,199,0.28)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2 dark:border-[#27272A] dark:bg-[#121216] dark:hover:border-[#FFFFFF]/70 dark:hover:shadow-[0_18px_36px_-10px_rgba(255,255,255,0.38)] dark:focus-visible:ring-[#FFFFFF] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 aria-label={`View details for ${mod.name}`}
               >
                 {/* Signature Global HR Dual-Theme Module Tile (Sky-Blue in Light, Emerald in Dark) */}
-                <div className="relative flex aspect-[16/11] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#0C2340] via-[#0369A1] to-[#0284C7] dark:from-[#062B18] dark:via-[#0A3E24] dark:to-[#030705] p-4 sm:p-5">
+                <div className="relative flex aspect-[16/11] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#0C2340] via-[#0369A1] to-[#0284C7] dark:from-[#18181B] dark:via-[#0A3E24] dark:to-[#050506] p-4 sm:p-5">
                   {/* Subtle radial top-left sheen */}
                   <div
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.28),transparent_62%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(57,255,136,0.22),transparent_62%)]"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.28),transparent_62%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.22),transparent_62%)]"
                     aria-hidden="true"
                   />
                   {/* Glossy hover sweep animation */}
@@ -279,22 +279,22 @@ export function ShowcaseModulesClient() {
                     aria-hidden="true"
                   />
                   {/* Bold icon pop container */}
-                  <div className="relative flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-[#7DD3FC]/45 backdrop-blur-[1px] transition-all duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-white/25 group-hover:ring-white/75 group-hover:shadow-[0_0_24px_-4px_rgba(56,189,248,0.7)] dark:bg-[#00C875]/15 dark:ring-[#39FF88]/30 dark:group-hover:bg-[#00C875]/25 dark:group-hover:ring-[#39FF88]/65 dark:group-hover:shadow-[0_0_24px_-4px_rgba(57,255,136,0.65)]">
+                  <div className="relative flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-[#7DD3FC]/45 backdrop-blur-[1px] transition-all duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-white/25 group-hover:ring-white/75 group-hover:shadow-[0_0_24px_-4px_rgba(56,189,248,0.7)] dark:bg-[#FFFFFF]/15 dark:ring-[#FFFFFF]/30 dark:group-hover:bg-[#FFFFFF]/25 dark:group-hover:ring-[#FFFFFF]/65 dark:group-hover:shadow-[0_0_24px_-4px_rgba(255,255,255,0.28)]">
                     <Icon
-                      className="h-8 w-8 sm:h-9 sm:w-9 text-[#E0F2FE] dark:text-[#39FF88] drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+                      className="h-8 w-8 sm:h-9 sm:w-9 text-[#E0F2FE] dark:text-white drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
                       strokeWidth={2}
                       aria-hidden="true"
                     />
                   </div>
 
                   {/* Subtle hover badge */}
-                  <span className="pointer-events-none absolute right-2.5 top-2.5 hidden rounded-full bg-[#0C2340]/65 border border-[#7DD3FC]/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#E0F2FE] backdrop-blur-sm transition-all duration-200 dark:bg-[#030705]/60 dark:border-[#39FF88]/30 dark:text-[#A7FFC9] sm:inline-block sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
+                  <span className="pointer-events-none absolute right-2.5 top-2.5 hidden rounded-full bg-[#0C2340]/65 border border-[#7DD3FC]/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#E0F2FE] backdrop-blur-sm transition-all duration-200 dark:bg-[#050506]/60 dark:border-[#FFFFFF]/30 dark:text-[#D4D4D8] sm:inline-block sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
                     Explore
                   </span>
                 </div>
 
                 {/* Label Bar */}
-                <div className="flex min-h-[48px] sm:min-h-[52px] w-full items-center justify-between gap-2 bg-[#F0F7FF] border-t border-[#CFE4F7] px-3 py-2.5 sm:px-3.5 transition-colors duration-300 group-hover:bg-[#E0F2FE] dark:bg-[#030705] dark:border-[#1B3B2B] dark:group-hover:bg-[#062B18]">
+                <div className="flex min-h-[48px] sm:min-h-[52px] w-full items-center justify-between gap-2 bg-[#F0F7FF] border-t border-[#CFE4F7] px-3 py-2.5 sm:px-3.5 transition-colors duration-300 group-hover:bg-[#E0F2FE] dark:bg-[#050506] dark:border-[#27272A] dark:group-hover:bg-[#18181B]">
                   <span className="text-[12px] sm:text-[13px] font-semibold leading-snug text-[#0C2340] dark:text-white line-clamp-2">
                     {mod.name}
                   </span>
@@ -318,7 +318,7 @@ export function ShowcaseModulesClient() {
         {selected && SelectedIcon && (
           <div className="space-y-5">
             <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#062B18] to-[#00C875] text-[#A7FFC9] shadow-md">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#18181B] to-[#FFFFFF] text-[#D4D4D8] shadow-md">
                 <SelectedIcon className="h-7 w-7" strokeWidth={1.8} />
               </div>
               <div className="min-w-0">

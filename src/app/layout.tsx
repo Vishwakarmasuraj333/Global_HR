@@ -77,10 +77,10 @@ export default function RootLayout({
         />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen flex flex-col font-sans bg-[#F0F7FF] text-[#0C2340] transition-colors duration-300 dark:bg-[#030705] dark:text-[#FFFFFF] selection:bg-[#38BDF8]/30 selection:text-[#0C2340] dark:selection:bg-[#00C875]/30 dark:selection:text-white">
+      <body className="min-h-screen flex flex-col font-sans bg-[#F0F7FF] text-[#0C2340] transition-colors duration-300 dark:bg-[#050506] dark:text-white selection:bg-[#38BDF8]/30 selection:text-[#0C2340] dark:selection:bg-[#FFFFFF]/30 dark:selection:text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#0284C7] focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white dark:focus:bg-[#00C875] dark:focus:text-[#030705] focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#0284C7] focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white dark:focus:bg-[#FFFFFF] dark:focus:text-[#050506] focus:shadow-lg"
         >
           Skip to main content
         </a>

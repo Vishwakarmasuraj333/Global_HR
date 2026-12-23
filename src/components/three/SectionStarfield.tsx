@@ -26,7 +26,7 @@ const STAR_SETS: Record<"subtle" | "rich" | "cta", StarSpec[]> = {
 };
 
 function buildStars(count: number, offset: number): StarSpec[] {
-  const palette = ["#A7FFC9", "#39FF88", "#00C875", "#FFFFFF"];
+  const palette = ["#FFFFFF", "#E4E4E7", "#D4D4D8", "#A1A1AA"];
   return Array.from({ length: count }).map((_, i) => {
     const s = i + offset;
     const size = seeded(s + 1) > 0.74 ? 3.5 : seeded(s + 2) > 0.4 ? 2.5 : 1.75;
@@ -103,14 +103,14 @@ export function SectionStarfield({
         />
       ))}
 
-      {/* Soft drifting ambient emerald bokeh orbs (Dark Mode only) */}
+      {/* Soft drifting ambient silver bokeh orbs (Dark Mode only) */}
       {EMERALD_ORBS.map((orb, idx) => (
         <span
           key={`emorb-${idx}`}
           className={
             idx === 0
-              ? "animate-auth-orb-a absolute hidden dark:block rounded-full bg-[radial-gradient(circle,rgba(0,200,117,0.16)_0%,rgba(6,43,24,0.08)_50%,transparent_72%)] blur-3xl"
-              : "animate-auth-orb-b absolute hidden dark:block rounded-full bg-[radial-gradient(circle,rgba(57,255,136,0.11)_0%,rgba(0,200,117,0.05)_50%,transparent_72%)] blur-3xl"
+              ? "animate-auth-orb-a absolute hidden dark:block rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.10)_0%,rgba(161,161,170,0.04)_50%,transparent_72%)] blur-3xl"
+              : "animate-auth-orb-b absolute hidden dark:block rounded-full bg-[radial-gradient(circle,rgba(228,228,231,0.09)_0%,rgba(113,113,122,0.03)_50%,transparent_72%)] blur-3xl"
           }
           style={{
             left: orb.left,
@@ -135,8 +135,8 @@ export function SectionStarfield({
             backgroundColor: star.color,
             boxShadow:
               star.size >= 2.5
-                ? `0 0 12px ${star.color}, 0 0 22px rgba(0,200,117,0.55)`
-                : `0 0 8px ${star.color}`,
+                ? `0 0 10px ${star.color}, 0 0 18px rgba(255,255,255,0.35)`
+                : `0 0 6px ${star.color}`,
             opacity: star.opacity,
             animationDelay: star.delay,
             animationDuration: star.duration,
@@ -172,19 +172,19 @@ export function SectionStarfield({
 
       {/* Four crisp diagonal shooting-star comets */}
       <span
-        className="animate-shooting-star absolute top-[14%] left-[-12%] h-[2.5px] w-40 sm:w-48 rounded-full bg-gradient-to-r from-transparent via-[#0284C7] to-[#38BDF8] opacity-0 dark:via-[#A7FFC9] dark:to-transparent dark:h-[1.5px]"
+        className="animate-shooting-star absolute top-[14%] left-[-12%] h-[2.5px] w-40 sm:w-48 rounded-full bg-gradient-to-r from-transparent via-[#0284C7] to-[#38BDF8] opacity-0 dark:via-[#D4D4D8] dark:to-transparent dark:h-[1.5px]"
         style={{ animationDelay: "0.4s", animationDuration: "6.4s" }}
       />
       <span
-        className="animate-shooting-star absolute top-[44%] left-[-14%] h-[2px] w-36 sm:w-44 rounded-full bg-gradient-to-r from-transparent via-[#0EA5E9] to-[#7DD3FC] opacity-0 dark:via-[#39FF88] dark:to-transparent dark:h-[1.25px]"
+        className="animate-shooting-star absolute top-[44%] left-[-14%] h-[2px] w-36 sm:w-44 rounded-full bg-gradient-to-r from-transparent via-[#0EA5E9] to-[#7DD3FC] opacity-0 dark:via-[#FFFFFF] dark:to-transparent dark:h-[1.25px]"
         style={{ animationDelay: "2.6s", animationDuration: "7.4s" }}
       />
       <span
-        className="animate-shooting-star absolute top-[70%] left-[-10%] h-[2px] w-32 sm:w-40 rounded-full bg-gradient-to-r from-transparent via-[#0284C7] to-transparent opacity-0 dark:via-[#00C875] dark:h-[1px]"
+        className="animate-shooting-star absolute top-[70%] left-[-10%] h-[2px] w-32 sm:w-40 rounded-full bg-gradient-to-r from-transparent via-[#0284C7] to-transparent opacity-0 dark:via-[#FFFFFF] dark:h-[1px]"
         style={{ animationDelay: "4.8s", animationDuration: "8.2s" }}
       />
       <span
-        className="animate-shooting-star absolute top-[88%] left-[-14%] h-[1.5px] w-28 sm:w-36 rounded-full bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent opacity-0 dark:via-[#A7FFC9] dark:h-[1px]"
+        className="animate-shooting-star absolute top-[88%] left-[-14%] h-[1.5px] w-28 sm:w-36 rounded-full bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent opacity-0 dark:via-[#D4D4D8] dark:h-[1px]"
         style={{ animationDelay: "1.6s", animationDuration: "9.0s" }}
       />
     </div>

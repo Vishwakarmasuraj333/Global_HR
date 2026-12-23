@@ -41,21 +41,21 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative w-full overflow-hidden bg-gradient-to-b from-[#E8F4FF] via-[#F2F8FF] to-[#DFEEFF] text-[#1E3A5F] mt-auto border-t border-[#CFE4F7] dark:bg-none dark:bg-[#030705] dark:text-[#C8DBD0] dark:border-[#1B3B2B]/80">
+    <footer className="relative w-full overflow-hidden bg-gradient-to-b from-[#E8F4FF] via-[#F2F8FF] to-[#DFEEFF] text-[#1E3A5F] mt-auto border-t border-[#CFE4F7] dark:bg-none dark:bg-[#050506] dark:text-[#D4D4D8] dark:border-[#27272A]/80">
       {/* Subtle living starfield & architectural grid behind text */}
-      <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-85 dark:opacity-75" />
+      <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-white opacity-85 dark:opacity-75" />
       <div className="emerald-hairline absolute inset-x-0 top-0" aria-hidden="true" />
       {/* Ambient bottom glow behind the signature GLOBAL HR wordmark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 h-[320px] w-[960px] max-w-full rounded-full bg-[radial-gradient(ellipse,rgba(56,189,248,0.22)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse,rgba(0,200,117,0.18)_0%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 h-[320px] w-[960px] max-w-full rounded-full bg-[radial-gradient(ellipse,rgba(56,189,248,0.22)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse,rgba(255,255,255,0.18)_0%,transparent_72%)] blur-3xl"
       />
 
       {/* Top Executive Action Strip */}
-      <div className="relative z-10 border-b border-[#CFE4F7] bg-white/70 backdrop-blur-sm dark:border-[#1B3B2B]/70 dark:bg-[#06140D]/80">
+      <div className="relative z-10 border-b border-[#CFE4F7] bg-white/70 backdrop-blur-sm dark:border-[#27272A]/70 dark:bg-[#0D0D10]/80">
         <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row sm:px-6 lg:px-8">
           <div className="text-center sm:text-left">
-            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] dark:text-[#39FF88]">
+            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] dark:text-white">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               Enterprise Multi-Tenant Platform
             </p>
@@ -66,16 +66,16 @@ export function Footer() {
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex h-10 items-center rounded-full border border-[#BAE6FD] bg-white px-5 text-xs font-semibold text-[#0C2340] transition-colors hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:text-[#E6F2EB] dark:hover:border-[#00C875]/60 dark:hover:text-white"
+              className="inline-flex h-10 items-center rounded-full border border-[#BAE6FD] bg-white px-5 text-xs font-semibold text-[#0C2340] transition-colors hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#27272A] dark:bg-[#121216] dark:text-[#F4F4F5] dark:hover:border-[#FFFFFF]/60 dark:hover:text-white"
             >
               Talk to Sales
             </Link>
             <Link
               href="/register"
-              className="btn-cinematic-pill group h-10 bg-[#0284C7] pl-5 pr-1.5 text-xs font-bold text-white hover:bg-[#0369A1] dark:bg-[#00C875] dark:text-[#030705] dark:hover:bg-[#39FF88]"
+              className="btn-cinematic-pill group h-10 bg-[#0284C7] pl-5 pr-1.5 text-xs font-bold text-white hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:hover:bg-[#FFFFFF]"
             >
               <span>Start 14-Day Trial</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#030705] dark:text-[#39FF88]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#050506] dark:text-white">
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </Link>
@@ -100,15 +100,15 @@ export function Footer() {
             <h3 className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0C2340] dark:text-white">
               About Us
             </h3>
-            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#00C875] dark:to-[#39FF88] mx-auto sm:mx-0" />
-            <p className="text-sm leading-relaxed text-[#1E3A5F] dark:text-[#C8DBD0] max-w-xs mx-auto sm:mx-0">
+            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] mx-auto sm:mx-0" />
+            <p className="text-sm leading-relaxed text-[#1E3A5F] dark:text-[#D4D4D8] max-w-xs mx-auto sm:mx-0">
               {siteConfig.companyAbout}
             </p>
 
             <h4 className="mt-8 font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0C2340] dark:text-white">
               Connect With Us
             </h4>
-            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#00C875] dark:to-[#39FF88] mx-auto sm:mx-0" />
+            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] mx-auto sm:mx-0" />
             <div className="flex items-center justify-center sm:justify-start gap-2.5">
               {SOCIAL_LINKS.map((social) => {
                 const Icon = social.icon;
@@ -120,7 +120,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={social.ariaLabel}
                     title={social.name}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#BAE6FD] bg-white text-[#0284C7] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#0284C7] hover:bg-[#0284C7] hover:text-white dark:border-[#1B3B2B] dark:bg-[#06140D] dark:text-[#A7FFC9] dark:hover:border-[#39FF88] dark:hover:bg-[#00C875] dark:hover:text-[#030705] dark:hover:shadow-[0_0_24px_-4px_rgba(57,255,136,0.7)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#39FF88]"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#BAE6FD] bg-white text-[#0284C7] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#0284C7] hover:bg-[#0284C7] hover:text-white dark:border-[#27272A] dark:bg-[#0D0D10] dark:text-[#D4D4D8] dark:hover:border-[#FFFFFF] dark:hover:bg-[#FFFFFF] dark:hover:text-[#050506] dark:hover:shadow-[0_0_24px_-4px_rgba(255,255,255,0.28)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#FFFFFF]"
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -134,13 +134,13 @@ export function Footer() {
             <h3 className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0C2340] dark:text-white">
               Quick Links
             </h3>
-            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#00C875] dark:to-[#39FF88] mx-auto sm:mx-0" />
-            <ul className="divide-y divide-[#CFE4F7] dark:divide-[#1B3B2B]/65 text-sm">
+            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] mx-auto sm:mx-0" />
+            <ul className="divide-y divide-[#CFE4F7] dark:divide-[#27272A]/65 text-sm">
               {siteConfig.footerQuickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="block py-2.5 font-medium text-[#1E3A5F] transition-all duration-150 sm:hover:translate-x-1 hover:text-[#0284C7] dark:text-[#C8DBD0] dark:hover:text-[#39FF88]"
+                    className="block py-2.5 font-medium text-[#1E3A5F] transition-all duration-150 sm:hover:translate-x-1 hover:text-[#0284C7] dark:text-[#D4D4D8] dark:hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -150,11 +150,11 @@ export function Footer() {
           </ScrollReveal>
 
           {/* Column 3: Free Trial Sign Up */}
-          <ScrollReveal direction="up" delay={140} className="rounded-2xl border border-[#CFE4F7]/90 bg-white/75 p-5 backdrop-blur-md shadow-sm dark:border-[#1B3B2B]/80 dark:bg-[#06140D]/75">
+          <ScrollReveal direction="up" delay={140} className="rounded-2xl border border-[#CFE4F7]/90 bg-white/75 p-5 backdrop-blur-md shadow-sm dark:border-[#27272A]/80 dark:bg-[#0D0D10]/75">
             <h3 className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0C2340] dark:text-white text-center sm:text-left">
               Free Trial Sign Up
             </h3>
-            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#00C875] dark:to-[#39FF88] mx-auto sm:mx-0" />
+            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] mx-auto sm:mx-0" />
             <TrialForm variant="footer" sourceForm="footer" />
           </ScrollReveal>
 
@@ -163,13 +163,13 @@ export function Footer() {
             <h3 className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0C2340] dark:text-white">
               Application
             </h3>
-            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#00C875] dark:to-[#39FF88] mx-auto sm:mx-0" />
-            <ul className="divide-y divide-[#CFE4F7] dark:divide-[#1B3B2B]/65 text-sm">
+            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] mx-auto sm:mx-0" />
+            <ul className="divide-y divide-[#CFE4F7] dark:divide-[#27272A]/65 text-sm">
               {siteConfig.footerApplicationLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="block py-2.5 font-medium text-[#1E3A5F] transition-all duration-150 sm:hover:translate-x-1 hover:text-[#0284C7] dark:text-[#C8DBD0] dark:hover:text-[#39FF88]"
+                    className="block py-2.5 font-medium text-[#1E3A5F] transition-all duration-150 sm:hover:translate-x-1 hover:text-[#0284C7] dark:text-[#D4D4D8] dark:hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -180,13 +180,13 @@ export function Footer() {
             <h3 className="mt-7 font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0C2340] dark:text-white">
               Partner With Us
             </h3>
-            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#00C875] dark:to-[#39FF88] mx-auto sm:mx-0" />
-            <ul className="divide-y divide-[#CFE4F7] dark:divide-[#1B3B2B]/65 text-sm">
+            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] mx-auto sm:mx-0" />
+            <ul className="divide-y divide-[#CFE4F7] dark:divide-[#27272A]/65 text-sm">
               {siteConfig.footerPartnerLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="block py-2.5 font-medium text-[#1E3A5F] transition-all duration-150 sm:hover:translate-x-1 hover:text-[#0284C7] dark:text-[#C8DBD0] dark:hover:text-[#39FF88]"
+                    className="block py-2.5 font-medium text-[#1E3A5F] transition-all duration-150 sm:hover:translate-x-1 hover:text-[#0284C7] dark:text-[#D4D4D8] dark:hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -200,11 +200,11 @@ export function Footer() {
       {/* Dedicated Signature Animated Moving GLOBAL HR Wordmark Band */}
       <div
         aria-hidden="true"
-        className="relative z-10 select-none overflow-hidden border-t border-[#CFE4F7]/65 dark:border-[#1B3B2B]/55 pt-5 sm:pt-6 pb-2 sm:pb-3"
+        className="relative z-10 select-none overflow-hidden border-t border-[#CFE4F7]/65 dark:border-[#27272A]/55 pt-5 sm:pt-6 pb-2 sm:pb-3"
       >
         {/* Left & right soft edge fades */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#E6F2FF] to-transparent dark:from-[#030705] dark:to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#E6F2FF] to-transparent dark:from-[#030705] dark:to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#E6F2FF] to-transparent dark:from-[#050506] dark:to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#E6F2FF] to-transparent dark:from-[#050506] dark:to-transparent z-10" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#E1F0FF] to-transparent dark:from-[#020503] dark:to-transparent z-10" />
 
         {/* Seamless infinite marquee track (duplicated for zero gap at any viewport) */}
@@ -220,13 +220,13 @@ export function Footer() {
                     GLOBAL HR
                   </span>
                   <span
-                    className="hidden dark:block font-heading font-black uppercase leading-[0.9] tracking-[0.06em] whitespace-nowrap bg-gradient-to-b from-[#39FF88]/40 via-[#00C875]/25 to-[#062B18]/0 bg-clip-text text-transparent px-4 sm:px-7"
+                    className="hidden dark:block font-heading font-black uppercase leading-[0.9] tracking-[0.06em] whitespace-nowrap bg-gradient-to-b from-[#FFFFFF]/40 via-[#FFFFFF]/25 to-[#18181B]/0 bg-clip-text text-transparent px-4 sm:px-7"
                     style={{ fontSize: "clamp(2.4rem, 11vw, 9.5rem)" }}
                   >
                     GLOBAL HR
                   </span>
                   <span
-                    className="h-2.5 w-2.5 sm:h-4 sm:w-4 shrink-0 rounded-full bg-[#0284C7]/30 dark:bg-[#39FF88]/30"
+                    className="h-2.5 w-2.5 sm:h-4 sm:w-4 shrink-0 rounded-full bg-[#0284C7]/30 dark:bg-[#FFFFFF]/30"
                   />
                 </div>
               ))}
@@ -236,17 +236,17 @@ export function Footer() {
       </div>
 
       {/* Bottom copyright bar */}
-      <div className="relative z-10 border-t border-[#CFE4F7] bg-[#E1F0FF]/95 py-5 pl-4 pr-16 sm:px-16 text-center dark:border-[#1B3B2B]/80 dark:bg-[#020503]/95">
-        <p className="text-xs sm:text-sm font-medium text-[#1E3A5F] dark:text-[#C8DBD0]">
+      <div className="relative z-10 border-t border-[#CFE4F7] bg-[#E1F0FF]/95 py-5 pl-4 pr-16 sm:px-16 text-center dark:border-[#27272A]/80 dark:bg-[#020503]/95">
+        <p className="text-xs sm:text-sm font-medium text-[#1E3A5F] dark:text-[#D4D4D8]">
           © {siteConfig.copyrightYear}{" "}
           <span className="text-[#0C2340] dark:text-white font-semibold">{siteConfig.name}</span> —{" "}
-          <span className="text-[#0284C7] dark:text-[#A7FFC9]">Progress Starts Inside.</span> All Rights Reserved
+          <span className="text-[#0284C7] dark:text-[#D4D4D8]">Progress Starts Inside.</span> All Rights Reserved
         </p>
         <button
           type="button"
           onClick={scrollToTop}
           aria-label="Scroll back to top"
-          className="absolute right-4 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-[#BAE6FD] bg-white text-[#0284C7] hover:border-[#0284C7] hover:bg-[#0284C7] hover:text-white dark:border-[#1B3B2B] dark:bg-[#06140D] dark:text-[#A7FFC9] dark:hover:border-[#39FF88] dark:hover:bg-[#00C875] dark:hover:text-[#030705] transition-all duration-200 hover:-translate-y-[55%] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#39FF88]"
+          className="absolute right-4 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-[#BAE6FD] bg-white text-[#0284C7] hover:border-[#0284C7] hover:bg-[#0284C7] hover:text-white dark:border-[#27272A] dark:bg-[#0D0D10] dark:text-[#D4D4D8] dark:hover:border-[#FFFFFF] dark:hover:bg-[#FFFFFF] dark:hover:text-[#050506] transition-all duration-200 hover:-translate-y-[55%] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#FFFFFF]"
         >
           <ChevronUp className="h-5 w-5" />
         </button>

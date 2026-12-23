@@ -30,14 +30,14 @@ const HIGHLIGHTS = [
 export function PowerfulSection() {
   return (
     <section
-      className="relative w-full overflow-hidden bg-gradient-to-b from-[#E6F2FF] via-[#F2F8FF] to-[#EBF5FF] py-24 sm:py-28 lg:py-36 text-[#0C2340] border-t border-[#CFE4F7] dark:bg-none dark:bg-[#030705] dark:text-white dark:border-[#1B3B2B]/60"
+      className="relative w-full overflow-hidden bg-gradient-to-b from-[#E6F2FF] via-[#F2F8FF] to-[#EBF5FF] py-24 sm:py-28 lg:py-36 text-[#0C2340] border-t border-[#CFE4F7] dark:bg-none dark:bg-[#050506] dark:text-white dark:border-[#27272A]/60"
       aria-labelledby="powerful-heading"
     >
       {/* Atmospheric lighting + ambient animated starfield */}
-      <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-[#39FF88]" />
+      <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-white" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-1/2 -translate-y-1/2 h-[540px] w-[540px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.20)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(0,200,117,0.16)_0%,rgba(6,43,24,0.08)_45%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute -left-32 top-1/2 -translate-y-1/2 h-[540px] w-[540px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.20)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.16)_0%,rgba(24,24,27,0.08)_45%,transparent_72%)] blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -46,8 +46,8 @@ export function PowerfulSection() {
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <ScrollReveal direction="down" className="text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] dark:border-[#00C875]/35 dark:bg-[#062B18]/70 dark:text-[#A7FFC9]">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#39FF88]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] dark:border-[#FFFFFF]/35 dark:bg-[#18181B]/70 dark:text-[#D4D4D8]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#0284C7] dark:text-white" aria-hidden="true" />
             Enterprise Architecture
           </span>
           <h2
@@ -57,7 +57,7 @@ export function PowerfulSection() {
           >
             Powerful yet simple
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#4A6580] dark:text-[#A3B5AA]">
+          <p className="mt-3 text-sm sm:text-base text-[#4A6580] dark:text-[#A1A1AA]">
             Built for security, visibility, and effortless daily HR operations at any scale.
           </p>
         </ScrollReveal>
@@ -76,16 +76,16 @@ export function PowerfulSection() {
               const Icon = item.icon;
               return (
                 <ScrollReveal key={item.title} direction="right" delay={idx * 90}>
-                  <TiltCard3D intensity={5} className="glass-emerald p-5 sm:p-6 hover:border-[#38BDF8] dark:hover:border-[#39FF88]/40 group">
+                  <TiltCard3D intensity={5} className="glass-emerald p-5 sm:p-6 hover:border-[#38BDF8] dark:hover:border-[#FFFFFF]/40 group">
                     <div className="flex items-start gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] dark:border-[#00C875]/35 dark:bg-[#062B18]/90 dark:text-[#39FF88] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] dark:border-[#FFFFFF]/35 dark:bg-[#18181B]/90 dark:text-white transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
                         <Icon className="h-6 w-6" strokeWidth={1.85} aria-hidden="true" />
                       </div>
                       <div>
                         <h3 className="font-heading text-lg font-bold text-[#0C2340] dark:text-white leading-snug">
                           {item.title}
                         </h3>
-                        <p className="mt-1.5 text-sm text-[#4A6580] dark:text-[#A3B5AA] leading-relaxed">
+                        <p className="mt-1.5 text-sm text-[#4A6580] dark:text-[#A1A1AA] leading-relaxed">
                           {item.description}
                         </p>
                       </div>

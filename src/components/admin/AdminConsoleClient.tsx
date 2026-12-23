@@ -826,9 +826,9 @@ export function AdminConsoleClient({ data }: { data: AdminConsoleData }) {
   const renderSidebarContent = (isMobile: boolean) => {
     const compact = !isMobile && sidebarCollapsed;
     return (
-      <div className="flex h-full flex-col bg-[#F4F9FF] text-[#0C2340] dark:bg-[#06140D] dark:text-[#E6F2EB] select-none transition-colors duration-200">
+      <div className="flex h-full flex-col bg-[#F4F9FF] text-[#0C2340] dark:bg-[#0D0D10] dark:text-[#F4F4F5] select-none transition-colors duration-200">
         {/* Brand Header */}
-        <div className={cn("flex h-16 shrink-0 items-center border-b border-[#CFE4F7] dark:border-[#1B3B2B]", compact ? "justify-center px-2" : "justify-between px-4")}>
+        <div className={cn("flex h-16 shrink-0 items-center border-b border-[#CFE4F7] dark:border-[#27272A]", compact ? "justify-center px-2" : "justify-between px-4")}>
           <button
             type="button"
             onClick={() => navigateSection("overview")}
@@ -843,8 +843,8 @@ export function AdminConsoleClient({ data }: { data: AdminConsoleData }) {
               <div className="flex items-center gap-2.5 min-w-0">
                 <BrandLogo variant="light" size="sm" className="block dark:hidden h-8 w-auto" />
                 <BrandLogo variant="dark" size="sm" className="hidden dark:block h-8 w-auto" />
-                <span className="inline-block h-6 w-px bg-[#CFE4F7] dark:bg-[#1B3B2B] shrink-0" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] dark:text-[#39FF88] leading-tight">
+                <span className="inline-block h-6 w-px bg-[#CFE4F7] dark:bg-[#27272A] shrink-0" />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] dark:text-white leading-tight">
                   Admin<br />Console
                 </span>
               </div>
@@ -855,7 +855,7 @@ export function AdminConsoleClient({ data }: { data: AdminConsoleData }) {
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Close sidebar"
-              className="rounded-lg p-1.5 text-[#4A6580] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-slate-300 dark:hover:bg-[#0F261A] dark:hover:text-white"
+              className="rounded-lg p-1.5 text-[#4A6580] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-slate-300 dark:hover:bg-[#18181C] dark:hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>
@@ -886,15 +886,15 @@ export function AdminConsoleClient({ data }: { data: AdminConsoleData }) {
                       onClick={() => navigateSection(item.id)}
                       title={compact ? item.label : undefined}
                       className={cn(
-                        "relative flex w-full items-center rounded-lg text-[13px] font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#39FF88]",
+                        "relative flex w-full items-center rounded-lg text-[13px] font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#FFFFFF]",
                         compact ? "justify-center px-2 py-2" : "justify-between px-2.5 py-1.5",
                         active
-                          ? "bg-[#0284C7] text-white font-semibold shadow-sm dark:bg-[#00C875] dark:text-[#030705]"
-                          : "text-[#334E68] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-[#A3B5AA] dark:hover:bg-[#0F261A] dark:hover:text-white"
+                          ? "bg-[#0284C7] text-white font-semibold shadow-sm dark:bg-[#FFFFFF] dark:text-[#050506]"
+                          : "text-[#334E68] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-[#A1A1AA] dark:hover:bg-[#18181C] dark:hover:text-white"
                       )}
                     >
                       {active && !compact && (
-                        <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#7DD3FC] dark:bg-[#A7FFC9]" />
+                        <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#7DD3FC] dark:bg-[#D4D4D8]" />
                       )}
                       <span className={cn("flex items-center min-w-0", compact ? "" : "gap-2.5")}>
                         <Icon className="h-4 w-4 shrink-0" />
@@ -905,8 +905,8 @@ export function AdminConsoleClient({ data }: { data: AdminConsoleData }) {
                           className={cn(
                             "ml-2 rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums",
                             active
-                              ? "bg-white/25 text-white dark:bg-[#030705]/25 dark:text-[#030705]"
-                              : "bg-[#E0F2FE] text-[#0284C7] dark:bg-[#00C875]/20 dark:text-[#39FF88]"
+                              ? "bg-white/25 text-white dark:bg-[#050506]/25 dark:text-[#050506]"
+                              : "bg-[#E0F2FE] text-[#0284C7] dark:bg-[#FFFFFF]/20 dark:text-white"
                           )}
                         >
                           {count}
@@ -921,7 +921,7 @@ export function AdminConsoleClient({ data }: { data: AdminConsoleData }) {
         </nav>
 
         {/* Pinned Bottom QUICK ACCESS (always visible even on short laptop screens) */}
-        <div className="shrink-0 border-t border-[#CFE4F7] bg-[#EBF5FF] dark:border-[#1B3B2B] dark:bg-[#030705]/85 px-2.5 py-2.5">
+        <div className="shrink-0 border-t border-[#CFE4F7] bg-[#EBF5FF] dark:border-[#27272A] dark:bg-[#050506]/85 px-2.5 py-2.5">
           {!compact && (
             <p className="px-2.5 mb-1 text-[10px] font-bold tracking-[0.08em] text-[#4A6580] dark:text-slate-400">
               QUICK ACCESS
@@ -932,7 +932,7 @@ export function AdminConsoleClient({ data }: { data: AdminConsoleData }) {
               href="/hrms"
               title={compact ? "Enterprise HRMS" : undefined}
               className={cn(
-                "flex items-center rounded-lg text-[13px] font-medium text-[#334E68] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-slate-300 dark:hover:bg-[#0F261A] dark:hover:text-white transition-colors",
+                "flex items-center rounded-lg text-[13px] font-medium text-[#334E68] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-slate-300 dark:hover:bg-[#18181C] dark:hover:text-white transition-colors",
                 compact ? "justify-center px-2 py-2" : "gap-2.5 px-2.5 py-1.5"
               )}
             >
@@ -943,7 +943,7 @@ export function AdminConsoleClient({ data }: { data: AdminConsoleData }) {
               href="/dashboard"
               title={compact ? "My Workspace" : undefined}
               className={cn(
-                "flex items-center rounded-lg text-[13px] font-medium text-[#334E68] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-slate-300 dark:hover:bg-[#0F261A] dark:hover:text-white transition-colors",
+                "flex items-center rounded-lg text-[13px] font-medium text-[#334E68] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-slate-300 dark:hover:bg-[#18181C] dark:hover:text-white transition-colors",
                 compact ? "justify-center px-2 py-2" : "gap-2.5 px-2.5 py-1.5"
               )}
             >
@@ -981,7 +981,7 @@ export function AdminConsoleClient({ data }: { data: AdminConsoleData }) {
       {/* Desktop Fixed Full-Height Sidebar (never clips or scrolls away) */}
       <aside
         className={cn(
-          "hidden lg:block fixed inset-y-0 left-0 z-40 h-dvh transition-[width] duration-200 ease-out border-r border-[#CFE4F7] dark:border-[#1B3B2B]",
+          "hidden lg:block fixed inset-y-0 left-0 z-40 h-dvh transition-[width] duration-200 ease-out border-r border-[#CFE4F7] dark:border-[#27272A]",
           sidebarCollapsed ? "w-[72px]" : "w-[260px]"
         )}
       >

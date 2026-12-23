@@ -8,7 +8,7 @@ const INTERACTIVE_SELECTOR =
 /**
  * Dual-theme luxury mouse cursor follower (Desktop pointer: fine only).
  * - Light Mode: Crisp Sky-Blue (#0284C7 / #38BDF8) dot, trailing ring & hover halo
- * - Dark Mode: Luminous Emerald (#39FF88 / #00C875) dot, trailing ring & hover halo
+ * - Dark Mode: Luminous Emerald (#FFFFFF / #FFFFFF) dot, trailing ring & hover halo
  * Strictly pointer-events-none, keeps native OS cursor accessible, honors prefers-reduced-motion.
  */
 export function CustomCursor() {
@@ -144,7 +144,7 @@ export function CustomCursor() {
         ref={glowRef}
         data-visible="false"
         data-hover="false"
-        className="fixed left-0 top-0 h-56 w-56 rounded-full opacity-0 transition-opacity duration-300 data-[visible=true]:opacity-100 bg-[radial-gradient(circle,rgba(56,189,248,0.16)_0%,rgba(2,132,199,0.06)_45%,transparent_72%)] dark:bg-[radial-gradient(circle,rgba(57,255,136,0.13)_0%,rgba(0,200,117,0.05)_45%,transparent_72%)] blur-xl"
+        className="fixed left-0 top-0 h-56 w-56 rounded-full opacity-0 transition-opacity duration-300 data-[visible=true]:opacity-100 bg-[radial-gradient(circle,rgba(56,189,248,0.16)_0%,rgba(2,132,199,0.06)_45%,transparent_72%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.13)_0%,rgba(255,255,255,0.05)_45%,transparent_72%)] blur-xl"
       />
 
       {/* Trailing luxury ring (expands cleanly on interactive hover) */}
@@ -153,7 +153,7 @@ export function CustomCursor() {
         data-visible="false"
         data-hover="false"
         data-pressed="false"
-        className="fixed left-0 top-0 h-9 w-9 rounded-full border border-[#0284C7]/60 bg-[#38BDF8]/0 opacity-0 transition-[opacity,background-color,border-color,box-shadow] duration-200 data-[visible=true]:opacity-100 data-[hover=true]:border-[#0284C7] data-[hover=true]:bg-[#38BDF8]/15 data-[hover=true]:shadow-[0_0_24px_-4px_rgba(2,132,199,0.45)] dark:border-[#39FF88]/65 dark:bg-[#00C875]/0 dark:data-[hover=true]:border-[#39FF88] dark:data-[hover=true]:bg-[#00C875]/20 dark:data-[hover=true]:shadow-[0_0_26px_-4px_rgba(57,255,136,0.55)]"
+        className="fixed left-0 top-0 h-9 w-9 rounded-full border border-[#0284C7]/60 bg-[#38BDF8]/0 opacity-0 transition-[opacity,background-color,border-color,box-shadow] duration-200 data-[visible=true]:opacity-100 data-[hover=true]:border-[#0284C7] data-[hover=true]:bg-[#38BDF8]/15 data-[hover=true]:shadow-[0_0_24px_-4px_rgba(2,132,199,0.45)] dark:border-[#FFFFFF]/65 dark:bg-[#FFFFFF]/0 dark:data-[hover=true]:border-[#FFFFFF] dark:data-[hover=true]:bg-[#FFFFFF]/20 dark:data-[hover=true]:shadow-[0_0_26px_-4px_rgba(255,255,255,0.28)]"
       />
 
       {/* Precision glowing center dot (fades cleanly off text on interactive hover) */}
@@ -162,7 +162,7 @@ export function CustomCursor() {
         data-visible="false"
         data-hover="false"
         data-pressed="false"
-        className="fixed left-0 top-0 h-2 w-2 rounded-full bg-[#0284C7] opacity-0 shadow-[0_0_12px_rgba(2,132,199,0.75)] transition-[opacity,background-color,box-shadow] duration-150 data-[visible=true]:data-[hover=false]:opacity-100 dark:bg-[#39FF88] dark:shadow-[0_0_14px_rgba(57,255,136,0.9)]"
+        className="fixed left-0 top-0 h-2 w-2 rounded-full bg-[#0284C7] opacity-0 shadow-[0_0_12px_rgba(2,132,199,0.75)] transition-[opacity,background-color,box-shadow] duration-150 data-[visible=true]:data-[hover=false]:opacity-100 dark:bg-[#FFFFFF] dark:shadow-[0_0_14px_rgba(255,255,255,0.38)]"
       />
     </div>
   );

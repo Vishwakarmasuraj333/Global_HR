@@ -64,7 +64,7 @@ export default function ContactPage() {
       {/* 1. HERO BANNER — Matching globalhruk.com/contact tablet & desk theme */}
       <section
         aria-labelledby="contact-hero-heading"
-        className="relative w-full overflow-hidden bg-[#E6F3FF] text-[#0C2340] dark:bg-[#030705] dark:text-white min-h-[420px] sm:min-h-[490px] lg:min-h-[540px] flex items-center border-b border-[#CFE4F7] dark:border-[#1B3B2B]/60"
+        className="relative w-full overflow-hidden bg-[#E6F3FF] text-[#0C2340] dark:bg-[#050506] dark:text-white min-h-[420px] sm:min-h-[490px] lg:min-h-[540px] flex items-center border-b border-[#CFE4F7] dark:border-[#27272A]/60"
       >
         <Image
           src="/images/contact-hero.jpg"
@@ -78,14 +78,14 @@ export default function ContactPage() {
         {/* Dual-theme sky-blue / emerald directional overlay so text pops and tablet shines cleanly */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F0F7FF]/90 via-[#E6F3FF]/75 to-[#DFF0FF]/85 md:bg-gradient-to-r md:from-[#F0F7FF] md:via-[#E6F3FF]/75 md:to-transparent dark:from-[#030705]/90 dark:via-[#06140D]/70 dark:to-[#030705]/80 dark:md:from-[#030705]/95 dark:md:via-[#062B18]/72 dark:md:to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F0F7FF]/90 via-[#E6F3FF]/75 to-[#DFF0FF]/85 md:bg-gradient-to-r md:from-[#F0F7FF] md:via-[#E6F3FF]/75 md:to-transparent dark:from-[#050506]/90 dark:via-[#0D0D10]/70 dark:to-[#050506]/80 dark:md:from-[#050506]/95 dark:md:via-[#18181B]/72 dark:md:to-transparent"
         />
-        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-60" />
+        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-white opacity-60" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1170px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-xl text-center md:text-left">
-            <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-[#00C875]/35 dark:bg-[#062B18]/75 dark:text-[#A7FFC9] backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#39FF88]" aria-hidden="true" />
+            <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-[#FFFFFF]/35 dark:bg-[#18181B]/75 dark:text-[#D4D4D8] backdrop-blur-sm">
+              <Sparkles className="h-3.5 w-3.5 text-[#0284C7] dark:text-white" aria-hidden="true" />
               Reach Us
             </span>
 
@@ -105,7 +105,7 @@ export default function ContactPage() {
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7]/75 to-transparent dark:via-[#39FF88]/80"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7]/75 to-transparent dark:via-[#FFFFFF]/80"
         />
       </section>
 

@@ -201,17 +201,17 @@ export function ProductShowcaseSection() {
   return (
     <section
       aria-labelledby="showcase-preview-heading"
-      className="relative w-full overflow-hidden bg-gradient-to-b from-[#E6F2FF] via-[#F4F9FF] to-[#E8F4FF] py-24 sm:py-28 lg:py-36 text-[#0C2340] border-t border-[#CFE4F7] dark:bg-none dark:bg-[#06140D] dark:text-white dark:border-[#1B3B2B]/60"
+      className="relative w-full overflow-hidden bg-gradient-to-b from-[#E6F2FF] via-[#F4F9FF] to-[#E8F4FF] py-24 sm:py-28 lg:py-36 text-[#0C2340] border-t border-[#CFE4F7] dark:bg-none dark:bg-[#0D0D10] dark:text-white dark:border-[#27272A]/60"
     >
-      <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-[#39FF88]" />
+      <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-white" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-120px] top-1/3 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.22)_0%,transparent_72%)] dark:bg-[radial-gradient(circle,rgba(0,200,117,0.16)_0%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute right-[-120px] top-1/3 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.22)_0%,transparent_72%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.16)_0%,transparent_72%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <ScrollReveal direction="down" className="text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] dark:border-[#00C875]/35 dark:bg-[#062B18]/70 dark:text-[#A7FFC9]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] dark:border-[#FFFFFF]/35 dark:bg-[#18181B]/70 dark:text-[#D4D4D8]">
             Interactive Product Showcase
           </span>
           <h2
@@ -220,11 +220,11 @@ export function ProductShowcaseSection() {
             style={{ fontSize: "clamp(1.9rem, 3.8vw, 3.25rem)" }}
           >
             Built for every{" "}
-            <span className="bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#38BDF8] bg-clip-text text-transparent dark:from-[#A7FFC9] dark:via-[#39FF88] dark:to-[#00C875]">
+            <span className="bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#38BDF8] bg-clip-text text-transparent dark:from-[#D4D4D8] dark:via-[#FFFFFF] dark:to-[#FFFFFF]">
               people workflow.
             </span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#4A6580] dark:text-[#A3B5AA]">
+          <p className="mt-3 text-sm sm:text-base text-[#4A6580] dark:text-[#A1A1AA]">
             Explore live previews of Global HR&apos;s integrated modules across analytics, attendance, payroll, hiring, appraisals, and reporting.
           </p>
         </ScrollReveal>
@@ -248,8 +248,8 @@ export function ProductShowcaseSection() {
                 className={cn(
                   "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 border",
                   active
-                    ? "border-[#0284C7] bg-[#0284C7] text-white shadow-[0_8px_22px_-6px_rgba(2,132,199,0.55)] dark:border-[#39FF88]/70 dark:bg-[#00C875] dark:text-[#030705] dark:shadow-[0_0_26px_-6px_rgba(57,255,136,0.75)]"
-                    : "border-[#CFE4F7] bg-white/85 text-[#4A6580] hover:border-[#0284C7]/60 hover:text-[#0C2340] dark:border-[#1B3B2B] dark:bg-[#0A1B12]/80 dark:text-[#A3B5AA] dark:hover:border-[#00C875]/50 dark:hover:text-white"
+                    ? "border-[#0284C7] bg-[#0284C7] text-white shadow-[0_8px_22px_-6px_rgba(2,132,199,0.55)] dark:border-[#FFFFFF]/70 dark:bg-[#FFFFFF] dark:text-[#050506] dark:shadow-[0_0_26px_-6px_rgba(255,255,255,0.28)]"
+                    : "border-[#CFE4F7] bg-white/85 text-[#4A6580] hover:border-[#0284C7]/60 hover:text-[#0C2340] dark:border-[#27272A] dark:bg-[#121216]/80 dark:text-[#A1A1AA] dark:hover:border-[#FFFFFF]/50 dark:hover:text-white"
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -272,23 +272,23 @@ export function ProductShowcaseSection() {
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="glass-emerald rounded-2xl p-6 sm:p-8"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] dark:border-[#00C875]/40 dark:bg-[#062B18] dark:text-[#39FF88]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] dark:border-[#FFFFFF]/40 dark:bg-[#18181B] dark:text-white">
                   <CurrentIcon className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] dark:text-[#00C875]">
+                <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] dark:text-white">
                   {current.label}
                 </p>
                 <h3 className="mt-2 font-heading text-2xl font-bold text-[#0C2340] dark:text-white leading-snug">
                   {current.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#4A6580] dark:text-[#A3B5AA]">
+                <p className="mt-3 text-sm leading-relaxed text-[#4A6580] dark:text-[#A1A1AA]">
                   {current.subtitle}
                 </p>
 
-                <ul className="mt-5 space-y-2 text-xs sm:text-sm text-[#0369A1] dark:text-[#A7FFC9]">
+                <ul className="mt-5 space-y-2 text-xs sm:text-sm text-[#0369A1] dark:text-[#D4D4D8]">
                   {current.rows.map((r) => (
                     <li key={r.name} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-[#0284C7] dark:text-[#00C875] shrink-0" aria-hidden="true" />
+                      <CheckCircle2 className="h-4 w-4 text-[#0284C7] dark:text-white shrink-0" aria-hidden="true" />
                       <span>
                         <strong className="text-[#0C2340] dark:text-white">{r.name}</strong> — {r.status}
                       </span>
@@ -299,10 +299,10 @@ export function ProductShowcaseSection() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href={current.href}
-                    className="btn-cinematic-pill group h-10 bg-[#0284C7] pl-5 pr-2 text-xs font-bold text-white hover:bg-[#0369A1] dark:bg-[#00C875] dark:text-[#030705] dark:hover:bg-[#39FF88]"
+                    className="btn-cinematic-pill group h-10 bg-[#0284C7] pl-5 pr-2 text-xs font-bold text-white hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:hover:bg-[#FFFFFF]"
                   >
                     <span>Open {current.label}</span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0284C7] dark:bg-[#030705] dark:text-[#39FF88]">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0284C7] dark:bg-[#050506] dark:text-white">
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                   </Link>
@@ -323,17 +323,17 @@ export function ProductShowcaseSection() {
               >
                 <TiltCard3D
                   intensity={5}
-                  className="rounded-2xl border border-[#BAE6FD] bg-gradient-to-br from-white/98 to-[#EFF7FF]/95 p-5 sm:p-6 shadow-[0_28px_72px_-20px_rgba(2,132,199,0.25),0_0_40px_-20px_rgba(56,189,248,0.28)] dark:border-[#A7FFC9]/20 dark:from-[#0A1B12]/95 dark:to-[#030705]/98 dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.9),0_0_50px_-20px_rgba(0,200,117,0.35)]"
+                  className="rounded-2xl border border-[#BAE6FD] bg-gradient-to-br from-white/98 to-[#EFF7FF]/95 p-5 sm:p-6 shadow-[0_28px_72px_-20px_rgba(2,132,199,0.25),0_0_40px_-20px_rgba(56,189,248,0.28)] dark:border-[#D4D4D8]/20 dark:from-[#121216]/95 dark:to-[#050506]/98 dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.9),0_0_50px_-20px_rgba(255,255,255,0.35)]"
                 >
                   {/* Window Chrome */}
-                  <div className="flex items-center justify-between border-b border-[#CFE4F7] pb-3.5 dark:border-[#1B3B2B]">
+                  <div className="flex items-center justify-between border-b border-[#CFE4F7] pb-3.5 dark:border-[#27272A]">
                     <div className="flex items-center gap-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#BAE6FD] dark:bg-[#1B3B2B]" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8] dark:bg-[#00C875]/60" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#0284C7] dark:bg-[#39FF88]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#BAE6FD] dark:bg-[#27272A]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8] dark:bg-[#FFFFFF]/60" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#0284C7] dark:bg-[#FFFFFF]" />
                     </div>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-0.5 text-[10px] font-semibold tracking-wider text-[#0369A1] uppercase dark:border-[#1B3B2B] dark:bg-[#06140D] dark:text-[#A7FFC9]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7] dark:bg-[#39FF88] animate-pulse" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-0.5 text-[10px] font-semibold tracking-wider text-[#0369A1] uppercase dark:border-[#27272A] dark:bg-[#0D0D10] dark:text-[#D4D4D8]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7] dark:bg-[#FFFFFF] animate-pulse" aria-hidden="true" />
                       Global HR · {current.label}
                     </span>
                   </div>
@@ -347,15 +347,15 @@ export function ProductShowcaseSection() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                         whileHover={{ y: -3, transition: { duration: 0.18 } }}
-                        className="rounded-xl border border-[#CFE4F7] bg-white p-3 sm:p-3.5 shadow-sm transition-colors hover:border-[#0284C7] dark:border-[#1B3B2B] dark:bg-[#06140D]/90 dark:shadow-none dark:hover:border-[#39FF88]/60"
+                        className="rounded-xl border border-[#CFE4F7] bg-white p-3 sm:p-3.5 shadow-sm transition-colors hover:border-[#0284C7] dark:border-[#27272A] dark:bg-[#0D0D10]/90 dark:shadow-none dark:hover:border-[#FFFFFF]/60"
                       >
-                        <p className="text-[10px] sm:text-[11px] font-medium text-[#4A6580] dark:text-[#A3B5AA]">
+                        <p className="text-[10px] sm:text-[11px] font-medium text-[#4A6580] dark:text-[#A1A1AA]">
                           {kpi.label}
                         </p>
                         <p className="mt-1 font-heading text-lg sm:text-2xl font-bold text-[#0C2340] dark:text-white tabular-nums">
                           <AnimatedKpiValue raw={kpi.value} />
                         </p>
-                        <span className="mt-1 inline-block rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[10px] font-semibold text-[#0284C7] dark:bg-[#00C875]/15 dark:text-[#39FF88]">
+                        <span className="mt-1 inline-block rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[10px] font-semibold text-[#0284C7] dark:bg-[#FFFFFF]/15 dark:text-white">
                           {kpi.delta}
                         </span>
                       </motion.div>
@@ -363,14 +363,14 @@ export function ProductShowcaseSection() {
                   </div>
 
                   {/* Interactive Hover Bar Visualization */}
-                  <div className="mt-5 rounded-xl border border-[#CFE4F7] bg-white/95 p-4 shadow-sm dark:border-[#1B3B2B] dark:bg-[#06140D]/80 dark:shadow-none">
+                  <div className="mt-5 rounded-xl border border-[#CFE4F7] bg-white/95 p-4 shadow-sm dark:border-[#27272A] dark:bg-[#0D0D10]/80 dark:shadow-none">
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-xs font-semibold text-[#0C2340] dark:text-white">
                         {current.label} Trend
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#0284C7] dark:text-[#39FF88]">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#0284C7] dark:text-white">
                         {hoveredBar !== null ? (
-                          <span className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[#0369A1] dark:bg-[#00C875]/20 dark:text-[#A7FFC9]">
+                          <span className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[#0369A1] dark:bg-[#FFFFFF]/20 dark:text-[#D4D4D8]">
                             Period {hoveredBar + 1}: {current.bars[hoveredBar]}%
                           </span>
                         ) : (
@@ -401,7 +401,7 @@ export function ProductShowcaseSection() {
                                 ease: [0.22, 1, 0.36, 1],
                               }}
                               style={{ transformOrigin: "bottom" }}
-                              className="relative w-full overflow-hidden rounded-t-md bg-gradient-to-t from-[#0369A1] via-[#0284C7] to-[#38BDF8] shadow-[0_6px_16px_-6px_rgba(2,132,199,0.5)] dark:from-[#062B18] dark:via-[#00C875] dark:to-[#39FF88] dark:shadow-[0_0_18px_-4px_rgba(57,255,136,0.7)]"
+                              className="relative w-full overflow-hidden rounded-t-md bg-gradient-to-t from-[#0369A1] via-[#0284C7] to-[#38BDF8] shadow-[0_6px_16px_-6px_rgba(2,132,199,0.5)] dark:from-[#18181B] dark:via-[#FFFFFF] dark:to-[#FFFFFF] dark:shadow-[0_0_18px_-4px_rgba(255,255,255,0.28)]"
                             >
                               <span
                                 aria-hidden="true"
@@ -423,20 +423,20 @@ export function ProductShowcaseSection() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.35, delay: 0.16 + idx * 0.07 }}
                         whileHover={{ x: 3, transition: { duration: 0.15 } }}
-                        className="rounded-lg border border-[#CFE4F7] bg-white px-3.5 py-2.5 text-xs transition-colors hover:border-[#0284C7]/60 dark:border-[#1B3B2B]/80 dark:bg-[#0A1B12]/75 dark:hover:border-[#39FF88]/45"
+                        className="rounded-lg border border-[#CFE4F7] bg-white px-3.5 py-2.5 text-xs transition-colors hover:border-[#0284C7]/60 dark:border-[#27272A]/80 dark:bg-[#121216]/75 dark:hover:border-[#FFFFFF]/45"
                       >
                         <div className="flex items-center justify-between gap-3">
                           <span className="font-semibold text-[#0C2340] dark:text-white">{row.name}</span>
                           <div className="flex items-center gap-3">
-                            <span className="hidden sm:inline-block rounded-full bg-[#E0F2FE] border border-[#BAE6FD] px-2 py-0.5 text-[10px] font-semibold text-[#0369A1] dark:bg-[#062B18] dark:border-[#00C875]/30 dark:text-[#A7FFC9]">
+                            <span className="hidden sm:inline-block rounded-full bg-[#E0F2FE] border border-[#BAE6FD] px-2 py-0.5 text-[10px] font-semibold text-[#0369A1] dark:bg-[#18181B] dark:border-[#FFFFFF]/30 dark:text-[#D4D4D8]">
                               {row.status}
                             </span>
-                            <span className="font-heading font-bold text-[#0284C7] dark:text-[#39FF88] tabular-nums">
+                            <span className="font-heading font-bold text-[#0284C7] dark:text-white tabular-nums">
                               {row.progress}
                             </span>
                           </div>
                         </div>
-                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E0F2FE] dark:bg-[#133122]">
+                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E0F2FE] dark:bg-[#232329]">
                           <motion.div
                             initial={{ width: "0%" }}
                             animate={{ width: row.progress }}
@@ -445,7 +445,7 @@ export function ProductShowcaseSection() {
                               delay: 0.2 + idx * 0.08,
                               ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#00C875] dark:to-[#39FF88]"
+                            className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF]"
                           />
                         </div>
                       </motion.div>

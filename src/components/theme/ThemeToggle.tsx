@@ -29,13 +29,13 @@ export function ThemeToggle({
       aria-label={label}
       title={label}
       className={cn(
-        "inline-flex h-9 items-center justify-center gap-2 rounded-full border border-[#BAE6FD] bg-white/90 text-[#0284C7] transition-all duration-200 hover:border-[#0284C7] hover:bg-[#E0F2FE] hover:text-[#0C2340] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:text-[#A7FFC9] dark:hover:border-[#39FF88]/60 dark:hover:bg-[#133122] dark:hover:text-white dark:focus-visible:ring-[#00C875]",
+        "inline-flex h-9 items-center justify-center gap-2 rounded-full border border-[#BAE6FD] bg-white/90 text-[#0284C7] transition-all duration-200 hover:border-[#0284C7] hover:bg-[#E0F2FE] hover:text-[#0C2340] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:border-[#27272A] dark:bg-[#121216] dark:text-[#D4D4D8] dark:hover:border-[#FFFFFF]/60 dark:hover:bg-[#232329] dark:hover:text-white dark:focus-visible:ring-[#FFFFFF]",
         showLabel ? "px-3.5 text-xs font-semibold" : "w-9",
         className
       )}
     >
       {activeDark ? (
-        <Sun className="h-4 w-4 text-[#39FF88] transition-transform duration-200" aria-hidden="true" />
+        <Sun className="h-4 w-4 text-[#FFFFFF] transition-transform duration-200" aria-hidden="true" />
       ) : (
         <Moon className="h-4 w-4 text-[#0284C7] transition-transform duration-200" aria-hidden="true" />
       )}

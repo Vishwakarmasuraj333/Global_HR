@@ -69,19 +69,19 @@ export function EmeraldSphereFallback({
       className={`pointer-events-none flex items-center justify-center ${className}`}
     >
       <div className={`relative ${sizeClass}`}>
-        <div className="animate-pulse-glow absolute inset-[-18%] rounded-full bg-[radial-gradient(circle,rgba(0,200,117,0.30)_0%,rgba(6,43,24,0.18)_45%,transparent_72%)] blur-2xl" />
-        <div className="animate-spin-slow absolute inset-[4%] rounded-full border border-[#39FF88]/20 border-dashed" />
+        <div className="animate-pulse-glow absolute inset-[-18%] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.30)_0%,rgba(24,24,27,0.18)_45%,transparent_72%)] blur-2xl" />
+        <div className="animate-spin-slow absolute inset-[4%] rounded-full border border-[#FFFFFF]/20 border-dashed" />
         <div
-          className="absolute inset-[-6%] rounded-full border border-[#00C875]/18"
+          className="absolute inset-[-6%] rounded-full border border-[#FFFFFF]/18"
           style={{ transform: "rotateX(68deg) rotateZ(18deg)" }}
         />
         <div
           className="absolute inset-[10%] rounded-full"
           style={{
             background:
-              "radial-gradient(circle at 38% 32%, rgba(167,255,201,0.55) 0%, rgba(57,255,136,0.28) 28%, rgba(0,200,117,0.16) 52%, rgba(6,43,24,0.45) 74%, rgba(3,7,5,0.92) 100%)",
+              "radial-gradient(circle at 38% 32%, rgba(212,212,216,0.55) 0%, rgba(255,255,255,0.28) 28%, rgba(255,255,255,0.16) 52%, rgba(24,24,27,0.45) 74%, rgba(5,5,6,0.92) 100%)",
             boxShadow:
-              "inset 0 0 56px rgba(57,255,136,0.35), 0 0 70px rgba(0,200,117,0.32)",
+              "inset 0 0 56px rgba(255,255,255,0.35), 0 0 70px rgba(255,255,255,0.32)",
           }}
         />
         <svg
@@ -90,9 +90,9 @@ export function EmeraldSphereFallback({
         >
           <defs>
             <radialGradient id={`ghr-dot-fade-${variant}`} cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#A7FFC9" stopOpacity="0.95" />
-              <stop offset="58%" stopColor="#00C875" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#062B18" stopOpacity="0" />
+              <stop offset="0%" stopColor="#D4D4D8" stopOpacity="0.95" />
+              <stop offset="58%" stopColor="#FFFFFF" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#18181B" stopOpacity="0" />
             </radialGradient>
           </defs>
           {Array.from({ length: 7 }).map((_, i) => {

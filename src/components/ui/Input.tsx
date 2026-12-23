@@ -27,7 +27,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             htmlFor={inputId}
             className={cn(
               "block text-xs font-semibold mb-1.5",
-              theme === "dark" ? "text-[#A3B5AA]" : "text-[#546B5E] dark:text-[#A3B5AA]"
+              theme === "dark" ? "text-[#A1A1AA]" : "text-[#546B5E] dark:text-[#A1A1AA]"
             )}
           >
             {label}
@@ -43,8 +43,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               "w-full h-11 px-3.5 text-sm rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2",
               isPassword && "pr-11",
               theme === "dark"
-                ? "bg-[#06140D]/80 border border-[#1B3B2B] text-white placeholder:text-[#6B8777] focus:border-[#00C875] focus:ring-[#00C875]/35"
-                : "bg-white border border-[#D8E5DD] text-[#091710] placeholder:text-slate-400 focus:border-[#00C875] focus:ring-[#00C875]/25 dark:bg-[#06140D] dark:border-[#1B3B2B] dark:text-white dark:placeholder:text-[#6B8777]",
+                ? "bg-[#0D0D10]/80 border border-[#27272A] text-white placeholder:text-[#6B8777] focus:border-[#FFFFFF] focus:ring-[#FFFFFF]/35"
+                : "bg-white border border-[#D8E5DD] text-[#0E0E12] placeholder:text-slate-400 focus:border-[#FFFFFF] focus:ring-[#FFFFFF]/25 dark:bg-[#0D0D10] dark:border-[#27272A] dark:text-white dark:placeholder:text-[#6B8777]",
               error && "border-red-500 focus:border-red-500 focus:ring-red-200",
               className
             )}
@@ -58,10 +58,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               aria-pressed={showPassword}
               title={showPassword ? "Hide password" : "Show password"}
               className={cn(
-                "absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C875]",
+                "absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]",
                 theme === "dark"
-                  ? "text-[#A3B5AA] hover:bg-white/10 hover:text-white"
-                  : "text-slate-500 hover:bg-slate-100 hover:text-[#062B18] dark:text-[#A3B5AA] dark:hover:bg-[#133122] dark:hover:text-white"
+                  ? "text-[#A1A1AA] hover:bg-white/10 hover:text-white"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#232329] dark:hover:text-white"
               )}
             >
               {showPassword ? (

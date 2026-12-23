@@ -66,11 +66,11 @@ export default async function DashboardPage({
   const activeSub = primaryOrg?.subscriptions[0] ?? null;
 
   return (
-    <div className="min-h-screen bg-[#F0F7FF] flex flex-col transition-colors duration-200 dark:bg-[#030705]">
+    <div className="min-h-screen bg-[#F0F7FF] flex flex-col transition-colors duration-200 dark:bg-[#050506]">
       {/* Top Workspace Bar */}
       <header
         data-workspace="dashboard"
-        className="sticky top-0 z-30 border-b border-[#CFE4F7] bg-[#F4F9FF]/95 backdrop-blur-md shadow-sm dark:border-[#1B3B2B] dark:bg-[#06140D]/95"
+        className="sticky top-0 z-30 border-b border-[#CFE4F7] bg-[#F4F9FF]/95 backdrop-blur-md shadow-sm dark:border-[#27272A] dark:bg-[#0D0D10]/95"
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
@@ -86,8 +86,8 @@ export default async function DashboardPage({
                 <BrandLogo variant="dark" size="sm" />
               </span>
             </Link>
-            <span className="hidden sm:inline-block h-5 w-px bg-[#CFE4F7] dark:bg-[#1B3B2B]" />
-            <span className="hidden sm:inline-block text-xs font-semibold text-[#4A6580] dark:text-[#A3B5AA]">
+            <span className="hidden sm:inline-block h-5 w-px bg-[#CFE4F7] dark:bg-[#27272A]" />
+            <span className="hidden sm:inline-block text-xs font-semibold text-[#4A6580] dark:text-[#A1A1AA]">
               Account Workspace
             </span>
           </div>
@@ -96,7 +96,7 @@ export default async function DashboardPage({
             <ThemeToggle />
             <Link
               href="/hrms"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0284C7] px-3.5 sm:px-4 text-xs font-bold text-white hover:bg-[#0369A1] transition-colors shadow-sm dark:bg-[#00C875] dark:text-[#030705] dark:hover:bg-[#39FF88] dark:shadow-glow-sm"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0284C7] px-3.5 sm:px-4 text-xs font-bold text-white hover:bg-[#0369A1] transition-colors shadow-sm dark:bg-[#FFFFFF] dark:text-[#050506] dark:hover:bg-[#FFFFFF] dark:shadow-glow-sm"
             >
               <span className="hidden sm:inline">Enterprise</span> HRMS
               <ArrowRight className="h-3.5 w-3.5" />
@@ -104,7 +104,7 @@ export default async function DashboardPage({
             {isAdminRole(user.role.slug) && (
               <Link
                 href="/admin"
-                className="hidden md:inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0C2340] px-4 text-xs font-semibold text-white hover:bg-[#0369A1] transition-colors dark:border dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:hover:bg-[#133122] dark:text-[#A7FFC9]"
+                className="hidden md:inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0C2340] px-4 text-xs font-semibold text-white hover:bg-[#0369A1] transition-colors dark:border dark:border-[#27272A] dark:bg-[#121216] dark:hover:bg-[#232329] dark:text-[#D4D4D8]"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Admin Console
@@ -129,7 +129,7 @@ export default async function DashboardPage({
         )}
 
         {/* Welcome Header */}
-        <div className="rounded-2xl bg-gradient-to-r from-[#0C2340] via-[#0369A1] to-[#0284C7] dark:from-[#030705] dark:via-[#062B18] dark:to-[#008F54] dark:border dark:border-[#00C875]/30 p-6 sm:p-8 text-white shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-2xl bg-gradient-to-r from-[#0C2340] via-[#0369A1] to-[#0284C7] dark:from-[#050506] dark:via-[#18181B] dark:to-[#008F54] dark:border dark:border-[#FFFFFF]/30 p-6 sm:p-8 text-white shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-sky-200">
               {user.role.name}
@@ -323,7 +323,7 @@ export default async function DashboardPage({
             </Link>
             <Link
               href="/contact"
-              className="rounded-full bg-[#0284C7] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0369A1] dark:bg-[#00C875] dark:text-[#030705] dark:hover:bg-[#39FF88] transition-colors"
+              className="rounded-full bg-[#0284C7] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:hover:bg-[#FFFFFF] transition-colors"
             >
               Contact Support
             </Link>

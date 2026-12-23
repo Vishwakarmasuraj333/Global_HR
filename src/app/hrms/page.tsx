@@ -106,9 +106,9 @@ export default async function HrmsOverviewPage() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0C2340] via-[#0369A1] to-[#0284C7] border border-[#0284C7]/25 dark:from-[#030705] dark:via-[#062B18] dark:to-[#008F54] dark:border-[#00C875]/30 p-6 text-white shadow-card">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0C2340] via-[#0369A1] to-[#0284C7] border border-[#0284C7]/25 dark:from-[#050506] dark:via-[#18181B] dark:to-[#008F54] dark:border-[#FFFFFF]/30 p-6 text-white shadow-card">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#BAE6FD] dark:text-[#A7FFC9]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#BAE6FD] dark:text-[#D4D4D8]">
             Live Database Overview
           </p>
           <h1 className="mt-1 font-heading text-2xl sm:text-3xl font-bold">
@@ -128,7 +128,7 @@ export default async function HrmsOverviewPage() {
           </a>
           <Link
             href="/hrms/employees"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full !bg-white px-4 text-xs font-bold !text-[#0284C7] hover:!bg-[#E0F2FE] dark:!bg-[#00C875] dark:!text-[#030705] dark:hover:!bg-[#39FF88] transition-colors shadow-sm"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full !bg-white px-4 text-xs font-bold !text-[#0284C7] hover:!bg-[#E0F2FE] dark:!bg-[#FFFFFF] dark:!text-[#050506] dark:hover:!bg-[#FFFFFF] transition-colors shadow-sm"
           >
             Manage Team
             <ArrowRight className="h-3.5 w-3.5" />
@@ -187,9 +187,9 @@ export default async function HrmsOverviewPage() {
                       <span className="text-brand-charcoal">{d.name}</span>
                       <span className="text-brand-dark">{d._count.employees}</span>
                     </div>
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E0F2FE] dark:bg-[#133122]">
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E0F2FE] dark:bg-[#232329]">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#00C875] dark:to-[#39FF88] transition-all duration-500"
+                        className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] transition-all duration-500"
                         style={{ width: `${Math.max(6, pct)}%` }}
                       />
                     </div>

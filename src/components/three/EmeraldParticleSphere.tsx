@@ -114,8 +114,8 @@ const SPHERE_FRAGMENT_SHADER = /* glsl */ `
         alpha *= (0.50 + vIntensity * 0.36);
       }
     } else {
-      vec3 emerald   = vec3(0.000, 0.784, 0.459);   // #00C875
-      vec3 neonGreen = vec3(0.224, 1.000, 0.533);   // #39FF88
+      vec3 emerald   = vec3(0.000, 0.784, 0.459);   // #FFFFFF
+      vec3 neonGreen = vec3(0.224, 1.000, 0.533);   // #FFFFFF
       vec3 softMint  = vec3(0.840, 1.000, 0.900);   // #D6FFE6
 
       col = mix(emerald, neonGreen, smoothstep(0.22, 0.78, vIntensity));
@@ -326,7 +326,7 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
     const stGeo = new THREE.BufferGeometry();
     stGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
     const stMat = new THREE.PointsMaterial({
-      color: new THREE.Color(isSky ? "#0369A1" : "#A7FFC9"),
+      color: new THREE.Color(isSky ? "#0369A1" : "#D4D4D8"),
       size: isSky ? 0.072 : 0.042,
       transparent: true,
       opacity: isSky ? 0.65 : 0.52,
@@ -336,7 +336,7 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
 
     const rg1 = new THREE.TorusGeometry(2.85, 0.013, 10, 140);
     const rm1 = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(isSky ? "#0284C7" : "#39FF88"),
+      color: new THREE.Color(isSky ? "#0284C7" : "#FFFFFF"),
       transparent: true,
       opacity: isSky ? 0.58 : 0.42,
       blending: isSky ? THREE.NormalBlending : THREE.AdditiveBlending,
@@ -345,7 +345,7 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
 
     const rg2 = new THREE.TorusGeometry(3.25, 0.009, 10, 140);
     const rm2 = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(isSky ? "#0EA5E9" : "#00C875"),
+      color: new THREE.Color(isSky ? "#0EA5E9" : "#FFFFFF"),
       transparent: true,
       opacity: isSky ? 0.46 : 0.3,
       blending: isSky ? THREE.NormalBlending : THREE.AdditiveBlending,

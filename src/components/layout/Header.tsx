@@ -140,17 +140,17 @@ function NavDropdown({
         aria-haspopup="menu"
         data-active={isActive || isOpen ? "true" : "false"}
         className={cn(
-          "nav-link-animated inline-flex h-9 items-center gap-1 px-1 text-[13.5px] font-medium tracking-[0.01em] transition-colors duration-200 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#39FF88] rounded-md",
+          "nav-link-animated inline-flex h-9 items-center gap-1 px-1 text-[13.5px] font-medium tracking-[0.01em] transition-colors duration-200 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#FFFFFF] rounded-md",
           isActive || isOpen
-            ? "text-[#0284C7] font-semibold dark:text-[#39FF88]"
-            : "text-[#0C2340]/85 hover:text-[#0284C7] dark:text-[#C6D6CC] dark:hover:text-white"
+            ? "text-[#0284C7] font-semibold dark:text-white"
+            : "text-[#0C2340]/85 hover:text-[#0284C7] dark:text-[#D4D4D8] dark:hover:text-white"
         )}
       >
         <span>{label}</span>
         <ChevronDown
           className={cn(
             "h-3.5 w-3.5 transition-transform duration-200 opacity-80",
-            isOpen && "rotate-180 text-[#0284C7] dark:text-[#39FF88]"
+            isOpen && "rotate-180 text-[#0284C7] dark:text-white"
           )}
           aria-hidden="true"
         />
@@ -161,11 +161,11 @@ function NavDropdown({
           role="menu"
           className="animate-dropdown-in absolute left-1/2 -translate-x-1/2 top-full pt-3 z-50 w-[444px]"
         >
-          <div className="relative overflow-hidden rounded-2xl border border-[#CFE4F7] bg-white p-2.5 shadow-[0_24px_64px_-12px_rgba(12,35,64,0.24),0_6px_20px_-4px_rgba(2,132,199,0.14)] dark:border-[#1B3B2B] dark:bg-[#06140D] dark:shadow-[0_26px_64px_-16px_rgba(0,0,0,0.92),0_0_40px_-14px_rgba(0,200,117,0.42)]">
+          <div className="relative overflow-hidden rounded-2xl border border-[#CFE4F7] bg-white p-2.5 shadow-[0_24px_64px_-12px_rgba(12,35,64,0.24),0_6px_20px_-4px_rgba(2,132,199,0.14)] dark:border-[#27272A] dark:bg-[#0D0D10] dark:shadow-[0_26px_64px_-16px_rgba(0,0,0,0.92),0_0_40px_-14px_rgba(255,255,255,0.42)]">
             {/* Subtle top accent hairline (solid crisp surface — zero distracting dots or bleed-through) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-transparent via-[#0284C7] to-transparent dark:via-[#39FF88]"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-transparent via-[#0284C7] to-transparent dark:via-[#FFFFFF]"
             />
             <div className="relative z-10 space-y-1.5">
               {items.map((item) => {
@@ -176,9 +176,9 @@ function NavDropdown({
                     href={item.href}
                     prefetch
                     role="menuitem"
-                    className="group flex items-center gap-3.5 rounded-xl border border-transparent p-2 transition-all duration-200 hover:translate-x-0.5 hover:border-[#BAE6FD] hover:bg-[#F0F7FF] hover:shadow-[0_10px_24px_-12px_rgba(2,132,199,0.3)] dark:hover:border-[#00C875]/45 dark:hover:bg-[#0D2618] dark:hover:shadow-[0_8px_24px_-12px_rgba(0,200,117,0.35)]"
+                    className="group flex items-center gap-3.5 rounded-xl border border-transparent p-2 transition-all duration-200 hover:translate-x-0.5 hover:border-[#BAE6FD] hover:bg-[#F0F7FF] hover:shadow-[0_10px_24px_-12px_rgba(2,132,199,0.3)] dark:hover:border-[#FFFFFF]/45 dark:hover:bg-[#1A1A1F] dark:hover:shadow-[0_8px_24px_-12px_rgba(255,255,255,0.35)]"
                   >
-                    <div className="relative h-16 w-[96px] shrink-0 overflow-hidden rounded-xl border border-[#DCEBFA] bg-[#E8F4FF] shadow-sm ring-1 ring-inset ring-black/5 dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:ring-white/10">
+                    <div className="relative h-16 w-[96px] shrink-0 overflow-hidden rounded-xl border border-[#DCEBFA] bg-[#E8F4FF] shadow-sm ring-1 ring-inset ring-black/5 dark:border-[#27272A] dark:bg-[#121216] dark:ring-white/10">
                       <Image
                         src={item.image}
                         alt={item.label}
@@ -190,15 +190,15 @@ function NavDropdown({
                           item.imagePos ?? "object-center"
                         )}
                       />
-                      <span className="absolute bottom-1 left-1 flex h-5 w-5 items-center justify-center rounded-md bg-white/95 text-[#0284C7] shadow-sm dark:bg-[#06140D]/90 dark:text-[#39FF88]">
+                      <span className="absolute bottom-1 left-1 flex h-5 w-5 items-center justify-center rounded-md bg-white/95 text-[#0284C7] shadow-sm dark:bg-[#0D0D10]/90 dark:text-white">
                         <Icon className="h-3 w-3" aria-hidden="true" />
                       </span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[14px] font-bold text-[#0C2340] group-hover:text-[#0284C7] transition-colors dark:text-white dark:group-hover:text-[#39FF88]">
+                      <p className="text-[14px] font-bold text-[#0C2340] group-hover:text-[#0284C7] transition-colors dark:text-white dark:group-hover:text-[#FFFFFF]">
                         {item.label}
                       </p>
-                      <p className="mt-0.5 text-[12px] leading-snug text-[#516A84] dark:text-[#A3B5AA]">
+                      <p className="mt-0.5 text-[12px] leading-snug text-[#516A84] dark:text-[#A1A1AA]">
                         {item.description}
                       </p>
                     </div>
@@ -274,7 +274,7 @@ export function Header() {
   const companyActive = COMPANY_MENU.some((i) => pathname.startsWith(i.href));
 
   return (
-    <header className="animate-header-in sticky top-0 z-40 w-full bg-[#F0F7FF]/95 border-b border-[#CFE4F7] shadow-[0_4px_24px_rgba(2,132,199,0.08)] backdrop-blur-xl transition-colors duration-300 dark:bg-[#030705]/90 dark:border-[#1B3B2B]/80 dark:shadow-[0_6px_30px_rgba(0,0,0,0.45)]">
+    <header className="animate-header-in sticky top-0 z-40 w-full bg-[#F0F7FF]/95 border-b border-[#CFE4F7] shadow-[0_4px_24px_rgba(2,132,199,0.08)] backdrop-blur-xl transition-colors duration-300 dark:bg-[#050506]/90 dark:border-[#27272A]/80 dark:shadow-[0_6px_30px_rgba(0,0,0,0.45)]">
       <div
         ref={navRef}
         className="mx-auto flex h-[74px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
@@ -304,8 +304,8 @@ export function Header() {
             className={cn(
               "nav-link-animated inline-flex h-9 items-center px-1 text-[13.5px] font-medium tracking-[0.01em] transition-colors duration-200 whitespace-nowrap",
               pathname === "/"
-                ? "text-[#0284C7] font-semibold dark:text-[#39FF88]"
-                : "text-[#0C2340]/85 hover:text-[#0284C7] dark:text-[#C6D6CC] dark:hover:text-white"
+                ? "text-[#0284C7] font-semibold dark:text-white"
+                : "text-[#0C2340]/85 hover:text-[#0284C7] dark:text-[#D4D4D8] dark:hover:text-white"
             )}
           >
             Home
@@ -327,8 +327,8 @@ export function Header() {
             className={cn(
               "nav-link-animated inline-flex h-9 items-center px-1 text-[13.5px] font-medium tracking-[0.01em] transition-colors duration-200 whitespace-nowrap",
               pathname.startsWith("/pricing-plan")
-                ? "text-[#0284C7] font-semibold dark:text-[#39FF88]"
-                : "text-[#0C2340]/85 hover:text-[#0284C7] dark:text-[#C6D6CC] dark:hover:text-white"
+                ? "text-[#0284C7] font-semibold dark:text-white"
+                : "text-[#0C2340]/85 hover:text-[#0284C7] dark:text-[#D4D4D8] dark:hover:text-white"
             )}
           >
             Pricing
@@ -347,15 +347,15 @@ export function Header() {
 
         {/* Right Desktop Action Cluster */}
         <div className="hidden lg:flex items-center gap-3 shrink-0">
-          <ThemeToggle className="border-[#BAE6FD] bg-white text-[#0284C7] hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:text-[#A7FFC9] dark:hover:border-[#00C875]/60 dark:hover:bg-[#133122] dark:hover:text-white" />
+          <ThemeToggle className="border-[#BAE6FD] bg-white text-[#0284C7] hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#27272A] dark:bg-[#121216] dark:text-[#D4D4D8] dark:hover:border-[#FFFFFF]/60 dark:hover:bg-[#232329] dark:hover:text-white" />
 
           <Link
             href="/login"
             className={cn(
               "inline-flex h-9 items-center rounded-full border px-4 text-[13px] font-semibold transition-all duration-200 whitespace-nowrap",
               pathname.startsWith("/login")
-                ? "border-[#0284C7] bg-[#E0F2FE] text-[#0369A1] dark:border-[#39FF88] dark:bg-[#00C875]/15 dark:text-[#39FF88]"
-                : "border-[#BAE6FD] bg-white text-[#0C2340] hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#1B3B2B] dark:bg-[#06140D] dark:text-[#E6F2EB] dark:hover:border-[#00C875]/60 dark:hover:text-white"
+                ? "border-[#0284C7] bg-[#E0F2FE] text-[#0369A1] dark:border-[#FFFFFF] dark:bg-[#FFFFFF]/15 dark:text-white"
+                : "border-[#BAE6FD] bg-white text-[#0C2340] hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#27272A] dark:bg-[#0D0D10] dark:text-[#F4F4F5] dark:hover:border-[#FFFFFF]/60 dark:hover:text-white"
             )}
           >
             Web Login
@@ -363,10 +363,10 @@ export function Header() {
 
           <Link
             href="/register"
-            className="btn-cinematic-pill group h-9 bg-[#0284C7] pl-4 pr-1.5 text-[13px] font-bold text-white shadow-[0_6px_20px_-6px_rgba(2,132,199,0.55)] hover:bg-[#0369A1] dark:bg-[#00C875] dark:text-[#030705] dark:shadow-[0_0_24px_-6px_rgba(0,200,117,0.7)] dark:hover:bg-[#39FF88] whitespace-nowrap"
+            className="btn-cinematic-pill group h-9 bg-[#0284C7] pl-4 pr-1.5 text-[13px] font-bold text-white shadow-[0_6px_20px_-6px_rgba(2,132,199,0.55)] hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:shadow-[0_0_24px_-6px_rgba(255,255,255,0.28)] dark:hover:bg-[#FFFFFF] whitespace-nowrap"
           >
             <span>Free Trial</span>
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#030705] dark:text-[#39FF88]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#050506] dark:text-white">
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
           </Link>
@@ -374,7 +374,7 @@ export function Header() {
 
         {/* Mobile Actions: Theme Toggle + Hamburger */}
         <div className="flex items-center gap-2 lg:hidden">
-          <ThemeToggle className="border-[#BAE6FD] bg-white text-[#0284C7] hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#1B3B2B] dark:bg-[#0A1B12] dark:text-[#A7FFC9] dark:hover:border-[#00C875]/60 dark:hover:bg-[#133122] dark:hover:text-white" />
+          <ThemeToggle className="border-[#BAE6FD] bg-white text-[#0284C7] hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#27272A] dark:bg-[#121216] dark:text-[#D4D4D8] dark:hover:border-[#FFFFFF]/60 dark:hover:bg-[#232329] dark:hover:text-white" />
           <MobileNavigation />
         </div>
       </div>

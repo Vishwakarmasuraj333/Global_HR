@@ -81,7 +81,7 @@ export default function AboutUsPage() {
       {/* 1. HERO BANNER — Matching globalhruk.com/about-us customer happiness theme */}
       <section
         aria-labelledby="about-hero-heading"
-        className="relative w-full overflow-hidden bg-[#E6F3FF] text-[#0C2340] dark:bg-[#030705] dark:text-white min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] flex items-center border-b border-[#CFE4F7] dark:border-[#1B3B2B]/60"
+        className="relative w-full overflow-hidden bg-[#E6F3FF] text-[#0C2340] dark:bg-[#050506] dark:text-white min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] flex items-center border-b border-[#CFE4F7] dark:border-[#27272A]/60"
       >
         <Image
           src="/images/about-hero.jpg"
@@ -95,14 +95,14 @@ export default function AboutUsPage() {
         {/* Dual-theme sky-blue / emerald directional overlay so smiley shines on left and text pops on right */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F0F7FF]/90 via-[#E6F3FF]/75 to-[#DFF0FF]/85 md:bg-gradient-to-r md:from-transparent md:via-[#E6F3FF]/75 md:to-[#F0F7FF] dark:from-[#030705]/90 dark:via-[#06140D]/70 dark:to-[#030705]/85 dark:md:from-transparent dark:md:via-[#062B18]/72 dark:md:to-[#030705]/95"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F0F7FF]/90 via-[#E6F3FF]/75 to-[#DFF0FF]/85 md:bg-gradient-to-r md:from-transparent md:via-[#E6F3FF]/75 md:to-[#F0F7FF] dark:from-[#050506]/90 dark:via-[#0D0D10]/70 dark:to-[#050506]/85 dark:md:from-transparent dark:md:via-[#18181B]/72 dark:md:to-[#050506]/95"
         />
-        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-60" />
+        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-white opacity-60" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1170px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="md:ml-auto md:max-w-lg lg:max-w-xl text-center md:text-left">
-            <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-[#00C875]/35 dark:bg-[#062B18]/75 dark:text-[#A7FFC9] backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#39FF88]" aria-hidden="true" />
+            <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-[#FFFFFF]/35 dark:bg-[#18181B]/75 dark:text-[#D4D4D8] backdrop-blur-sm">
+              <Sparkles className="h-3.5 w-3.5 text-[#0284C7] dark:text-white" aria-hidden="true" />
               Who We Are
             </span>
 
@@ -121,7 +121,7 @@ export default function AboutUsPage() {
             <div className="animate-hero-up anim-delay-3 mt-7 flex flex-col sm:flex-row items-center md:items-start justify-center md:justify-start gap-3">
               <Link
                 href="/showcase"
-                className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#0284C7] px-6 text-sm font-bold text-white shadow-[0_8px_24px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-[#00C875] dark:text-[#030705] dark:shadow-[0_0_24px_-6px_rgba(0,200,117,0.6)] dark:hover:bg-[#39FF88] transition-colors"
+                className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#0284C7] px-6 text-sm font-bold text-white shadow-[0_8px_24px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:shadow-[0_0_24px_-6px_rgba(255,255,255,0.28)] dark:hover:bg-[#FFFFFF] transition-colors"
               >
                 Explore Showcase
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -137,7 +137,7 @@ export default function AboutUsPage() {
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7]/75 to-transparent dark:via-[#39FF88]/80"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7]/75 to-transparent dark:via-[#FFFFFF]/80"
         />
       </section>
 

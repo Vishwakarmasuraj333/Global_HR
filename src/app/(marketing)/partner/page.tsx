@@ -35,22 +35,22 @@ export default async function PartnerPage() {
         imageClassName="object-[50%_38%]"
       />
 
-      <section className="relative overflow-hidden py-16 bg-gradient-to-b from-[#EFF7FF] via-[#F6FAFF] to-[#E6F2FF] dark:bg-none dark:bg-[#06140D]">
-        <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-70" />
+      <section className="relative overflow-hidden py-16 bg-gradient-to-b from-[#EFF7FF] via-[#F6FAFF] to-[#E6F2FF] dark:bg-none dark:bg-[#0D0D10]">
+        <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-white opacity-70" />
         <div className="relative z-10 mx-auto max-w-[1170px] px-4 sm:px-6 lg:px-8">
           {partnerRecord ? (
-            <div className="rounded-2xl border border-[#BAE6FD] bg-white/95 p-7 shadow-sm mb-10 dark:border-[#1B3B2B] dark:bg-[#0A1B12]">
+            <div className="rounded-2xl border border-[#BAE6FD] bg-white/95 p-7 shadow-sm mb-10 dark:border-[#27272A] dark:bg-[#121216]">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7] dark:text-[#39FF88]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7] dark:text-white">
                     Authenticated Partner Profile
                   </p>
                   <h2 className="mt-1 font-heading text-2xl font-bold text-[#0C2340] dark:text-white">
                     {partnerRecord.companyName}
                   </h2>
-                  <p className="mt-1 text-sm text-[#4A6580] dark:text-[#A3B5AA]">
+                  <p className="mt-1 text-sm text-[#4A6580] dark:text-[#A1A1AA]">
                     Partner Code:{" "}
-                    <span className="font-mono font-semibold text-[#0284C7] dark:text-[#39FF88]">
+                    <span className="font-mono font-semibold text-[#0284C7] dark:text-white">
                       {partnerRecord.partnerCode}
                     </span>
                     {partnerRecord.region ? ` · Region: ${partnerRecord.region}` : ""}
@@ -69,11 +69,11 @@ export default async function PartnerPage() {
                   {partnerRecord.status}
                 </Badge>
               </div>
-              <div className="mt-5 pt-4 border-t border-[#E0F2FE] dark:border-[#1B3B2B] flex flex-wrap gap-6 text-xs text-[#4A6580] dark:text-[#A3B5AA]">
+              <div className="mt-5 pt-4 border-t border-[#E0F2FE] dark:border-[#27272A] flex flex-wrap gap-6 text-xs text-[#4A6580] dark:text-[#A1A1AA]">
                 <span>Registered: {formatDate(partnerRecord.createdAt)}</span>
                 <Link
                   href="/dashboard"
-                  className="text-[#0284C7] font-semibold hover:text-[#0C2340] dark:text-[#39FF88] dark:hover:text-white"
+                  className="text-[#0284C7] font-semibold hover:text-[#0C2340] dark:text-white dark:hover:text-white"
                 >
                   Open Account Dashboard →
                 </Link>
@@ -81,12 +81,12 @@ export default async function PartnerPage() {
             </div>
           ) : (
             <ScrollReveal direction="down">
-              <div className="rounded-2xl border border-[#CFE4F7] bg-white/95 p-7 shadow-sm mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5 dark:border-[#1B3B2B] dark:bg-[#0A1B12]">
+              <div className="rounded-2xl border border-[#CFE4F7] bg-white/95 p-7 shadow-sm mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5 dark:border-[#27272A] dark:bg-[#121216]">
                 <div>
                   <h2 className="font-heading text-xl font-bold text-[#0C2340] dark:text-white">
                     Already a Global HR Partner?
                   </h2>
-                  <p className="mt-1 text-sm text-[#4A6580] dark:text-[#A3B5AA]">
+                  <p className="mt-1 text-sm text-[#4A6580] dark:text-[#A1A1AA]">
                     Sign in with your partner credentials to view your partner code
                     and approval status, or apply to join our network.
                   </p>
@@ -94,13 +94,13 @@ export default async function PartnerPage() {
                 <div className="flex flex-wrap gap-3 shrink-0">
                   <Link
                     href="/login?type=partner"
-                    className="inline-flex h-10 items-center rounded-full border border-[#0284C7] px-5 text-sm font-semibold text-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#00C875]/50 dark:text-[#A7FFC9] dark:hover:bg-[#0F261A]"
+                    className="inline-flex h-10 items-center rounded-full border border-[#0284C7] px-5 text-sm font-semibold text-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#FFFFFF]/50 dark:text-[#D4D4D8] dark:hover:bg-[#18181C]"
                   >
                     Partner Login
                   </Link>
                   <Link
                     href="/register/partner"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#0284C7] px-5 text-sm font-bold text-white hover:bg-[#0369A1] dark:bg-[#00C875] dark:text-[#030705] dark:hover:bg-[#39FF88] transition-colors"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#0284C7] px-5 text-sm font-bold text-white hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:hover:bg-[#FFFFFF] transition-colors"
                   >
                     Register as Partner
                     <ArrowRight className="h-4 w-4" />
@@ -135,14 +135,14 @@ export default async function PartnerPage() {
                   direction={idx === 0 ? "left" : idx === 1 ? "up" : "right"}
                   delay={idx * 90}
                 >
-                  <div className="card-elevate h-full rounded-2xl border border-[#CFE4F7] bg-white/95 p-6 shadow-sm dark:border-[#1B3B2B] dark:bg-[#0A1B12]">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] dark:border-[#00C875]/35 dark:bg-[#062B18] dark:text-[#39FF88] mb-4">
+                  <div className="card-elevate h-full rounded-2xl border border-[#CFE4F7] bg-white/95 p-6 shadow-sm dark:border-[#27272A] dark:bg-[#121216]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] dark:border-[#FFFFFF]/35 dark:bg-[#18181B] dark:text-white mb-4">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="text-base font-bold text-[#0C2340] dark:text-white">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm text-[#4A6580] dark:text-[#A3B5AA] leading-relaxed">
+                    <p className="mt-2 text-sm text-[#4A6580] dark:text-[#A1A1AA] leading-relaxed">
                       {item.text}
                     </p>
                   </div>
@@ -151,7 +151,7 @@ export default async function PartnerPage() {
             })}
           </div>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#1E3A5F] dark:text-[#E6F2EB]">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#1E3A5F] dark:text-[#F4F4F5]">
             {[
               "Unique Global HR Partner ID generated on signup",
               "Real-time approval status in Admin Console",
@@ -162,8 +162,8 @@ export default async function PartnerPage() {
                 direction={idx === 0 ? "left" : idx === 1 ? "up" : "right"}
                 delay={idx * 80}
               >
-                <div className="flex h-full items-center gap-2 rounded-xl border border-[#CFE4F7] bg-white/90 px-4 py-3 dark:border-[#1B3B2B] dark:bg-[#0A1B12]">
-                  <CheckCircle2 className="h-4 w-4 text-[#0284C7] dark:text-[#39FF88] shrink-0" />
+                <div className="flex h-full items-center gap-2 rounded-xl border border-[#CFE4F7] bg-white/90 px-4 py-3 dark:border-[#27272A] dark:bg-[#121216]">
+                  <CheckCircle2 className="h-4 w-4 text-[#0284C7] dark:text-white shrink-0" />
                   <span>{b}</span>
                 </div>
               </ScrollReveal>

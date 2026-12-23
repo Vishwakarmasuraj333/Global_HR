@@ -26,7 +26,7 @@ export default function PricingPage() {
       {/* 1. HERO BANNER — Matching globalhruk.com/pricing-plan */}
       <section
         aria-labelledby="pricing-hero-heading"
-        className="relative w-full overflow-hidden bg-[#E6F3FF] text-[#0C2340] dark:bg-[#030705] dark:text-white min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] flex items-center border-b border-[#CFE4F7] dark:border-[#1B3B2B]/60"
+        className="relative w-full overflow-hidden bg-[#E6F3FF] text-[#0C2340] dark:bg-[#050506] dark:text-white min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] flex items-center border-b border-[#CFE4F7] dark:border-[#27272A]/60"
       >
         <Image
           src="/images/pricing-hero.jpg"
@@ -38,13 +38,13 @@ export default function PricingPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_68%_at_50%_46%,rgba(240,247,255,0.92)_0%,rgba(230,243,255,0.68)_52%,rgba(230,243,255,0.18)_100%)] dark:bg-[radial-gradient(ellipse_58%_72%_at_50%_48%,rgba(3,7,5,0.88)_0%,rgba(6,20,13,0.62)_55%,rgba(3,7,5,0.28)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_68%_at_50%_46%,rgba(240,247,255,0.92)_0%,rgba(230,243,255,0.68)_52%,rgba(230,243,255,0.18)_100%)] dark:bg-[radial-gradient(ellipse_58%_72%_at_50%_48%,rgba(5,5,6,0.88)_0%,rgba(13,13,16,0.62)_55%,rgba(5,5,6,0.28)_100%)]"
         />
-        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-60" />
+        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-white opacity-60" />
 
         <div className="relative z-10 mx-auto max-w-[1170px] px-4 py-14 sm:px-6 sm:py-18 lg:px-8 text-center">
-          <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-[#00C875]/35 dark:bg-[#062B18]/75 dark:text-[#A7FFC9] backdrop-blur-sm">
-            <Sparkles className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#39FF88]" aria-hidden="true" />
+          <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-[#FFFFFF]/35 dark:bg-[#18181B]/75 dark:text-[#D4D4D8] backdrop-blur-sm">
+            <Sparkles className="h-3.5 w-3.5 text-[#0284C7] dark:text-white" aria-hidden="true" />
             Pricing Plans
           </span>
 
@@ -63,7 +63,7 @@ export default function PricingPage() {
           <div className="animate-hero-up anim-delay-3 mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/register"
-              className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#0284C7] px-6 text-sm font-bold text-white shadow-[0_8px_24px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-[#00C875] dark:text-[#030705] dark:shadow-[0_0_28px_-6px_rgba(0,200,117,0.65)] dark:hover:bg-[#39FF88] transition-all duration-200 hover:-translate-y-0.5"
+              className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#0284C7] px-6 text-sm font-bold text-white shadow-[0_8px_24px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:shadow-[0_0_28px_-6px_rgba(255,255,255,0.28)] dark:hover:bg-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5"
             >
               Start Free Trial
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -80,7 +80,7 @@ export default function PricingPage() {
             {HERO_BADGES.map((item) => (
               <li key={item} className="inline-flex items-center gap-1.5">
                 <CheckCircle2
-                  className="h-4 w-4 shrink-0 text-[#0284C7] dark:text-[#39FF88]"
+                  className="h-4 w-4 shrink-0 text-[#0284C7] dark:text-white"
                   aria-hidden="true"
                 />
                 <span>{item}</span>
@@ -90,16 +90,16 @@ export default function PricingPage() {
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7]/75 to-transparent dark:via-[#39FF88]/80"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7]/75 to-transparent dark:via-[#FFFFFF]/80"
         />
       </section>
 
       {/* 2. INTRO + 5-TIER PRICING CARDS + FULL COMPARISON MATRIX */}
       <section
         aria-labelledby="pricing-packages-heading"
-        className="relative w-full overflow-hidden bg-gradient-to-b from-[#EFF7FF] via-[#F6FAFF] to-[#E6F2FF] dark:bg-none dark:bg-[#06140D] py-14 sm:py-16 lg:py-20"
+        className="relative w-full overflow-hidden bg-gradient-to-b from-[#EFF7FF] via-[#F6FAFF] to-[#E6F2FF] dark:bg-none dark:bg-[#0D0D10] py-14 sm:py-16 lg:py-20"
       >
-        <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-75" />
+        <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-white opacity-75" />
         <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <ScrollReveal direction="up" className="mx-auto max-w-4xl mb-10 sm:mb-12">
             <h2
@@ -108,7 +108,7 @@ export default function PricingPage() {
             >
               Packages for all startup sizes
             </h2>
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 text-sm text-[#4A6580] dark:text-[#A3B5AA] leading-relaxed text-center sm:text-left">
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 text-sm text-[#4A6580] dark:text-[#A1A1AA] leading-relaxed text-center sm:text-left">
               <p>
                 Global HR has created an affordable pricing model that reflects
                 the size of your organisation. Our charges are transparent and
@@ -132,9 +132,9 @@ export default function PricingPage() {
       {/* 3. BOTTOM CTA — "Is Global HR right for your business?" */}
       <section
         aria-labelledby="pricing-cta-heading"
-        className="relative w-full overflow-hidden border-t border-[#CFE4F7] bg-gradient-to-b from-[#E6F2FF] to-[#EFF7FF] dark:border-[#1B3B2B] dark:bg-none dark:bg-[#030705] py-14 sm:py-16 lg:py-20"
+        className="relative w-full overflow-hidden border-t border-[#CFE4F7] bg-gradient-to-b from-[#E6F2FF] to-[#EFF7FF] dark:border-[#27272A] dark:bg-none dark:bg-[#050506] py-14 sm:py-16 lg:py-20"
       >
-        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-[#39FF88] opacity-70" />
+        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-white opacity-70" />
         <div className="relative z-10 mx-auto max-w-[1170px] px-4 sm:px-6 lg:px-8 text-center">
           <ScrollReveal direction="down">
             <h2
@@ -143,7 +143,7 @@ export default function PricingPage() {
             >
               Is Global HR right for your business?
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-[#4A6580] dark:text-[#A3B5AA]">
+            <p className="mt-2.5 text-sm sm:text-base text-[#4A6580] dark:text-[#A1A1AA]">
               Contact us for a personalised tour — or launch your free trial right
               away.
             </p>

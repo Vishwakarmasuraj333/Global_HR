@@ -67,12 +67,12 @@ const WAVE_FRAGMENT_SHADER = /* glsl */ `
       col = mix(col, brightSky, smoothstep(0.74, 1.18, brightness) * 0.85 + hot * 0.30);
       alpha = glow * (0.64 + brightness * 0.42);
     } else {
-      vec3 emerald  = vec3(0.00, 0.78, 0.46);     // #00C875
-      vec3 limeMint = vec3(0.32, 1.00, 0.56);     // #52FF8F
-      vec3 whiteHot = vec3(0.95, 1.00, 0.88);     // incandescent lime-white crest
-      col = mix(emerald, limeMint, smoothstep(0.18, 0.72, brightness));
-      col = mix(col, whiteHot, smoothstep(0.75, 1.18, brightness) * 0.9 + hot * 0.32);
-      alpha = glow * (0.62 + brightness * 0.48);
+      vec3 charcoal = vec3(0.42, 0.44, 0.48);     // soft silver-slate base
+      vec3 silver   = vec3(0.82, 0.84, 0.88);     // crisp platinum mid
+      vec3 whiteHot = vec3(1.00, 1.00, 1.00);     // pure incandescent white crest
+      col = mix(charcoal, silver, smoothstep(0.18, 0.72, brightness));
+      col = mix(col, whiteHot, smoothstep(0.75, 1.18, brightness) * 0.92 + hot * 0.35);
+      alpha = glow * (0.58 + brightness * 0.46);
     }
 
     gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));

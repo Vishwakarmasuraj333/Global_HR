@@ -37,7 +37,7 @@ export function PageScrollProgress() {
       className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-transparent overflow-hidden"
     >
       <div
-        className="h-full bg-gradient-to-r from-[#0284C7] via-[#38BDF8] to-[#0EA5E9] shadow-[0_0_10px_rgba(56,189,248,0.55)] dark:from-[#062B18] dark:via-[#00C875] dark:to-[#39FF88] dark:shadow-[0_0_12px_rgba(57,255,136,0.75)] transition-[width] duration-100 ease-out"
+        className="h-full bg-gradient-to-r from-[#0284C7] via-[#38BDF8] to-[#0EA5E9] shadow-[0_0_10px_rgba(56,189,248,0.55)] dark:from-[#18181B] dark:via-[#FFFFFF] dark:to-[#FFFFFF] dark:shadow-[0_0_12px_rgba(255,255,255,0.38)] transition-[width] duration-100 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

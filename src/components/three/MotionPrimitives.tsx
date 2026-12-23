@@ -67,7 +67,7 @@ export function TiltCard3D({
           style={{
             opacity: spot.active ? 1 : 0,
             background: isDark
-              ? `radial-gradient(380px circle at ${spot.x}% ${spot.y}%, rgba(57, 255, 136, 0.16), rgba(0, 200, 117, 0.06) 42%, transparent 72%)`
+              ? `radial-gradient(380px circle at ${spot.x}% ${spot.y}%, rgba(255, 255, 255, 0.14), rgba(212, 212, 216, 0.05) 42%, transparent 72%)`
               : `radial-gradient(380px circle at ${spot.x}% ${spot.y}%, rgba(14, 165, 233, 0.18), rgba(56, 189, 248, 0.08) 42%, transparent 72%)`,
           }}
         />
@@ -132,8 +132,8 @@ export function EmeraldScanBeam({ className }: { className?: string }) {
         className
       )}
     >
-      <div className="animate-scan-beam absolute inset-x-1/2 top-0 h-full w-[3px] -translate-x-1/2 bg-gradient-to-b from-transparent via-[#39FF88] to-transparent opacity-70 shadow-[0_0_28px_8px_rgba(0,200,117,0.45)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,200,117,0.18)_0%,rgba(6,43,24,0.08)_42%,transparent_72%)]" />
+      <div className="animate-scan-beam absolute inset-x-1/2 top-0 h-full w-[3px] -translate-x-1/2 bg-gradient-to-b from-transparent via-[#FFFFFF] to-transparent opacity-70 shadow-[0_0_28px_8px_rgba(255,255,255,0.45)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.18)_0%,rgba(24,24,27,0.08)_42%,transparent_72%)]" />
     </div>
   );
 }

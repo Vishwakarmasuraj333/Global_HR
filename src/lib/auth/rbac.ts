@@ -48,7 +48,22 @@ export async function requireApiAuth(): Promise<
       ),
     };
   }
-  return { session };
+
+  // Re-verify live user status and role against PostgreSQL so suspended or demoted users lose access immediately
+  const liveUser = await prisma.user.findUnique({
+    where: { id: session.sub },
+    select: { status: true, role: { select: { slug: true } } },
+  });
+  if (!liveUser || liveUser.status !== "ACTIVE") {
+    return {
+      error: NextResponse.json(
+        { error: "Account is inactive or no longer exists. Please sign in again." },
+        { status: 401 }
+      ),
+    };
+  }
+
+  return { session: { ...session, role: liveUser.role.slug } };
 }
 
 export async function requireApiPermission(

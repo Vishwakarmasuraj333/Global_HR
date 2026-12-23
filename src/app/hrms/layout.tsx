@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getServerSession } from "@/lib/auth/session";
 import { isAdminRole } from "@/lib/auth/rbac";
-import { resolveAdminOrganizationId } from "@/lib/auth/tenant";
+import { canAccessHrmsRole, resolveAdminOrganizationId } from "@/lib/auth/tenant";
 import { prisma } from "@/lib/db/prisma";
 import { HrmsShell } from "@/components/hrms/HrmsShell";
 
@@ -30,8 +30,11 @@ export default async function HrmsLayout({
     },
   });
 
-  if (!user) {
-    redirect("/login");
+  if (!user || user.status !== "ACTIVE") {
+    redirect("/login?next=/hrms");
+  }
+  if (!canAccessHrmsRole(user.role.slug)) {
+    redirect("/dashboard?error=forbidden");
   }
 
   const isAdmin = isAdminRole(user.role.slug);

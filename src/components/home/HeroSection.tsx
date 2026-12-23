@@ -4,17 +4,10 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { TrialForm } from "@/components/forms/TrialForm";
 import { MagneticWrap } from "@/components/three/MotionPrimitives";
 import { SectionStarfield } from "@/components/three/SectionStarfield";
-
-const TRUST_SIGNALS = [
-  "40+ Integrated HR Modules",
-  "14-Day Free Trial · No Card",
-  "Multi-Tenant Enterprise RBAC",
-  "Real-Time Analytics & Payroll",
-];
 
 const HEADLINE_TOP = ["Make", "HR", "Process", "Quick,"];
 const HEADLINE_ACCENT = ["Easy", "and", "Simple."];
@@ -44,7 +37,7 @@ export function HeroSection() {
             priority
             quality={92}
             sizes="100vw"
-            className="object-cover object-center opacity-85 brightness-[1.03] contrast-[1.02] dark:opacity-55 dark:grayscale dark:brightness-[0.72] dark:contrast-[1.18] transition-all duration-500"
+            className="object-cover object-center opacity-95 brightness-[1.04] contrast-[1.03] dark:opacity-70 dark:grayscale dark:brightness-[0.82] dark:contrast-[1.18] transition-all duration-500"
           />
         </div>
       </div>
@@ -52,12 +45,12 @@ export function HeroSection() {
       {/* Theme-Aware Atmospheric Overlay (Light: Airy Sky-Blue, Dark: Luxury Monochrome Obsidian) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E6F3FF]/78 via-[#F0F7FF]/56 to-[#E6F3FF]/88 dark:from-[#050506]/82 dark:via-[#0A0A0D]/58 dark:to-[#050506]/92"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E6F3FF]/62 via-[#F0F7FF]/40 to-[#E6F3FF]/74 dark:from-[#050506]/68 dark:via-[#0A0A0D]/44 dark:to-[#050506]/78"
       />
       {/* Crisp central radial readability veil behind headline (keeps outer desk photo vividly visible!) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_58%_at_50%_42%,rgba(240,247,255,0.74)_0%,rgba(230,243,255,0.34)_52%,rgba(230,243,255,0.08)_100%)] dark:bg-[radial-gradient(ellipse_64%_58%_at_50%_44%,rgba(5,5,6,0.72)_0%,rgba(5,5,6,0.36)_55%,rgba(5,5,6,0.68)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_50%_at_50%_42%,rgba(240,247,255,0.68)_0%,rgba(230,243,255,0.24)_56%,rgba(230,243,255,0.04)_100%)] dark:bg-[radial-gradient(ellipse_58%_52%_at_50%_44%,rgba(5,5,6,0.62)_0%,rgba(5,5,6,0.28)_58%,rgba(5,5,6,0.56)_100%)]"
       />
 
       {/* Delicate animated floating light sparkles & diagonal shimmer */}
@@ -127,7 +120,8 @@ export function HeroSection() {
                       ? false
                       : { opacity: 0, y: "-125%", scale: 0.94, filter: "blur(8px)" }
                   }
-                  animate={{ opacity: 1, y: "0%", scale: 1, filter: "blur(0px)" }}
+                  whileInView={{ opacity: 1, y: "0%", scale: 1, filter: "blur(0px)" }}
+                  viewport={{ once: false, amount: 0.1 }}
                   transition={{
                     duration: 0.85,
                     delay: 0.14 + idx * 0.16,
@@ -153,7 +147,8 @@ export function HeroSection() {
                       ? false
                       : { opacity: 0, y: "-125%", scale: 0.94, filter: "blur(8px)" }
                   }
-                  animate={{ opacity: 1, y: "0%", scale: 1, filter: "blur(0px)" }}
+                  whileInView={{ opacity: 1, y: "0%", scale: 1, filter: "blur(0px)" }}
+                  viewport={{ once: false, amount: 0.1 }}
                   transition={{
                     duration: 0.88,
                     delay: 0.82 + idx * 0.18,
@@ -179,7 +174,8 @@ export function HeroSection() {
                 initial={
                   shouldReduceMotion ? false : { opacity: 0, y: "-105%" }
                 }
-                animate={{ opacity: 1, y: "0%" }}
+                whileInView={{ opacity: 1, y: "0%" }}
+                viewport={{ once: false, amount: 0.1 }}
                 transition={{
                   duration: 0.62,
                   delay: 1.38 + idx * 0.085,
@@ -237,34 +233,6 @@ export function HeroSection() {
             <TrialForm variant="light" sourceForm="hero" />
           </div>
         </motion.div>
-
-        {/* Minimal Trust Dock */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.48 }}
-          className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] sm:text-xs font-semibold tracking-wide text-[#0C2340]/85 dark:text-[#D4D4D8]"
-        >
-          {TRUST_SIGNALS.map((signal) => (
-            <span key={signal} className="inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7] dark:bg-white" aria-hidden="true" />
-              {signal}
-            </span>
-          ))}
-        </motion.div>
-
-        {/* Subtle Scroll Indicator */}
-        <motion.a
-          href="#features-heading"
-          aria-label="Scroll to HR Features"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.65 }}
-          className="mt-10 inline-flex flex-col items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#0C2340]/80 hover:text-[#0284C7] dark:text-[#A1A1AA] dark:hover:text-white transition-colors"
-        >
-          <span>Scroll</span>
-          <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[#0284C7] dark:text-white" aria-hidden="true" />
-        </motion.a>
       </div>
     </section>
   );

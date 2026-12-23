@@ -52,9 +52,19 @@ export default async function AdminPage() {
   if (!session) {
     redirect("/login?next=/admin");
   }
-  if (!isAdminRole(session.role)) {
+
+  // Re-verify live status and role against PostgreSQL so suspended/demoted admins lose access immediately
+  const liveUser = await prisma.user.findUnique({
+    where: { id: session.sub },
+    select: { status: true, name: true, email: true, role: { select: { slug: true } } },
+  });
+  if (!liveUser || liveUser.status !== "ACTIVE") {
+    redirect("/login?next=/admin");
+  }
+  if (!isAdminRole(liveUser.role.slug)) {
     redirect("/dashboard?error=forbidden");
   }
+  const activeRole = liveUser.role.slug;
 
   const [
     users,
@@ -174,10 +184,10 @@ export default async function AdminPage() {
   const data: AdminConsoleData = {
     currentUser: {
       id: session.sub,
-      name: session.name,
-      email: session.email,
-      role: session.role,
-      roleLabel: session.role.replace(/_/g, " "),
+      name: liveUser.name,
+      email: liveUser.email,
+      role: activeRole,
+      roleLabel: activeRole.replace(/_/g, " "),
     },
     metrics: {
       totalUsers: users.length,
@@ -388,7 +398,7 @@ export default async function AdminPage() {
       linkHref: n.linkHref,
       createdAt: n.createdAt.toISOString(),
     })),
-    currentRole: session.role,
+    currentRole: activeRole,
   };
 
   return <AdminConsoleClient data={data} />;

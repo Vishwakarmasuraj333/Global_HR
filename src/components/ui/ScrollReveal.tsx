@@ -32,39 +32,26 @@ export function ScrollReveal({
       return;
     }
 
-    // Immediately reveal elements already inside or above the viewport on mount
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
-      setVisible(true);
-      return;
-    }
-
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setVisible(true);
-            observer.disconnect();
-            break;
+          } else {
+            // Reset cleanly when scrolled fully out of viewport so animation replays smoothly on re-entry
+            setVisible(false);
           }
         }
       },
       {
-        threshold: 0.08,
-        rootMargin: "0px 0px -24px 0px",
+        threshold: 0.06,
+        rootMargin: "0px 0px -32px 0px",
       }
     );
 
     observer.observe(el);
 
-    // Safety fallback so content never stays permanently invisible on edge viewports
-    const fallbackTimer = window.setTimeout(() => {
-      setVisible(true);
-      observer.disconnect();
-    }, 1800);
-
     return () => {
-      window.clearTimeout(fallbackTimer);
       observer.disconnect();
     };
   }, []);
@@ -73,7 +60,7 @@ export function ScrollReveal({
     <div
       ref={ref}
       data-reveal={direction}
-      style={delay > 0 ? { transitionDelay: `${delay}ms` } : undefined}
+      style={visible && delay > 0 ? { transitionDelay: `${delay}ms` } : undefined}
       className={cn("reveal", visible && "is-visible", className)}
     >
       {children}

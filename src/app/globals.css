@@ -764,6 +764,23 @@
   animation: heroSheen 11s ease-in-out infinite;
 }
 
+@keyframes circuitFlow {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-circuit-flow {
+  animation: circuitFlow 3.4s linear infinite;
+}
+
+.animate-circuit-flow-slow {
+  animation: circuitFlow 4.6s linear infinite;
+}
+
 .animate-fade-in {
   animation: fadeIn 0.2s ease-out both;
 }
@@ -809,12 +826,17 @@
   bottom: -6px;
   height: 2px;
   width: 100%;
-  background: linear-gradient(90deg, #FFFFFF, #FFFFFF);
+  background: linear-gradient(90deg, #0284C7, #38BDF8);
   border-radius: 9999px;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.28s var(--ease-cinematic);
-  box-shadow: 0 0 10px rgba(255,255,255, 0.55);
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.35);
+}
+
+html.dark .nav-link-animated::after {
+  background: linear-gradient(90deg, #FFFFFF, #D4D4D8);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
 }
 
 .nav-link-animated:hover::after,
@@ -1144,6 +1166,8 @@ html:not(.dark) section[aria-labelledby="cta-heading"] button[type="submit"] > s
   .animate-logo-orbit-reverse,
   .animate-hero-ken-burns,
   .animate-hero-sheen,
+  .animate-circuit-flow,
+  .animate-circuit-flow-slow,
   .animate-fade-in,
   .animate-drawer-in,
   .animate-drawer-in-left,

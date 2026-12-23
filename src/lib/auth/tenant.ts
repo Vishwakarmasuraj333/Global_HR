@@ -16,6 +16,15 @@ export interface TenantContext {
   canViewSalary: boolean;
 }
 
+export function canAccessHrmsRole(role: RoleSlug | string): boolean {
+  return (
+    role === RoleSlug.SUPER_ADMIN ||
+    role === RoleSlug.ADMIN ||
+    role === RoleSlug.HR_MANAGER ||
+    role === RoleSlug.EMPLOYEE
+  );
+}
+
 export function canManageHrRole(role: RoleSlug | string): boolean {
   return (
     role === RoleSlug.SUPER_ADMIN ||
@@ -100,12 +109,36 @@ export async function resolveAdminOrganizationId(
 export async function requireTenantSession(
   requestedOrgId?: string | null
 ): Promise<{ ctx: TenantContext; error?: never } | { ctx?: never; error: NextResponse }> {
-  const session = await getServerSession();
-  if (!session) {
+  const rawSession = await getServerSession();
+  if (!rawSession) {
     return {
       error: NextResponse.json(
         { error: "Authentication required. Please sign in." },
         { status: 401 }
+      ),
+    };
+  }
+
+  // Re-verify live user status and role against PostgreSQL
+  const liveUser = await prisma.user.findUnique({
+    where: { id: rawSession.sub },
+    select: { status: true, role: { select: { slug: true } } },
+  });
+  if (!liveUser || liveUser.status !== "ACTIVE") {
+    return {
+      error: NextResponse.json(
+        { error: "Account is inactive or no longer exists. Please sign in again." },
+        { status: 401 }
+      ),
+    };
+  }
+
+  const session: SessionPayload = { ...rawSession, role: liveUser.role.slug };
+  if (!canAccessHrmsRole(session.role)) {
+    return {
+      error: NextResponse.json(
+        { error: "Forbidden. Your account role does not have access to the HRMS workspace." },
+        { status: 403 }
       ),
     };
   }

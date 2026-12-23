@@ -54,21 +54,26 @@ export default function ShowcasePage() {
         aria-labelledby="showcase-hero-heading"
         className="relative w-full overflow-hidden bg-[#E6F3FF] text-[#0C2340] dark:bg-[#050506] dark:text-white min-h-[480px] sm:min-h-[560px] lg:min-h-[620px] flex items-start sm:items-center border-b border-[#CFE4F7] dark:border-[#27272A]/60"
       >
-        <Image
-          src="/images/showcase-hero.jpg"
-          alt="Business executive holding open hands framing Global HR cloud solution"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[50%_72%] opacity-75 dark:opacity-65"
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="animate-hero-ken-burns relative h-full w-full will-change-transform">
+            <Image
+              src="/images/showcase-hero.jpg"
+              alt="Business executive holding open hands framing Global HR cloud solution"
+              fill
+              priority
+              quality={90}
+              sizes="100vw"
+              className="object-cover object-[50%_72%] opacity-90 brightness-[1.03] contrast-[1.03] dark:opacity-70 dark:grayscale dark:brightness-[0.82] dark:contrast-[1.18] transition-all duration-500"
+            />
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_64%_at_50%_46%,rgba(240,247,255,0.78)_0%,rgba(230,243,255,0.38)_56%,rgba(230,243,255,0.08)_100%)] dark:bg-[radial-gradient(ellipse_58%_66%_at_50%_46%,rgba(5,5,6,0.74)_0%,rgba(5,5,6,0.38)_56%,rgba(5,5,6,0.22)_100%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_70%_at_50%_46%,rgba(240,247,255,0.92)_0%,rgba(230,243,255,0.62)_55%,rgba(230,243,255,0.16)_100%)] dark:bg-[radial-gradient(ellipse_58%_72%_at_50%_46%,rgba(5,5,6,0.86)_0%,rgba(13,13,16,0.58)_55%,rgba(5,5,6,0.22)_100%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(56,189,248,0.14)_0%,transparent_60%)] dark:bg-[radial-gradient(ellipse_at_50%_40%,rgba(255,255,255,0.16)_0%,transparent_60%)]"
+          className="pointer-events-none animate-hero-sheen absolute -inset-y-16 -left-1/3 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/22 to-transparent dark:via-white/[0.06] blur-2xl"
         />
         <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-white opacity-60" />
 
@@ -109,7 +114,7 @@ export default function ShowcasePage() {
             </Link>
           </div>
 
-          <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2.5 border-t border-[#CFE4F7] dark:border-white/15 pt-6 text-xs sm:text-sm text-[#4A6580] dark:text-white/90">
+          <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-5 gap-y-2.5 rounded-2xl border border-[#CFE4F7]/90 bg-white/80 px-5 py-3 text-xs sm:text-sm font-semibold text-[#0C2340] shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-[#0D0D10]/70 dark:text-white/90">
             {HERO_HIGHLIGHTS.map((item) => (
               <li key={item} className="inline-flex items-center gap-2">
                 <CheckCircle2

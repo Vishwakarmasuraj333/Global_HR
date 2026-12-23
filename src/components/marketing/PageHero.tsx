@@ -30,19 +30,30 @@ export function PageHero({
       className={`relative w-full overflow-hidden bg-gradient-to-br from-[#E6F3FF] via-[#EFF7FF] to-[#DFF0FF] text-[#0C2340] ${darkBg} dark:text-white py-16 sm:py-24 border-b border-[#CFE4F7] dark:border-[#27272A]/80 transition-colors duration-300`}
     >
       {image && (
-        <Image
-          src={image}
-          alt={imageAlt ?? title}
-          fill
-          priority
-          sizes="100vw"
-          className={`object-cover ${imageClassName} opacity-70 dark:opacity-55`}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="animate-hero-ken-burns relative h-full w-full will-change-transform">
+            <Image
+              src={image}
+              alt={imageAlt ?? title}
+              fill
+              priority
+              quality={90}
+              sizes="100vw"
+              className={`object-cover ${imageClassName} opacity-90 brightness-[1.03] contrast-[1.02] dark:opacity-70 dark:grayscale dark:brightness-[0.82] dark:contrast-[1.16] transition-all duration-500`}
+            />
+          </div>
+        </div>
+      )}
+      {image && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_68%_at_50%_50%,rgba(240,247,255,0.78)_0%,rgba(230,243,255,0.40)_56%,rgba(230,243,255,0.10)_100%)] dark:bg-[radial-gradient(ellipse_58%_68%_at_50%_50%,rgba(5,5,6,0.74)_0%,rgba(5,5,6,0.38)_58%,rgba(5,5,6,0.58)_100%)]"
         />
       )}
       {image && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_72%_at_50%_50%,rgba(240,247,255,0.92)_0%,rgba(230,243,255,0.62)_55%,rgba(230,243,255,0.18)_100%)] dark:bg-[radial-gradient(ellipse_58%_72%_at_50%_50%,rgba(5,5,6,0.88)_0%,rgba(13,13,16,0.62)_55%,rgba(5,5,6,0.28)_100%)]"
+          className="pointer-events-none animate-hero-sheen absolute -inset-y-16 -left-1/3 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/22 to-transparent dark:via-white/[0.06] blur-2xl"
         />
       )}
       {/* Living dual-theme starfield & subtle grid */}

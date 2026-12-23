@@ -38,17 +38,26 @@ export function ToursContent() {
         aria-labelledby="tour-hero-heading"
         className="relative w-full overflow-hidden bg-[#E6F3FF] text-[#0C2340] dark:bg-[#050506] dark:text-white min-h-[460px] sm:min-h-[540px] lg:min-h-[620px] flex items-center border-b border-[#CFE4F7] dark:border-[#27272A]/60"
       >
-        <Image
-          src="/images/tour-hero.jpg"
-          alt="Business executive holding smartphone with floating Global HR hexagonal module icons"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[72%_center] opacity-75 dark:opacity-55"
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="animate-hero-ken-burns relative h-full w-full will-change-transform">
+            <Image
+              src="/images/tour-hero.jpg"
+              alt="Business executive holding smartphone with floating Global HR hexagonal module icons"
+              fill
+              priority
+              quality={90}
+              sizes="100vw"
+              className="object-cover object-[72%_center] opacity-90 brightness-[1.03] contrast-[1.03] dark:opacity-70 dark:grayscale dark:brightness-[0.82] dark:contrast-[1.18] transition-all duration-500"
+            />
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F0F7FF]/80 via-[#E6F3FF]/60 to-[#DFF0FF]/75 md:bg-gradient-to-r md:from-[#F0F7FF]/95 md:via-[#E6F3FF]/75 md:to-transparent dark:from-[#050506]/80 dark:via-[#0D0D10]/55 dark:to-[#050506]/75 dark:md:from-[#050506]/90 dark:md:via-[#0D0D10]/55 dark:md:to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F0F7FF]/90 via-[#E6F3FF]/80 to-[#DFF0FF]/85 md:bg-gradient-to-r md:from-[#F0F7FF] md:via-[#E6F3FF]/80 md:to-transparent dark:from-[#050506]/90 dark:via-[#0D0D10]/75 dark:to-[#050506]/90 dark:md:from-[#050506]/95 dark:md:via-[#18181B]/75 dark:md:to-transparent"
+          className="pointer-events-none animate-hero-sheen absolute -inset-y-16 -left-1/3 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/22 to-transparent dark:via-white/[0.06] blur-2xl"
         />
         <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-white opacity-70" />
 

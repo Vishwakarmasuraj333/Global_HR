@@ -28,17 +28,26 @@ export default function PricingPage() {
         aria-labelledby="pricing-hero-heading"
         className="relative w-full overflow-hidden bg-[#E6F3FF] text-[#0C2340] dark:bg-[#050506] dark:text-white min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] flex items-center border-b border-[#CFE4F7] dark:border-[#27272A]/60"
       >
-        <Image
-          src="/images/pricing-hero.jpg"
-          alt="Professional working on a laptop at a wooden desk in a modern office"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[75%_32%] opacity-75 dark:opacity-65"
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="animate-hero-ken-burns relative h-full w-full will-change-transform">
+            <Image
+              src="/images/pricing-hero.jpg"
+              alt="Professional working on a laptop at a wooden desk in a modern office"
+              fill
+              priority
+              quality={90}
+              sizes="100vw"
+              className="object-cover object-[75%_32%] opacity-90 brightness-[1.03] contrast-[1.03] dark:opacity-75 dark:grayscale dark:brightness-[0.84] dark:contrast-[1.18] transition-all duration-500"
+            />
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_64%_at_50%_46%,rgba(240,247,255,0.78)_0%,rgba(230,243,255,0.38)_54%,rgba(230,243,255,0.08)_100%)] dark:bg-[radial-gradient(ellipse_58%_66%_at_50%_48%,rgba(5,5,6,0.74)_0%,rgba(5,5,6,0.38)_56%,rgba(5,5,6,0.22)_100%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_68%_at_50%_46%,rgba(240,247,255,0.92)_0%,rgba(230,243,255,0.68)_52%,rgba(230,243,255,0.18)_100%)] dark:bg-[radial-gradient(ellipse_58%_72%_at_50%_48%,rgba(5,5,6,0.88)_0%,rgba(13,13,16,0.62)_55%,rgba(5,5,6,0.28)_100%)]"
+          className="pointer-events-none animate-hero-sheen absolute -inset-y-16 -left-1/3 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/22 to-transparent dark:via-white/[0.06] blur-2xl"
         />
         <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-white opacity-60" />
 
@@ -76,7 +85,7 @@ export default function PricingPage() {
             </a>
           </div>
 
-          <ul className="mx-auto mt-9 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-[#CFE4F7] dark:border-white/10 pt-5 text-xs sm:text-sm text-[#4A6580] dark:text-white/85">
+          <ul className="mx-auto mt-9 flex max-w-4xl flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl border border-[#CFE4F7]/90 bg-white/80 px-5 py-3 text-xs sm:text-sm font-semibold text-[#0C2340] shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-[#0D0D10]/70 dark:text-white/90">
             {HERO_BADGES.map((item) => (
               <li key={item} className="inline-flex items-center gap-1.5">
                 <CheckCircle2

@@ -15,6 +15,7 @@ import {
 import { ContactForm } from "@/components/forms/ContactForm";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SectionStarfield } from "@/components/three/SectionStarfield";
+import { AnimatedHeroHeading, AnimatedHeroSubtitle } from "@/components/ui/AnimatedHeroText";
 
 export const metadata: Metadata = {
   title: "Contact Us Today — Reach Global HR",
@@ -73,43 +74,49 @@ export default function ContactPage() {
               alt="Minimalist office desk with a tablet showing a contact form layout"
               fill
               priority
-              quality={90}
+              quality={95}
               sizes="100vw"
-              className="object-cover object-[76%_45%] opacity-95 brightness-[1.03] contrast-[1.02] dark:opacity-70 dark:grayscale dark:brightness-[0.82] dark:contrast-[1.18] transition-all duration-500"
+              className="object-cover object-[76%_45%] opacity-100 brightness-[1.01] contrast-[1.05] saturate-[1.06] dark:opacity-100 dark:brightness-[0.86] dark:contrast-[1.06] dark:saturate-[1.06] transition-all duration-500"
             />
           </div>
         </div>
 
-        {/* Dual-theme sky-blue / obsidian directional overlay so text pops and tablet shines cleanly */}
+        {/* Clean crystal-clear veil keeping tablet vivid on right and text sharp on left */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F0F7FF]/80 via-[#E6F3FF]/60 to-[#DFF0FF]/75 md:bg-gradient-to-r md:from-[#F0F7FF]/95 md:via-[#E6F3FF]/65 md:to-transparent dark:from-[#050506]/80 dark:via-[#0D0D10]/55 dark:to-[#050506]/75 dark:md:from-[#050506]/90 dark:md:via-[#0D0D10]/55 dark:md:to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E6F3FF]/30 via-transparent to-[#E6F3FF]/35 md:bg-gradient-to-r md:from-[#E6F3FF]/45 md:via-[#E6F3FF]/15 md:to-transparent dark:from-[#050506]/28 dark:via-transparent dark:to-[#050506]/35 dark:md:from-[#050506]/42 dark:md:via-[#050506]/12 dark:md:to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none animate-hero-sheen absolute -inset-y-16 -left-1/3 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/22 to-transparent dark:via-white/[0.06] blur-2xl"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_46%_48%_at_28%_48%,rgba(255,255,255,0.44)_0%,rgba(255,255,255,0.14)_60%,transparent_100%)] dark:bg-[radial-gradient(ellipse_48%_50%_at_28%_48%,rgba(5,5,6,0.36)_0%,rgba(5,5,6,0.10)_62%,transparent_100%)]"
         />
-        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-white opacity-60" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none animate-hero-sheen absolute -inset-y-16 -left-1/3 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/15 to-transparent dark:via-white/[0.04] blur-2xl"
+        />
+        <SectionStarfield density="subtle" showGrid={false} className="text-[#38BDF8] dark:text-white opacity-30 dark:opacity-25" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1170px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-xl text-center md:text-left">
-            <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-[#FFFFFF]/35 dark:bg-[#18181B]/75 dark:text-[#D4D4D8] backdrop-blur-sm">
+            <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-white/20 dark:bg-[#0D0D10]/75 dark:text-[#E4E4E7] backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 text-[#0284C7] dark:text-white" aria-hidden="true" />
               Reach Us
             </span>
 
-            <h1
+            <AnimatedHeroHeading
               id="contact-hero-heading"
-              className="animate-hero-up anim-delay-1 mt-4 font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#0C2340] dark:text-white leading-[1.15]"
-            >
-              Contact Us Today
-            </h1>
+              text="Contact Us Today"
+              accentWords={1}
+              align="left"
+              className="mt-4 text-3xl sm:text-4xl lg:text-[46px]"
+            />
 
-            <p className="animate-hero-up anim-delay-2 mt-3 text-sm sm:text-base lg:text-lg text-[#4A6580] dark:text-white/90 leading-relaxed">
-              Have a question about Global HR, our 14-day free trial, or a
-              tailored walkthrough? Send us a message and our specialists will
-              get back to you promptly.
-            </p>
+            <AnimatedHeroSubtitle
+              text="Have a question about Global HR, our 14-day free trial, or a tailored walkthrough? Send us a message and our specialists will get back to you promptly."
+              align="left"
+              startDelay={0.42}
+              className="mt-3 text-sm sm:text-base lg:text-lg"
+            />
           </div>
         </div>
         <div

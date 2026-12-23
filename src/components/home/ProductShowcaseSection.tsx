@@ -38,7 +38,7 @@ const TABS: ShowcaseTab[] = [
     subtitle:
       "Track headcount velocity, retention health, department balance, and real-time HR metrics backed by PostgreSQL.",
     icon: BarChart3,
-    href: "/hrms",
+    href: "/tour",
     kpis: [
       { label: "Active Staff", value: "248", delta: "+8.4%" },
       { label: "Retention", value: "96.2%", delta: "+2.1%" },
@@ -58,7 +58,7 @@ const TABS: ShowcaseTab[] = [
     subtitle:
       "Monitor on-site, remote, and late arrivals across teams with real-time presence dashboards and instant status flags.",
     icon: Clock,
-    href: "/hrms/attendance",
+    href: "/showcase",
     kpis: [
       { label: "Present Today", value: "231", delta: "93.1%" },
       { label: "Remote", value: "64", delta: "Hybrid" },
@@ -78,7 +78,7 @@ const TABS: ShowcaseTab[] = [
     subtitle:
       "Calculate gross-to-net compensation, generate downloadable branded PDF payslips, and keep full audit accountability.",
     icon: Wallet,
-    href: "/hrms/payroll",
+    href: "/pricing-plan",
     kpis: [
       { label: "Cycle Status", value: "Ready", delta: "Locked" },
       { label: "Payslips PDF", value: "248", delta: "100%" },
@@ -98,7 +98,7 @@ const TABS: ShowcaseTab[] = [
     subtitle:
       "Publish vacancies, advance candidates through interview stages, and convert top talent straight into employee records.",
     icon: Briefcase,
-    href: "/hrms/recruitment",
+    href: "/showcase",
     kpis: [
       { label: "Open Roles", value: "14", delta: "+3 New" },
       { label: "Candidates", value: "126", delta: "Active" },
@@ -118,7 +118,7 @@ const TABS: ShowcaseTab[] = [
     subtitle:
       "Run structured quarterly or annual review cycles, track ratings consistently, and nurture measurable career growth.",
     icon: Award,
-    href: "/hrms/performance",
+    href: "/tour",
     kpis: [
       { label: "Avg Score", value: "4.6", delta: "/ 5.0" },
       { label: "Completed", value: "91%", delta: "+12%" },
@@ -138,7 +138,7 @@ const TABS: ShowcaseTab[] = [
     subtitle:
       "Export employees, attendance, leave, and payroll datasets to CSV with strict tenant scoping and permission checks.",
     icon: FileSpreadsheet,
-    href: "/hrms/reports",
+    href: "/showcase",
     kpis: [
       { label: "Export Types", value: "6", delta: "CSV/PDF" },
       { label: "Tenant Safe", value: "100%", delta: "RBAC" },
@@ -299,10 +299,10 @@ export function ProductShowcaseSection() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href={current.href}
-                    className="btn-cinematic-pill group h-10 bg-[#0284C7] pl-5 pr-2 text-xs font-bold text-white hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:hover:bg-[#FFFFFF]"
+                    className="btn-cinematic-pill group h-11 bg-[#0284C7] pl-6 pr-2 text-xs sm:text-sm font-bold text-white shadow-[0_10px_28px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-white dark:text-[#050506] dark:shadow-[0_0_28px_-6px_rgba(255,255,255,0.28)] dark:hover:bg-[#E4E4E7]"
                   >
                     <span>Open {current.label}</span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0284C7] dark:bg-[#050506] dark:text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#050506] dark:text-white">
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                   </Link>
@@ -405,7 +405,7 @@ export function ProductShowcaseSection() {
                             >
                               <span
                                 aria-hidden="true"
-                                className="absolute inset-x-0 top-0 h-[3px] bg-white/75 dark:bg-[#D6FFE6]"
+                                className="absolute inset-x-0 top-0 h-[3px] bg-white/75 dark:bg-white"
                               />
                             </motion.div>
                           </div>

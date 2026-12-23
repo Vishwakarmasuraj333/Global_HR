@@ -235,21 +235,21 @@ export function ShowcaseModulesClient() {
 
       {/* Responsive 40-Module Tile Grid */}
       {filteredModules.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+        <div className="rounded-2xl border border-dashed border-[#CFE4F7] bg-white px-6 py-14 text-center dark:border-[#27272A] dark:bg-[#121216]">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#E0F2FE] text-[#0284C7] dark:bg-[#18181B] dark:text-[#A1A1AA]">
             <Search className="h-5 w-5" />
           </div>
-          <h3 className="font-heading text-base font-bold text-brand-charcoal">
+          <h3 className="font-heading text-base font-bold text-[#0C2340] dark:text-white">
             No matching modules found
           </h3>
-          <p className="mt-1.5 text-sm text-slate-500 max-w-md mx-auto">
+          <p className="mt-1.5 text-sm text-[#4A6580] dark:text-[#A1A1AA] max-w-md mx-auto">
             Try searching with a different keyword or switch back to all
             categories to explore the complete Global HR suite.
           </p>
           <button
             type="button"
             onClick={clearFilters}
-            className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-brand-blue px-5 text-sm font-semibold text-white hover:bg-brand-blue-hover transition-colors"
+            className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#0284C7] px-5 text-sm font-bold text-white hover:bg-[#0369A1] dark:bg-white dark:text-[#050506] dark:hover:bg-[#E4E4E7] transition-colors"
           >
             Reset Filters
           </button>
@@ -266,11 +266,11 @@ export function ShowcaseModulesClient() {
                 className="group relative flex flex-col overflow-hidden rounded-xl border border-[#CFE4F7] bg-white text-left shadow-sm transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#0284C7] hover:shadow-[0_18px_36px_-10px_rgba(2,132,199,0.28)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2 dark:border-[#27272A] dark:bg-[#121216] dark:hover:border-[#FFFFFF]/70 dark:hover:shadow-[0_18px_36px_-10px_rgba(255,255,255,0.38)] dark:focus-visible:ring-[#FFFFFF] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 aria-label={`View details for ${mod.name}`}
               >
-                {/* Signature Global HR Dual-Theme Module Tile (Sky-Blue in Light, Emerald in Dark) */}
-                <div className="relative flex aspect-[16/11] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#0C2340] via-[#0369A1] to-[#0284C7] dark:from-[#18181B] dark:via-[#0A3E24] dark:to-[#050506] p-4 sm:p-5">
+                {/* Signature Global HR Dual-Theme Module Tile (Sky-Blue in Light, Monochrome Black & White in Dark) */}
+                <div className="relative flex aspect-[16/11] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#0C2340] via-[#0369A1] to-[#0284C7] dark:from-[#18181B] dark:via-[#27272A] dark:to-[#09090B] p-4 sm:p-5">
                   {/* Subtle radial top-left sheen */}
                   <div
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.28),transparent_62%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.22),transparent_62%)]"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.28),transparent_62%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.16),transparent_62%)]"
                     aria-hidden="true"
                   />
                   {/* Glossy hover sweep animation */}

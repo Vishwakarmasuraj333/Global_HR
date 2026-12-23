@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { SectionStarfield } from "@/components/three/SectionStarfield";
+import { AnimatedHeroHeading, AnimatedHeroSubtitle } from "@/components/ui/AnimatedHeroText";
 
 export function PageHero({
   eyebrow,
@@ -37,9 +38,9 @@ export function PageHero({
               alt={imageAlt ?? title}
               fill
               priority
-              quality={90}
+              quality={95}
               sizes="100vw"
-              className={`object-cover ${imageClassName} opacity-90 brightness-[1.03] contrast-[1.02] dark:opacity-70 dark:grayscale dark:brightness-[0.82] dark:contrast-[1.16] transition-all duration-500`}
+              className={`object-cover ${imageClassName} opacity-100 brightness-[1.01] contrast-[1.05] saturate-[1.06] dark:opacity-100 dark:brightness-[0.88] dark:contrast-[1.06] dark:saturate-[1.08] transition-all duration-500`}
             />
           </div>
         </div>
@@ -47,20 +48,26 @@ export function PageHero({
       {image && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_68%_at_50%_50%,rgba(240,247,255,0.78)_0%,rgba(230,243,255,0.40)_56%,rgba(230,243,255,0.10)_100%)] dark:bg-[radial-gradient(ellipse_58%_68%_at_50%_50%,rgba(5,5,6,0.74)_0%,rgba(5,5,6,0.38)_58%,rgba(5,5,6,0.58)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E6F3FF]/30 via-transparent to-[#E6F3FF]/35 dark:from-[#050506]/28 dark:via-transparent dark:to-[#050506]/35"
         />
       )}
       {image && (
         <div
           aria-hidden="true"
-          className="pointer-events-none animate-hero-sheen absolute -inset-y-16 -left-1/3 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/22 to-transparent dark:via-white/[0.06] blur-2xl"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_50%_48%,rgba(255,255,255,0.46)_0%,rgba(255,255,255,0.16)_60%,transparent_100%)] dark:bg-[radial-gradient(ellipse_52%_42%_at_50%_48%,rgba(5,5,6,0.36)_0%,rgba(5,5,6,0.12)_62%,transparent_100%)]"
+        />
+      )}
+      {image && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none animate-hero-sheen absolute -inset-y-16 -left-1/3 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/15 to-transparent dark:via-white/[0.04] blur-2xl"
         />
       )}
       {/* Living dual-theme starfield & subtle grid */}
       <SectionStarfield
         density={image ? "subtle" : "rich"}
-        showGrid
-        className={`text-[#38BDF8] dark:text-white ${image ? "opacity-55" : ""}`}
+        showGrid={!image}
+        className={`text-[#38BDF8] dark:text-white ${image ? "opacity-30 dark:opacity-25" : ""}`}
       />
       <div
         aria-hidden="true"
@@ -81,15 +88,18 @@ export function PageHero({
             {eyebrow}
           </p>
         )}
-        <h1
-          className="font-heading font-bold tracking-[-0.025em] text-[#0C2340] dark:text-white leading-[1.1] dark:text-emerald-glow"
+        <AnimatedHeroHeading
+          text={title}
+          accentWords={1}
+          align="center"
           style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}
-        >
-          {title}
-        </h1>
-        <p className="mt-4 text-sm sm:text-base text-[#4A6580] dark:text-[#A1A1AA] max-w-2xl mx-auto leading-relaxed">
-          {description}
-        </p>
+        />
+        <AnimatedHeroSubtitle
+          text={description}
+          align="center"
+          startDelay={0.44}
+          className="mt-4 text-sm sm:text-base max-w-2xl mx-auto"
+        />
       </div>
       <div
         aria-hidden="true"

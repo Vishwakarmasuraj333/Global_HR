@@ -66,13 +66,13 @@ export function Footer() {
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex h-10 items-center rounded-full border border-[#BAE6FD] bg-white px-5 text-xs font-semibold text-[#0C2340] transition-colors hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#27272A] dark:bg-[#121216] dark:text-[#F4F4F5] dark:hover:border-[#FFFFFF]/60 dark:hover:text-white"
+              className="inline-flex h-10 items-center rounded-full border border-[#BAE6FD] bg-white px-5 text-xs font-semibold text-[#0C2340] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0284C7] hover:bg-[#E0F2FE] hover:text-[#0369A1] dark:border-[#27272A] dark:bg-[#121216] dark:text-[#F4F4F5] dark:hover:border-white/60 dark:hover:bg-[#18181B] dark:hover:text-white"
             >
               Talk to Sales
             </Link>
             <Link
               href="/register"
-              className="btn-cinematic-pill group h-10 bg-[#0284C7] pl-5 pr-1.5 text-xs font-bold text-white hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:hover:bg-[#FFFFFF]"
+              className="btn-cinematic-pill group h-10 bg-[#0284C7] pl-5 pr-1.5 text-xs font-bold text-white shadow-[0_10px_28px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-white dark:text-[#050506] dark:shadow-[0_0_24px_-6px_rgba(255,255,255,0.28)] dark:hover:bg-[#E4E4E7]"
             >
               <span>Start 14-Day Trial</span>
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#050506] dark:text-white">

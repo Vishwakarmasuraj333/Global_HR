@@ -84,7 +84,7 @@ export function SmartDashboardPreview() {
             return (
               <div
                 key={t.label}
-                className="group/tile flex flex-col items-center justify-center rounded-md border border-[#BAE6FD]/60 bg-gradient-to-br from-[#0284C7] to-[#0EA5E9] dark:border-[#FFFFFF]/35 dark:from-[#18181B] dark:to-[#0A3D22] px-1.5 py-3 text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:brightness-105"
+                className="group/tile flex flex-col items-center justify-center rounded-md border border-[#BAE6FD]/60 bg-gradient-to-br from-[#0284C7] to-[#0EA5E9] dark:border-white/25 dark:from-[#18181B] dark:to-[#27272A] px-1.5 py-3 text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:brightness-105"
               >
                 <Icon
                   className="h-4 w-4 mb-1 transition-transform duration-200 group-hover/tile:scale-110"

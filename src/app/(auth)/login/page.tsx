@@ -4,6 +4,7 @@ import { ShieldCheck } from "lucide-react";
 import { LoginForm } from "@/components/forms/LoginForm";
 import { Loader } from "@/components/ui/Loader";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { AnimatedHeroHeading, AnimatedHeroSubtitle } from "@/components/ui/AnimatedHeroText";
 
 export const metadata: Metadata = {
   title: "Web Login",
@@ -24,12 +25,18 @@ export default function LoginPage() {
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
           Secure Access
         </div>
-        <h1 className="mt-2.5 font-heading text-2xl font-bold text-[#0C2340] dark:text-white">
-          Web Login
-        </h1>
-        <p className="mt-1 text-xs sm:text-sm text-[#4A6580] dark:text-[#A1A1AA]">
-          Access your Global HR account securely
-        </p>
+        <AnimatedHeroHeading
+          text="Web Login"
+          accentWords={1}
+          align="center"
+          className="mt-2.5 text-2xl sm:text-3xl !drop-shadow-none"
+        />
+        <AnimatedHeroSubtitle
+          text="Access your Global HR account securely"
+          align="center"
+          startDelay={0.28}
+          className="mt-1 text-xs sm:text-sm font-medium !text-[#4A6580] dark:!text-[#A1A1AA] !drop-shadow-none"
+        />
       </div>
       <Suspense fallback={<Loader label="Loading login form..." />}>
         <LoginForm />

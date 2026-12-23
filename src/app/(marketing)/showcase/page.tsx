@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   MonitorCog,
   Shuffle,
   UsersRound,
@@ -20,6 +21,7 @@ import { TrialSection } from "@/components/home/TrialSection";
 import { ShowcaseModulesClient } from "@/components/marketing/ShowcaseModulesClient";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SectionStarfield } from "@/components/three/SectionStarfield";
+import { AnimatedHeroHeading, AnimatedHeroSubtitle } from "@/components/ui/AnimatedHeroText";
 import {
   SHOWCASE_MODULES,
   SHOWCASE_SERVICE_PILLARS,
@@ -61,60 +63,66 @@ export default function ShowcasePage() {
               alt="Business executive holding open hands framing Global HR cloud solution"
               fill
               priority
-              quality={90}
+              quality={95}
               sizes="100vw"
-              className="object-cover object-[50%_72%] opacity-90 brightness-[1.03] contrast-[1.03] dark:opacity-70 dark:grayscale dark:brightness-[0.82] dark:contrast-[1.18] transition-all duration-500"
+              className="object-cover object-[50%_72%] opacity-100 brightness-[1.12] contrast-[1.04] saturate-[1.06] dark:opacity-100 dark:brightness-[0.90] dark:contrast-[1.06] dark:saturate-[1.08] transition-all duration-500"
             />
           </div>
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_64%_at_50%_46%,rgba(240,247,255,0.78)_0%,rgba(230,243,255,0.38)_56%,rgba(230,243,255,0.08)_100%)] dark:bg-[radial-gradient(ellipse_58%_66%_at_50%_46%,rgba(5,5,6,0.74)_0%,rgba(5,5,6,0.38)_56%,rgba(5,5,6,0.22)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E6F3FF]/35 via-transparent to-[#E6F3FF]/35 dark:from-[#050506]/28 dark:via-transparent dark:to-[#050506]/35"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none animate-hero-sheen absolute -inset-y-16 -left-1/3 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/22 to-transparent dark:via-white/[0.06] blur-2xl"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_42%_at_50%_40%,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.34)_56%,transparent_100%)] dark:bg-[radial-gradient(ellipse_52%_42%_at_50%_42%,rgba(5,5,6,0.36)_0%,rgba(5,5,6,0.12)_62%,transparent_100%)]"
         />
-        <SectionStarfield density="subtle" showGrid className="text-[#38BDF8] dark:text-white opacity-60" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none animate-hero-sheen absolute -inset-y-16 -left-1/3 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/15 to-transparent dark:via-white/[0.04] blur-2xl"
+        />
+        <SectionStarfield density="subtle" showGrid={false} className="text-[#38BDF8] dark:text-white opacity-30 dark:opacity-25" />
 
         <div className="relative z-10 mx-auto max-w-[1170px] px-4 pt-12 pb-32 sm:px-6 sm:pt-12 sm:pb-36 lg:px-8 lg:pt-14 lg:pb-40 text-center">
-          <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-[#FFFFFF]/35 dark:bg-[#18181B]/75 dark:text-[#D4D4D8] backdrop-blur-sm">
+          <span className="animate-hero-down inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#0284C7] shadow-sm dark:border-white/20 dark:bg-[#0D0D10]/75 dark:text-[#E4E4E7] backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5 text-[#0284C7] dark:text-white" aria-hidden="true" />
             Product Showcase
           </span>
 
-          <h1
+          <AnimatedHeroHeading
             id="showcase-hero-heading"
-            className="animate-hero-up anim-delay-1 mx-auto mt-5 max-w-2xl font-heading text-3xl font-bold tracking-tight text-[#0C2340] dark:text-white leading-[1.16] sm:text-4xl lg:text-[44px]"
-          >
-            Global HR : Cloud based complete HR Solution
-          </h1>
+            text="Global HR : Cloud based complete HR Solution"
+            accentWords={2}
+            align="center"
+            className="mx-auto mt-5 max-w-3xl text-3xl sm:text-4xl lg:text-[46px]"
+          />
 
-          <p className="animate-hero-up anim-delay-2 mx-auto mt-4 max-w-xl text-sm sm:text-base lg:text-lg text-[#4A6580] dark:text-white/90 leading-relaxed">
-            Everything a company needs to manage its most important asset: its
-            Human Resources.
-          </p>
+          <AnimatedHeroSubtitle
+            text="Everything a company needs to manage its most important asset: its Human Resources."
+            align="center"
+            startDelay={0.62}
+            className="mx-auto mt-4 max-w-xl text-sm sm:text-base lg:text-lg"
+          />
 
           <div className="animate-hero-up anim-delay-3 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href="#modules-grid"
-              className="group inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#0284C7] px-6 text-sm font-bold text-white shadow-[0_8px_24px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:shadow-[0_0_28px_-6px_rgba(255,255,255,0.28)] dark:hover:bg-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
+              className="btn-cinematic-pill group h-11 w-full sm:w-auto bg-[#0284C7] pl-6 pr-2 text-sm font-bold text-white shadow-[0_10px_28px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:shadow-[0_0_28px_-6px_rgba(255,255,255,0.28)] dark:hover:bg-[#E4E4E7]"
             >
-              Explore All {SHOWCASE_MODULES.length} Modules
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
+              <span>Explore All {SHOWCASE_MODULES.length} Modules</span>
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#050506] dark:text-white">
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
             </a>
             <Link
               href="/register"
-              className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-full border border-[#BAE6FD] bg-white/85 px-6 text-sm font-semibold text-[#0C2340] hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-white/30 dark:bg-black/25 dark:text-white dark:hover:bg-white/20 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5"
+              className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-full border border-[#BAE6FD] bg-white/90 px-6 text-sm font-semibold text-[#0C2340] shadow-sm hover:-translate-y-0.5 hover:border-[#0284C7] hover:bg-[#E0F2FE] hover:text-[#0369A1] dark:border-white/25 dark:bg-[#0D0D10]/70 dark:text-white dark:hover:border-white/60 dark:hover:bg-[#18181B]/90 backdrop-blur-md transition-all duration-200"
             >
               Start 14-Day Free Trial
             </Link>
           </div>
 
-          <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-5 gap-y-2.5 rounded-2xl border border-[#CFE4F7]/90 bg-white/80 px-5 py-3 text-xs sm:text-sm font-semibold text-[#0C2340] shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-[#0D0D10]/70 dark:text-white/90">
+          <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-5 gap-y-2.5 rounded-2xl border border-[#CFE4F7] bg-white/95 px-5 py-3 text-xs sm:text-sm font-semibold text-[#0C2340] shadow-md backdrop-blur-md dark:border-white/15 dark:bg-[#0D0D10]/75 dark:text-white/90">
             {HERO_HIGHLIGHTS.map((item) => (
               <li key={item} className="inline-flex items-center gap-2">
                 <CheckCircle2

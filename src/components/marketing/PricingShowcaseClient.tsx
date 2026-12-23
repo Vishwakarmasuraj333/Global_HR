@@ -56,7 +56,7 @@ function MatrixCell({
   if (value === false) {
     return (
       <span
-        className="inline-flex items-center justify-center text-[#94B4CC] dark:text-[#2D4A3A]"
+        className="inline-flex items-center justify-center text-[#94B4CC] dark:text-[#52525B]"
         aria-label="Not included"
       >
         <Minus className="h-4 w-4" aria-hidden="true" />
@@ -163,7 +163,7 @@ export function PricingShowcaseClient() {
               key={tier.id}
               className={`relative flex flex-col rounded-2xl border p-5 transition-all duration-200 ${
                 isFeatured
-                  ? "border-[#0284C7] bg-gradient-to-b from-[#0C2340] via-[#0369A1] to-[#0284C7] text-white shadow-[0_24px_60px_-16px_rgba(2,132,199,0.45)] ring-2 ring-[#38BDF8]/50 xl:-my-3 xl:py-8 hover:-translate-y-1 dark:border-[#FFFFFF]/60 dark:from-[#050506] dark:via-[#18181B] dark:to-[#0A3D22] dark:ring-[#FFFFFF]/40 dark:shadow-[0_24px_64px_-16px_rgba(0,0,0,0.9),0_0_38px_-14px_rgba(255,255,255,0.45)]"
+                  ? "border-[#0284C7] bg-gradient-to-b from-[#0C2340] via-[#0369A1] to-[#0284C7] text-white shadow-[0_24px_60px_-16px_rgba(2,132,199,0.45)] ring-2 ring-[#38BDF8]/50 xl:-my-3 xl:py-8 hover:-translate-y-1 dark:border-white/55 dark:from-[#09090B] dark:via-[#18181B] dark:to-[#27272A] dark:ring-white/30 dark:shadow-[0_24px_64px_-16px_rgba(0,0,0,0.9),0_0_38px_-14px_rgba(255,255,255,0.28)]"
                   : "border-[#CFE4F7] bg-white/95 text-[#0C2340] shadow-[0_10px_30px_-14px_rgba(2,132,199,0.16)] backdrop-blur-sm hover:-translate-y-1 hover:border-[#0284C7] hover:shadow-[0_18px_42px_-14px_rgba(2,132,199,0.28)] dark:border-[#27272A] dark:bg-[#121216]/95 dark:text-white dark:hover:border-[#FFFFFF]/60"
               }`}
             >
@@ -236,7 +236,7 @@ export function PricingShowcaseClient() {
                   href={tier.ctaHref}
                   className={`inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full px-4 text-xs font-bold transition-all duration-150 ${
                     isFeatured
-                      ? "!bg-white !text-[#0284C7] hover:!bg-[#E0F2FE] shadow-md dark:!bg-[#FFFFFF] dark:!text-[#050506] dark:hover:!bg-[#FFFFFF] dark:shadow-[0_0_24px_-6px_rgba(255,255,255,0.28)]"
+                      ? "!bg-white !text-[#0284C7] hover:!bg-[#E0F2FE] shadow-md dark:!bg-[#FFFFFF] dark:!text-[#050506] dark:hover:!bg-[#E4E4E7] dark:shadow-[0_0_24px_-6px_rgba(255,255,255,0.28)]"
                       : "bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-[0_6px_18px_-6px_rgba(2,132,199,0.5)] dark:bg-[#18181B] dark:border dark:border-[#FFFFFF]/40 dark:text-[#D4D4D8] dark:hover:bg-[#FFFFFF] dark:hover:text-[#050506]"
                   }`}
                 >
@@ -404,7 +404,7 @@ export function PricingShowcaseClient() {
                 >
                   <td className="sticky left-0 z-10 bg-white px-4 py-3 font-medium text-[#0C2340] dark:bg-[#121216] dark:text-[#F4F4F5] sm:px-5 shadow-[1px_0_0_0_#E6F2FF] dark:shadow-[1px_0_0_0_#27272A]">
                     <div>{row.feature}</div>
-                    <div className="text-[10.5px] font-normal text-[#4A6580] dark:text-[#7D9A89]">
+                    <div className="text-[10.5px] font-normal text-[#4A6580] dark:text-[#A1A1AA]">
                       {row.group}
                     </div>
                   </td>

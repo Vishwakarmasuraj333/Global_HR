@@ -111,7 +111,7 @@ function OperationsScreen({ compact = false }: { compact?: boolean }) {
               className={`flex flex-col items-center justify-center rounded-md border p-1.5 ${
                 accent
                   ? "border-[#BAE6FD] bg-gradient-to-br from-[#FFFFFF] to-[#E0F2FE] text-[#0C2340] dark:border-[#FFFFFF]/45 dark:from-[#18181B] dark:to-[#121216] dark:text-white"
-                  : "border-[#7DD3FC]/60 bg-gradient-to-br from-[#E0F2FE] to-[#F0F9FF] text-[#0C2340] dark:border-[#FFFFFF]/30 dark:from-[#0B331F] dark:to-[#0D0D10] dark:text-white"
+                  : "border-[#7DD3FC]/60 bg-gradient-to-br from-[#E0F2FE] to-[#F0F9FF] text-[#0C2340] dark:border-white/30 dark:from-[#18181B] dark:to-[#0D0D10] dark:text-white"
               }`}
             >
               <Icon
@@ -155,13 +155,13 @@ function AnalyticsScreen({ compact = false }: { compact?: boolean }) {
       icon: CalendarDays,
       label: "Leave",
       value: "12",
-      color: "bg-[#E0F2FE] text-[#0369A1] dark:bg-[#0A3820] dark:text-[#D4D4D8]",
+      color: "bg-[#E0F2FE] text-[#0369A1] dark:bg-[#18181B] dark:text-[#D4D4D8]",
     },
     {
       icon: FileText,
       label: "Policies",
       value: "36",
-      color: "bg-[#0C2340] text-white dark:bg-[#134D2E] dark:text-white",
+      color: "bg-[#0284C7] text-white dark:bg-white dark:text-[#050506]",
     },
   ];
 
@@ -179,7 +179,7 @@ function AnalyticsScreen({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* Theme banner bar */}
-      <div className="bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] border-b border-[#0284C7]/20 px-2.5 py-1.5 text-white flex items-center justify-between dark:from-[#18181B] dark:to-[#0E3F24] dark:border-[#FFFFFF]/30">
+      <div className="bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] border-b border-[#0284C7]/20 px-2.5 py-1.5 text-white flex items-center justify-between dark:from-[#18181B] dark:to-[#27272A] dark:border-white/15">
         <span className="text-[6.5px] font-semibold">
           Employee Insights &amp; Reports
         </span>
@@ -267,43 +267,43 @@ export function DeviceMockup({ variant }: { variant: "orange" | "blue" }) {
 
       {/* Desktop Display Frame */}
       <div className="relative mx-auto w-[86%] sm:w-[82%] transition-transform duration-500 hover:scale-[1.015]">
-        <div className="rounded-t-2xl border-[7px] border-[#0C2340] bg-[#0C2340] shadow-[0_26px_64px_-18px_rgba(2,132,199,0.28),0_0_0_1px_rgba(186,230,253,0.75)] dark:border-[#0E1E15] dark:bg-[#0E1E15] dark:shadow-[0_28px_70px_-16px_rgba(0,0,0,0.85),0_0_0_1px_rgba(212,212,216,0.16)]">
+        <div className="rounded-t-2xl border-[7px] border-[#CBD5E1] bg-[#CBD5E1] shadow-[0_26px_64px_-18px_rgba(2,132,199,0.28),0_0_0_1px_rgba(186,230,253,0.75)] dark:border-[#18181B] dark:bg-[#18181B] dark:shadow-[0_28px_70px_-16px_rgba(0,0,0,0.85),0_0_0_1px_rgba(212,212,216,0.16)]">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-[#EFF7FF] dark:bg-[#050506]">
             <Screen />
             <div className="device-screen-glare pointer-events-none absolute inset-0" />
           </div>
         </div>
         {/* Anodized chin */}
-        <div className="flex h-6 items-center justify-center rounded-b-2xl bg-gradient-to-b from-[#E8F3FC] to-[#CFE4F7] border-x border-b border-[#BAE6FD] shadow-md dark:from-[#173225] dark:to-[#0A1811] dark:border-[#D4D4D8]/15 dark:shadow-lg">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7]/80 shadow-[0_0_8px_rgba(2,132,199,0.6)] dark:bg-[#FFFFFF]/70 dark:shadow-[0_0_8px_rgba(255,255,255,0.38)]" />
+        <div className="flex h-6 items-center justify-center rounded-b-2xl bg-gradient-to-b from-[#E8F3FC] to-[#CFE4F7] border-x border-b border-[#BAE6FD] shadow-md dark:from-[#27272A] dark:to-[#121216] dark:border-[#D4D4D8]/15 dark:shadow-lg">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7]/80 shadow-[0_0_8px_rgba(2,132,199,0.6)] dark:bg-white/70 dark:shadow-[0_0_8px_rgba(255,255,255,0.38)]" />
         </div>
         {/* Stand */}
-        <div className="mx-auto h-6 w-16 bg-gradient-to-b from-[#CFE4F7] via-[#E8F3FC] to-[#B6D9F4] dark:from-[#0E2418] dark:via-[#27272A] dark:to-[#07140D]" />
-        <div className="mx-auto h-2 w-28 rounded-t-md bg-gradient-to-r from-[#CFE4F7] via-[#EFF7FF] to-[#CFE4F7] shadow dark:from-[#0A1811] dark:via-[#27272A] dark:to-[#0A1811]" />
+        <div className="mx-auto h-6 w-16 bg-gradient-to-b from-[#CFE4F7] via-[#E8F3FC] to-[#B6D9F4] dark:from-[#18181B] dark:via-[#27272A] dark:to-[#0D0D10]" />
+        <div className="mx-auto h-2 w-28 rounded-t-md bg-gradient-to-r from-[#CFE4F7] via-[#EFF7FF] to-[#CFE4F7] shadow dark:from-[#121216] dark:via-[#27272A] dark:to-[#121216]" />
       </div>
 
       {/* Laptop overlapping bottom-right */}
       <div className="absolute bottom-0 right-0 w-[52%] sm:w-[49%] z-10 transition-transform duration-500 hover:-translate-y-1">
-        <div className="rounded-t-xl border-[5px] border-[#0C2340] bg-[#0C2340] shadow-[0_20px_48px_-14px_rgba(2,132,199,0.32),0_0_0_1px_rgba(186,230,253,0.75)] dark:border-[#121216] dark:bg-[#121216] dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.2)]">
+        <div className="rounded-t-xl border-[5px] border-[#CBD5E1] bg-[#CBD5E1] shadow-[0_20px_48px_-14px_rgba(2,132,199,0.32),0_0_0_1px_rgba(186,230,253,0.75)] dark:border-[#121216] dark:bg-[#121216] dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.2)]">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-[#EFF7FF] dark:bg-[#050506]">
             <Screen />
             <div className="device-screen-glare pointer-events-none absolute inset-0" />
           </div>
         </div>
         <div className="relative -mx-[6%] h-2.5 rounded-b-lg bg-gradient-to-b from-[#E8F3FC] to-[#B6D9F4] border-x border-b border-[#BAE6FD] shadow-md dark:from-[#27272A] dark:to-[#0E0E12] dark:border-[#D4D4D8]/15">
-          <div className="mx-auto h-1 w-10 rounded-b bg-[#0284C7]/35 dark:bg-[#FFFFFF]/30" />
+          <div className="mx-auto h-1 w-10 rounded-b bg-[#0284C7]/35 dark:bg-white/30" />
         </div>
       </div>
 
       {/* Smartphone overlapping bottom-left */}
       <div className="absolute bottom-0 left-1 sm:left-3 w-[19%] sm:w-[17.5%] z-20 transition-transform duration-500 hover:-translate-y-1.5">
-        <div className="rounded-[15px] border-[4px] border-[#0C2340] bg-[#0C2340] shadow-[0_18px_42px_-12px_rgba(2,132,199,0.35),0_0_0_1px_rgba(186,230,253,0.75)] dark:border-[#101014] dark:bg-[#101014] dark:shadow-[0_18px_45px_-10px_rgba(0,0,0,0.95),0_0_0_1px_rgba(212,212,216,0.22)]">
+        <div className="rounded-[15px] border-[4px] border-[#CBD5E1] bg-[#CBD5E1] shadow-[0_18px_42px_-12px_rgba(2,132,199,0.35),0_0_0_1px_rgba(186,230,253,0.75)] dark:border-[#101014] dark:bg-[#101014] dark:shadow-[0_18px_45px_-10px_rgba(0,0,0,0.95),0_0_0_1px_rgba(212,212,216,0.22)]">
           <div className="mx-auto mb-1 h-0.5 w-5 rounded-full bg-[#38BDF8]/60 dark:bg-[#27272A]" />
           <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[5px] bg-[#EFF7FF] dark:bg-[#050506]">
             <Screen compact />
             <div className="device-screen-glare pointer-events-none absolute inset-0" />
           </div>
-          <div className="mx-auto mt-1 h-2 w-2 rounded-full border border-[#38BDF8]/80 dark:border-[#FFFFFF]/60" />
+          <div className="mx-auto mt-1 h-2 w-2 rounded-full border border-[#38BDF8]/80 dark:border-white/60" />
         </div>
       </div>
     </div>

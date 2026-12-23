@@ -15,7 +15,7 @@ const FEATURES = [
     metric: "Real-Time Insights",
     description:
       "Extract meaningful insight to support strategic business decisions across headcount, retention, and workforce trends.",
-    href: "/hrms/reports",
+    href: "/showcase",
   },
   {
     icon: Star,
@@ -24,7 +24,7 @@ const FEATURES = [
     metric: "360° Appraisals",
     description:
       "Align objectives and nurture talent to unlock the potential within your organisation with structured review cycles.",
-    href: "/hrms/performance",
+    href: "/tour",
   },
   {
     icon: Lightbulb,
@@ -33,7 +33,7 @@ const FEATURES = [
     metric: "Full Lifecycle",
     description:
       "Drive your people strategy by maximising employee engagement from recruitment through career progression.",
-    href: "/hrms/recruitment",
+    href: "/showcase",
   },
 ];
 
@@ -128,13 +128,16 @@ export function FeaturesSection() {
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/showcase"
-                className="btn-cinematic-pill h-11 bg-[#0284C7] px-6 text-xs sm:text-sm font-bold text-white hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:hover:bg-[#FFFFFF]"
+                className="btn-cinematic-pill group h-11 bg-[#0284C7] pl-6 pr-2 text-xs sm:text-sm font-bold text-white shadow-[0_10px_28px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-white dark:text-[#050506] dark:shadow-[0_0_28px_-6px_rgba(255,255,255,0.28)] dark:hover:bg-[#E4E4E7]"
               >
-                Explore All 40 Modules
+                <span>Explore All 40 Modules</span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#050506] dark:text-white">
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
               </Link>
               <Link
                 href="/tour"
-                className="inline-flex h-11 items-center rounded-full border border-[#BAE6FD] bg-white px-6 text-xs sm:text-sm font-semibold text-[#0C2340] hover:border-[#0284C7] hover:bg-[#E0F2FE] dark:border-[#27272A] dark:bg-[#121216]/70 dark:text-[#D4D4D8] dark:hover:border-[#FFFFFF]/60 dark:hover:text-white transition-colors"
+                className="inline-flex h-11 items-center rounded-full border border-[#BAE6FD] bg-white px-6 text-xs sm:text-sm font-semibold text-[#0C2340] shadow-sm hover:-translate-y-0.5 hover:border-[#0284C7] hover:bg-[#E0F2FE] hover:text-[#0369A1] dark:border-[#27272A] dark:bg-[#121216]/80 dark:text-[#D4D4D8] dark:hover:border-white/60 dark:hover:bg-[#18181B] dark:hover:text-white transition-all duration-200"
               >
                 Take the Tour
               </Link>

@@ -58,7 +58,7 @@ export function PowerfulSection() {
             Powerful yet simple
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#4A6580] dark:text-[#A1A1AA]">
-            Built for security, visibility, and effortless daily HR operations at any scale.
+            Built for security, visibility, and reliable daily HR operations at any scale.
           </p>
         </ScrollReveal>
 

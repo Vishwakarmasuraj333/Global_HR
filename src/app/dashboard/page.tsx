@@ -129,7 +129,7 @@ export default async function DashboardPage({
         )}
 
         {/* Welcome Header */}
-        <div className="rounded-2xl bg-gradient-to-r from-[#0C2340] via-[#0369A1] to-[#0284C7] dark:from-[#050506] dark:via-[#18181B] dark:to-[#008F54] dark:border dark:border-[#FFFFFF]/30 p-6 sm:p-8 text-white shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-2xl bg-gradient-to-r from-[#0C2340] via-[#0369A1] to-[#0284C7] dark:from-[#050B18] dark:via-[#09152B] dark:to-[#0284C7] dark:border dark:border-[#38BDF8]/30 p-6 sm:p-8 text-white shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-sky-200">
               {user.role.name}

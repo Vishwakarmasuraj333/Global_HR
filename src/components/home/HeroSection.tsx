@@ -62,7 +62,7 @@ export function HeroSection() {
             priority
             quality={95}
             sizes="100vw"
-            className="object-cover object-center opacity-55 brightness-[1.03] contrast-[1.04] saturate-[1.02] dark:opacity-[0.16] dark:brightness-[0.65] dark:contrast-[1.15] dark:saturate-[0.7] transition-all duration-700"
+            className="object-cover object-center opacity-75 brightness-[1.03] contrast-[1.04] saturate-[1.05] dark:opacity-[0.16] dark:brightness-[0.65] dark:contrast-[1.15] dark:saturate-[0.7] transition-all duration-700"
           />
         </div>
       </div>
@@ -70,7 +70,7 @@ export function HeroSection() {
       {/* Deep Cinematic Midnight Navy Atmosphere (Dark Mode) / Luminous Sky Wash (Light Mode) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E6F3FF]/82 via-[#F0F7FF]/62 to-[#E6F3FF]/92 dark:from-[#04070F]/82 dark:via-[#060C1A]/58 dark:to-[#050506]/95"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F4FAFF]/70 via-[#F8FCFF]/45 to-[#EFF7FF]/80 dark:from-[#04070F]/80 dark:via-[#060C1A]/60 dark:to-[#050506]/95"
       />
       {/* Split Blue (left) + Restrained Gold (right) Cinematic Volumetric Lighting */}
       <div
@@ -87,7 +87,7 @@ export function HeroSection() {
         {mounted && !shouldReduceMotion && (
           <EmeraldParticleSphereCanvas
             palette={activeDark ? "dark" : "sky"}
-            className="h-[115%] w-[115%] max-w-[1400px] opacity-80 dark:opacity-95 transition-opacity duration-700"
+            className="h-[115%] w-[115%] max-w-[1400px] opacity-45 dark:opacity-95 transition-opacity duration-700"
           />
         )}
       </div>
@@ -304,16 +304,18 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Subtle trust strip */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11px] font-medium text-[#4A6580] dark:text-[#A1A1AA]">
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#38BDF8]" aria-hidden="true" />
-            14-day free trial
-          </span>
-          <span className="h-1 w-1 rounded-full bg-[#0284C7]/40 dark:bg-[#F5B942]/60" aria-hidden="true" />
-          <span>No credit card required</span>
-          <span className="h-1 w-1 rounded-full bg-[#0284C7]/40 dark:bg-[#F5B942]/60" aria-hidden="true" />
-          <span>Tenant-isolated PostgreSQL &amp; RBAC</span>
+        {/* Subtle trust strip (frosted pill in Light Mode for razor-sharp readability over desk photo) */}
+        <div className="mt-6 flex justify-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 rounded-full border border-[#CFE4F7]/90 bg-white/85 px-5 py-2 text-[11px] font-semibold text-[#1E3A5F] shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#0B1220]/60 dark:text-[#CBD5E1]">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#38BDF8]" aria-hidden="true" />
+              14-day free trial
+            </span>
+            <span className="h-1 w-1 rounded-full bg-[#0284C7]/45 dark:bg-[#F5B942]/65" aria-hidden="true" />
+            <span>No credit card required</span>
+            <span className="h-1 w-1 rounded-full bg-[#0284C7]/45 dark:bg-[#F5B942]/65" aria-hidden="true" />
+            <span>Tenant-isolated PostgreSQL &amp; RBAC</span>
+          </div>
         </div>
       </div>
     </section>

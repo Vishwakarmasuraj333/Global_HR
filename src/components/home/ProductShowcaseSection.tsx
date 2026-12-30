@@ -54,7 +54,7 @@ const TABS: ShowcaseTab[] = [
   {
     id: "attendance",
     label: "Attendance",
-    title: "Effortless daily check-ins & shift oversight",
+    title: "Streamlined daily check-ins & shift oversight",
     subtitle:
       "Monitor on-site, remote, and late arrivals across teams with real-time presence dashboards and instant status flags.",
     icon: Clock,
@@ -94,7 +94,7 @@ const TABS: ShowcaseTab[] = [
   {
     id: "recruitment",
     label: "Recruitment",
-    title: "Modern applicant tracking from post to hire",
+    title: "Structured applicant tracking from post to hire",
     subtitle:
       "Publish vacancies, advance candidates through interview stages, and convert top talent straight into employee records.",
     icon: Briefcase,
@@ -374,7 +374,7 @@ export function ProductShowcaseSection() {
                             Period {hoveredBar + 1}: {current.bars[hoveredBar]}%
                           </span>
                         ) : (
-                          "Interactive Preview"
+                          "Monthly Trend"
                         )}
                       </span>
                     </div>

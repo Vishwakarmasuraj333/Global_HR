@@ -291,7 +291,7 @@ export default function ShowcasePage() {
                 href="/contact"
                 className="inline-flex h-11 items-center rounded-full border border-[#BAE6FD] bg-white px-6 text-sm font-semibold text-[#0C2340] hover:bg-[#E0F2FE] dark:border-[#27272A] dark:bg-[#121216] dark:text-white dark:hover:border-[#FFFFFF]/60 transition-colors"
               >
-                Request a Demo
+                Schedule a Walkthrough
               </Link>
             </div>
           </ScrollReveal>

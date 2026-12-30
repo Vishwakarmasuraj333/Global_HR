@@ -74,7 +74,7 @@ const WHY_ITEMS: WhyItem[] = [
   {
     id: "integration",
     title: "Integration",
-    summary: "Works seamlessly with devices & payroll",
+    summary: "Connects cleanly with devices & payroll",
     description:
       "Connect effortlessly with biometric attendance terminals, email notification gateways, payroll-ready exports, and bulk CSV/Excel imports so Global HR fits cleanly into the operational and finance tools your teams already trust.",
     icon: "PlugZap",

@@ -488,7 +488,7 @@ export const SHOWCASE_MODULES: ShowcaseModule[] = [
     category: "finance",
     icon: "CreditCard",
     summary:
-      "Manage company plan tiers, active seat counts, billing cycles, and invoice history seamlessly with transparent usage tracking.",
+      "Manage company plan tiers, active seat counts, billing cycles, and invoice history directly with transparent usage tracking.",
     highlights: [
       "Live active-user vs. licensed-seat monitoring",
       "Flexible upgrades as your headcount grows",

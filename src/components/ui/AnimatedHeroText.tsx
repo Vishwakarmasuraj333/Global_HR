@@ -28,8 +28,14 @@ export function AnimatedHeroHeading({
 }: AnimatedHeroHeadingProps) {
   const shouldReduceMotion = useReducedMotion();
   const ref = React.useRef<HTMLHeadingElement>(null);
-  const isInView = useInView(ref, { once: false, amount: 0.08 });
-  const show = Boolean(shouldReduceMotion) || isInView;
+  const isInView = useInView(ref, { once: true, amount: 0.01 });
+  const [mounted, setMounted] = React.useState(false);
+  const [isReducedCss, setIsReducedCss] = React.useState(false);
+  React.useEffect(() => {
+    setMounted(true);
+    setIsReducedCss(Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches));
+  }, []);
+  const show = !mounted || Boolean(shouldReduceMotion) || isReducedCss || isInView;
   const words = React.useMemo(() => text.trim().split(/\s+/).filter(Boolean), [text]);
   const accentStart = accentWords > 0 ? Math.max(0, words.length - accentWords) : words.length;
 
@@ -62,7 +68,7 @@ export function AnimatedHeroHeading({
                 className={cn(
                   "inline-block will-change-transform",
                   isAccent &&
-                    "bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#38BDF8] bg-clip-text text-transparent dark:from-white dark:via-[#E4E4E7] dark:to-[#A1A1AA]"
+                    "bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#38BDF8] bg-clip-text text-transparent dark:from-[#38BDF8] dark:via-[#E0F2FE] dark:to-[#FDE68A]"
                 )}
                 initial={false}
                 animate={
@@ -101,8 +107,14 @@ export function AnimatedHeroSubtitle({
 }: AnimatedHeroSubtitleProps) {
   const shouldReduceMotion = useReducedMotion();
   const ref = React.useRef<HTMLParagraphElement>(null);
-  const isInView = useInView(ref, { once: false, amount: 0.08 });
-  const show = Boolean(shouldReduceMotion) || isInView;
+  const isInView = useInView(ref, { once: true, amount: 0.01 });
+  const [mounted, setMounted] = React.useState(false);
+  const [isReducedCss, setIsReducedCss] = React.useState(false);
+  React.useEffect(() => {
+    setMounted(true);
+    setIsReducedCss(Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches));
+  }, []);
+  const show = !mounted || Boolean(shouldReduceMotion) || isReducedCss || isInView;
   const words = React.useMemo(() => text.trim().split(/\s+/).filter(Boolean), [text]);
 
   return (

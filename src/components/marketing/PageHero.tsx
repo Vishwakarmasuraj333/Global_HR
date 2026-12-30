@@ -80,9 +80,9 @@ export function PageHero({
 
       <div className="relative z-10 mx-auto max-w-[1170px] px-4 sm:px-6 lg:px-8 text-center">
         {eyebrow && (
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] shadow-sm dark:border-[#FFFFFF]/35 dark:bg-[#18181B]/75 dark:text-[#D4D4D8] mb-4">
+          <p className="inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] shadow-sm dark:border-[#38BDF8]/30 dark:bg-[#0B1220]/75 dark:text-[#BAE6FD] mb-4">
             <span
-              className="h-1.5 w-1.5 rounded-full bg-[#0284C7] dark:bg-[#FFFFFF]"
+              className="h-1.5 w-1.5 rounded-full bg-[#0284C7] dark:bg-[#F5B942]"
               aria-hidden="true"
             />
             {eyebrow}
@@ -103,7 +103,7 @@ export function PageHero({
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7]/75 to-transparent dark:via-[#FFFFFF]/80"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7]/75 to-transparent dark:via-[#38BDF8]/70"
       />
     </section>
   );

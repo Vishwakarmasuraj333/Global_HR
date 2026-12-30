@@ -37,7 +37,7 @@ export function PowerfulSection() {
       <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-white" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-1/2 -translate-y-1/2 h-[540px] w-[540px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.20)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.16)_0%,rgba(24,24,27,0.08)_45%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute -left-32 top-1/2 -translate-y-1/2 h-[540px] w-[540px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.20)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(14,165,233,0.16)_0%,rgba(245,185,66,0.06)_48%,transparent_72%)] blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -76,9 +76,9 @@ export function PowerfulSection() {
               const Icon = item.icon;
               return (
                 <ScrollReveal key={item.title} direction="right" delay={idx * 90}>
-                  <TiltCard3D intensity={5} className="glass-emerald p-5 sm:p-6 hover:border-[#38BDF8] dark:hover:border-[#FFFFFF]/40 group">
+                  <TiltCard3D intensity={5} className="glass-emerald p-5 sm:p-6 hover:border-[#38BDF8] dark:hover:border-[#38BDF8]/45 group">
                     <div className="flex items-start gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] dark:border-[#FFFFFF]/35 dark:bg-[#18181B]/90 dark:text-white transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] dark:border-[#38BDF8]/30 dark:bg-[#0E1B2D]/90 dark:text-[#38BDF8] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
                         <Icon className="h-6 w-6" strokeWidth={1.85} aria-hidden="true" />
                       </div>
                       <div>

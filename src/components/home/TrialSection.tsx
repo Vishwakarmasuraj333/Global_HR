@@ -13,9 +13,19 @@ import {
   BarChart3,
   ArrowUpRight,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { TrialForm } from "@/components/forms/TrialForm";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SectionStarfield } from "@/components/three/SectionStarfield";
+import { useTheme } from "@/components/theme/ThemeProvider";
+
+const EmeraldWaveSphereCanvas = dynamic(
+  () =>
+    import("@/components/three/EmeraldWaveSphere").then(
+      (mod) => mod.EmeraldWaveSphereCanvas
+    ),
+  { ssr: false }
+);
 
 const GUARANTEES = [
   "14-day full workspace access",
@@ -67,16 +77,34 @@ const HUB_NODES = [
 ];
 
 export function TrialSection() {
+  const { isDark } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <section
-      className="relative w-full overflow-hidden bg-gradient-to-b from-[#EDF6FF] via-[#F5FAFF] to-[#E6F2FF] py-24 sm:py-28 lg:py-32 text-[#0C2340] border-t border-[#CFE4F7] dark:bg-none dark:bg-[#050506] dark:text-white dark:border-[#27272A]"
+      className="relative w-full overflow-hidden bg-gradient-to-b from-[#EDF6FF] via-[#F5FAFF] to-[#E6F2FF] py-24 sm:py-28 lg:py-32 text-[#0C2340] border-t border-[#CFE4F7] dark:bg-none dark:bg-[#050811] dark:text-white dark:border-[#27272A]"
       aria-labelledby="cta-heading"
     >
+      {/* Subtle 3D Blue-White-Gold Dotted Wave Sphere backdrop */}
+      {mounted && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[26%] -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] sm:h-[520px] sm:w-[520px] opacity-25 dark:opacity-45"
+        >
+          <EmeraldWaveSphereCanvas palette={isDark ? "dark" : "sky"} className="h-full w-full" />
+        </div>
+      )}
+
       {/* Delicate dual-theme twinkling stars & architectural grid */}
       <SectionStarfield
         density="subtle"
         showGrid
-        className="text-[#38BDF8] dark:text-white opacity-75 dark:opacity-55"
+        variant="orbital"
+        className="text-[#38BDF8] dark:text-[#BAE6FD] opacity-75 dark:opacity-55"
       />
 
       {/* Ambient radial depth aura (Sky-Blue Light / Soft Platinum Dark) */}
@@ -302,7 +330,7 @@ export function TrialSection() {
             style={{ fontSize: "clamp(2.1rem, 4.4vw, 3.75rem)" }}
           >
             Ready to{" "}
-            <span className="bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#38BDF8] bg-clip-text text-transparent dark:from-white dark:via-[#E4E4E7] dark:to-[#A1A1AA]">
+            <span className="bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#38BDF8] bg-clip-text text-transparent dark:from-[#7DD3FC] dark:via-[#FFFFFF] dark:to-[#FDE68A]">
               get started?
             </span>
           </h2>

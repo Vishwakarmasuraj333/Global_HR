@@ -51,9 +51,9 @@ function OperationsScreen({ compact = false }: { compact?: boolean }) {
       <div className="flex items-center justify-between border-b border-[#CFE4F7] bg-white px-2.5 py-1.5 dark:border-[#27272A] dark:bg-[#050506]">
         <MiniLogo />
         <div className="flex items-center gap-1">
-          <span className="h-1.5 w-5 rounded-full bg-[#0284C7]/55 dark:bg-[#FFFFFF]/60" />
-          <span className="h-1.5 w-5 rounded-full bg-[#38BDF8]/65 dark:bg-[#FFFFFF]/50" />
-          <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7] dark:bg-[#FFFFFF]" />
+          <span className="h-1.5 w-5 rounded-full bg-[#0284C7]/60 dark:bg-[#38BDF8]/70" />
+          <span className="h-1.5 w-5 rounded-full bg-[#38BDF8]/65 dark:bg-[#F5B942]/70" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7] dark:bg-[#38BDF8]" />
         </div>
       </div>
 
@@ -66,7 +66,7 @@ function OperationsScreen({ compact = false }: { compact?: boolean }) {
                 <div
                   key={i}
                   style={{ height: `${h}%` }}
-                  className="flex-1 rounded-t-sm bg-gradient-to-t from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF]"
+                  className="flex-1 rounded-t-sm bg-gradient-to-t from-[#0284C7] to-[#38BDF8]"
                 />
               ))}
             </div>
@@ -77,7 +77,7 @@ function OperationsScreen({ compact = false }: { compact?: boolean }) {
                 <div
                   key={i}
                   style={{ height: `${h}%` }}
-                  className="flex-1 rounded-t-sm bg-[#0284C7]/80 dark:bg-[#FFFFFF]/80"
+                  className="flex-1 rounded-t-sm bg-gradient-to-t from-[#0369A1] to-[#0EA5E9]"
                 />
               ))}
             </div>
@@ -88,7 +88,7 @@ function OperationsScreen({ compact = false }: { compact?: boolean }) {
                 <div
                   key={i}
                   style={{ height: `${h}%` }}
-                  className="flex-1 rounded-t-sm bg-[#38BDF8] dark:bg-[#D4D4D8]/85"
+                  className="flex-1 rounded-t-sm bg-gradient-to-t from-[#D4A14A] to-[#F5B942]"
                 />
               ))}
             </div>
@@ -110,12 +110,12 @@ function OperationsScreen({ compact = false }: { compact?: boolean }) {
               key={tile.label}
               className={`flex flex-col items-center justify-center rounded-md border p-1.5 ${
                 accent
-                  ? "border-[#BAE6FD] bg-gradient-to-br from-[#FFFFFF] to-[#E0F2FE] text-[#0C2340] dark:border-[#FFFFFF]/45 dark:from-[#18181B] dark:to-[#121216] dark:text-white"
-                  : "border-[#7DD3FC]/60 bg-gradient-to-br from-[#E0F2FE] to-[#F0F9FF] text-[#0C2340] dark:border-white/30 dark:from-[#18181B] dark:to-[#0D0D10] dark:text-white"
+                  ? "border-[#BAE6FD] bg-gradient-to-br from-[#FFFFFF] to-[#E0F2FE] text-[#0C2340] dark:border-[#38BDF8]/35 dark:from-[#0E1B2D] dark:to-[#121216] dark:text-white"
+                  : "border-[#7DD3FC]/60 bg-gradient-to-br from-[#E0F2FE] to-[#F0F9FF] text-[#0C2340] dark:border-[#F5B942]/30 dark:from-[#1B1710] dark:to-[#0D0D10] dark:text-white"
               }`}
             >
               <Icon
-                className={`${compact ? "h-3 w-3" : "h-3.5 w-3.5"} mb-0.5 text-[#0284C7] dark:text-white`}
+                className={`${compact ? "h-3 w-3" : "h-3.5 w-3.5"} mb-0.5 text-[#0284C7] ${accent ? "dark:text-[#38BDF8]" : "dark:text-[#F5B942]"}`}
               />
               <span
                 className={`${
@@ -143,25 +143,25 @@ function AnalyticsScreen({ compact = false }: { compact?: boolean }) {
       icon: Users,
       label: "Headcount",
       value: "248",
-      color: "bg-[#0284C7] text-white dark:bg-[#FFFFFF] dark:text-[#050506]",
+      color: "bg-[#0284C7] text-white dark:bg-[#0EA5E9] dark:text-[#050506]",
     },
     {
       icon: BarChart3,
       label: "Reviews",
       value: "94%",
-      color: "bg-[#38BDF8] text-[#0C2340] dark:bg-[#FFFFFF] dark:text-[#050506]",
+      color: "bg-[#38BDF8] text-[#0C2340] dark:bg-[#F5B942] dark:text-[#050506]",
     },
     {
       icon: CalendarDays,
       label: "Leave",
       value: "12",
-      color: "bg-[#E0F2FE] text-[#0369A1] dark:bg-[#18181B] dark:text-[#D4D4D8]",
+      color: "bg-[#E0F2FE] text-[#0369A1] dark:bg-[#1E293B] dark:text-[#7DD3FC]",
     },
     {
       icon: FileText,
       label: "Policies",
       value: "36",
-      color: "bg-[#0284C7] text-white dark:bg-white dark:text-[#050506]",
+      color: "bg-[#0284C7] text-white dark:bg-[#38BDF8] dark:text-[#050506]",
     },
   ];
 
@@ -230,7 +230,7 @@ function AnalyticsScreen({ compact = false }: { compact?: boolean }) {
               </div>
               <div className="h-1.5 w-full rounded-full bg-[#E0F2FE] dark:bg-[#232329] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF]"
+                  className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#0EA5E9] dark:to-[#F5B942]"
                   style={{ width: `${[88, 94, 100][idx]}%` }}
                 />
               </div>
@@ -262,7 +262,7 @@ export function DeviceMockup({ variant }: { variant: "orange" | "blue" }) {
       {/* Ambient theme glow halo behind devices */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-8 top-6 bottom-6 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.28)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.22)_0%,transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute inset-x-8 top-6 bottom-6 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.28)_0%,transparent_70%)] dark:bg-[radial-gradient(circle_at_35%_50%,rgba(14,165,233,0.22)_0%,rgba(245,185,66,0.10)_52%,transparent_72%)] blur-2xl"
       />
 
       {/* Desktop Display Frame */}

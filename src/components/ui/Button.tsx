@@ -26,11 +26,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
       orange:
-        "bg-[#F59E0B] text-white hover:bg-[#D98206] shadow-sm focus-visible:ring-[#F59E0B]",
+        "bg-[#F5B942] text-[#0C2340] hover:bg-[#D4A14A] shadow-sm focus-visible:ring-[#F5B942]",
       darkBlue:
-        "bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-sm focus-visible:ring-[#0284C7] dark:bg-[#FFFFFF] dark:text-[#050506] dark:hover:bg-[#FFFFFF] dark:font-bold dark:focus-visible:ring-[#FFFFFF]",
+        "bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-sm focus-visible:ring-[#0284C7] dark:bg-[#0EA5E9] dark:text-[#050506] dark:hover:bg-[#38BDF8] dark:font-bold dark:focus-visible:ring-[#38BDF8]",
       primaryBlue:
-        "bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-sm font-bold focus-visible:ring-[#0284C7] dark:bg-[#FFFFFF] dark:text-[#050506] dark:hover:bg-[#FFFFFF] dark:shadow-glow-sm dark:focus-visible:ring-[#FFFFFF]",
+        "bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-sm font-bold focus-visible:ring-[#0284C7] dark:bg-[#0EA5E9] dark:text-[#050506] dark:hover:bg-[#38BDF8] dark:shadow-glow-sm dark:focus-visible:ring-[#38BDF8]",
       outline:
         "border border-[#CFE4F7] bg-white text-[#0C2340] hover:bg-[#EFF7FF] dark:border-[#27272A] dark:bg-[#121216] dark:text-white dark:hover:bg-[#232329]",
       ghost:

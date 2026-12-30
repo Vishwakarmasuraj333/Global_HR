@@ -1,4 +1,5 @@
 import React from "react";
+import { jsx } from "react/jsx-runtime";
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -112,14 +113,14 @@ describe("UI & Accessibility Component Rendering", () => {
 
   it("renders Badge variants cleanly", () => {
     const html = renderToStaticMarkup(
-      React.createElement(Badge, { variant: "green", children: "Active" })
+      jsx(Badge, { variant: "green", children: "Active" })
     );
     expect(html).toContain("Active");
   });
 
   it("does not render Modal markup when closed", () => {
     const html = renderToStaticMarkup(
-      React.createElement(Modal, {
+      jsx(Modal, {
         open: false,
         title: "Details",
         onClose: () => {},
@@ -131,7 +132,7 @@ describe("UI & Accessibility Component Rendering", () => {
 
   it("renders Modal with dialog ARIA attributes when open", () => {
     const html = renderToStaticMarkup(
-      React.createElement(Modal, {
+      jsx(Modal, {
         open: true,
         title: "Module Info",
         onClose: () => {},

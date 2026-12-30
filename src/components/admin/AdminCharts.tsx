@@ -11,7 +11,7 @@ export function BarTrendChart({
   title,
   subtitle,
   data,
-  accentColor = "#2563EB",
+  accentColor = "#0284C7",
   emptyLabel = "No historical records available yet.",
 }: {
   title: string;
@@ -85,7 +85,7 @@ export function BarTrendChart({
                     onMouseLeave={() => setHoveredIdx(null)}
                   >
                     {/* Track capsule */}
-                    <div className="relative w-full max-w-[38px] h-full rounded-xl bg-[#F1F5F9] overflow-hidden flex items-end">
+                    <div className="relative w-full max-w-[38px] h-full rounded-xl bg-[#EBF5FF] dark:bg-[#1E2230] overflow-hidden flex items-end">
                       <div
                         role="img"
                         aria-label={`${bucket.label}: ${bucket.count}`}
@@ -93,11 +93,12 @@ export function BarTrendChart({
                         style={{
                           height: `${heightPct}%`,
                           minHeight: bucket.count > 0 ? "8px" : "0px",
-                          backgroundColor: isActive
-                            ? accentColor
+                          background: isActive
+                            ? `linear-gradient(180deg, #38BDF8 0%, ${accentColor} 100%)`
                             : bucket.count > 0
-                              ? "#CBD5E1"
+                              ? "rgba(148, 163, 184, 0.45)"
                               : "transparent",
+                          boxShadow: isActive ? "0 0 18px -4px rgba(56, 189, 248, 0.55)" : "none",
                         }}
                       />
                     </div>
@@ -217,7 +218,7 @@ export function SubscriptionBreakdown({
                 {hoveredSeg ? hoveredSeg.count : total}
               </span>
               {hoveredSeg && (
-                <span className="text-[10px] font-semibold text-[#087CC1] tabular-nums">
+                <span className="text-[10px] font-semibold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
                   {Math.round((hoveredSeg.count / total) * 100)}%
                 </span>
               )}

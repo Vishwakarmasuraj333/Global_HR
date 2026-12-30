@@ -32,7 +32,7 @@ const CHAPTERS: Chapter[] = [
     subtitle: "All 40+ HR modules unified in one responsive cloud hub.",
     duration: "0:45",
     icon: LayoutDashboard,
-    accent: "from-[#045089] to-[#23A7DF]",
+    accent: "from-[#0C2340] via-[#0369A1] to-[#0284C7]",
     highlights: [
       "Live headcount & attendance status cards",
       "Instant one-click orange module tiles",
@@ -47,7 +47,7 @@ const CHAPTERS: Chapter[] = [
     subtitle: "Automated leave approvals, calendars & team cover alerts.",
     duration: "1:10",
     icon: Palmtree,
-    accent: "from-[#E85D2A] to-[#F59E0B]",
+    accent: "from-[#0C2340] via-[#075985] to-[#0EA5E9]",
     highlights: [
       "Self-service annual, sick & TOIL requests",
       "Bradford factor & clash detection built in",
@@ -62,7 +62,7 @@ const CHAPTERS: Chapter[] = [
     subtitle: "Annual appraisals, 360° feedback & goal alignment.",
     duration: "1:05",
     icon: Award,
-    accent: "from-[#0D82B8] to-[#23A7DF]",
+    accent: "from-[#0B1E38] via-[#0369A1] to-[#38BDF8]",
     highlights: [
       "Guided prompts for managers & employees",
       "Competency frameworks linked to pay",
@@ -77,7 +77,7 @@ const CHAPTERS: Chapter[] = [
     subtitle: "Streamlined attendance, shifts, overtime & billing.",
     duration: "0:55",
     icon: Clock,
-    accent: "from-[#1E293B] to-[#045089]",
+    accent: "from-[#091220] via-[#0C2340] to-[#0284C7]",
     highlights: [
       "Biometric, desktop & mobile clock-ins",
       "One-click manager timesheet authorisation",
@@ -92,7 +92,7 @@ const CHAPTERS: Chapter[] = [
     subtitle: "From job posting to interview scheduling & onboarding.",
     duration: "1:00",
     icon: Briefcase,
-    accent: "from-[#16915B] to-[#22B573]",
+    accent: "from-[#0C2340] via-[#0284C7] to-[#0EA5E9]",
     highlights: [
       "Publish roles to free job boards & social",
       "Structured interview pipeline stages",

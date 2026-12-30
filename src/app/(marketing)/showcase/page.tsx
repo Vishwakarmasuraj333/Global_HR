@@ -136,7 +136,7 @@ export default function ShowcasePage() {
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7]/75 to-transparent dark:via-[#FFFFFF]/80"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7]/75 to-transparent dark:via-[#38BDF8]/70"
         />
       </section>
 
@@ -197,7 +197,7 @@ export default function ShowcasePage() {
       >
         <div className="mx-auto max-w-[1170px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
-            <span className="inline-block rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3.5 py-1 text-xs font-semibold text-[#0284C7] dark:bg-[#FFFFFF]/15 dark:border-[#FFFFFF]/35 dark:text-white">
+            <span className="inline-block rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3.5 py-1 text-xs font-semibold text-[#0284C7] dark:bg-[#0EA5E9]/15 dark:border-[#38BDF8]/35 dark:text-[#7DD3FC]">
               Complete Module Suite
             </span>
             <h2

@@ -48,7 +48,7 @@ export function Footer() {
       {/* Ambient bottom glow behind the signature GLOBAL HR wordmark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 h-[320px] w-[960px] max-w-full rounded-full bg-[radial-gradient(ellipse,rgba(56,189,248,0.22)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse,rgba(255,255,255,0.18)_0%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 h-[320px] w-[960px] max-w-full rounded-full bg-[radial-gradient(ellipse,rgba(56,189,248,0.22)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse,rgba(14,165,233,0.18)_0%,rgba(245,185,66,0.08)_46%,transparent_72%)] blur-3xl"
       />
 
       {/* Top Executive Action Strip */}
@@ -72,10 +72,10 @@ export function Footer() {
             </Link>
             <Link
               href="/register"
-              className="btn-cinematic-pill group h-10 bg-[#0284C7] pl-5 pr-1.5 text-xs font-bold text-white shadow-[0_10px_28px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-white dark:text-[#050506] dark:shadow-[0_0_24px_-6px_rgba(255,255,255,0.28)] dark:hover:bg-[#E4E4E7]"
+              className="btn-cinematic-pill group h-10 bg-[#0284C7] pl-5 pr-1.5 text-xs font-bold text-white shadow-[0_10px_28px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-gradient-to-r dark:from-[#0EA5E9] dark:to-[#38BDF8] dark:text-[#04101E] dark:shadow-[0_0_24px_-6px_rgba(56,189,248,0.4)] dark:hover:brightness-110"
             >
               <span>Start 14-Day Trial</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#050506] dark:text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#050811] dark:text-[#38BDF8]">
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </Link>
@@ -100,7 +100,7 @@ export function Footer() {
             <h3 className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0C2340] dark:text-white">
               About Us
             </h3>
-            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] mx-auto sm:mx-0" />
+            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#38BDF8] dark:to-[#F5B942] mx-auto sm:mx-0" />
             <p className="text-sm leading-relaxed text-[#1E3A5F] dark:text-[#D4D4D8] max-w-xs mx-auto sm:mx-0">
               {siteConfig.companyAbout}
             </p>
@@ -108,7 +108,7 @@ export function Footer() {
             <h4 className="mt-8 font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0C2340] dark:text-white">
               Connect With Us
             </h4>
-            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] mx-auto sm:mx-0" />
+            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#38BDF8] dark:to-[#F5B942] mx-auto sm:mx-0" />
             <div className="flex items-center justify-center sm:justify-start gap-2.5">
               {SOCIAL_LINKS.map((social) => {
                 const Icon = social.icon;
@@ -134,7 +134,7 @@ export function Footer() {
             <h3 className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0C2340] dark:text-white">
               Quick Links
             </h3>
-            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] mx-auto sm:mx-0" />
+            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#38BDF8] dark:to-[#F5B942] mx-auto sm:mx-0" />
             <ul className="divide-y divide-[#CFE4F7] dark:divide-[#27272A]/65 text-sm">
               {siteConfig.footerQuickLinks.map((link) => (
                 <li key={link.href}>
@@ -154,7 +154,7 @@ export function Footer() {
             <h3 className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0C2340] dark:text-white text-center sm:text-left">
               Free Trial Sign Up
             </h3>
-            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] mx-auto sm:mx-0" />
+            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#38BDF8] dark:to-[#F5B942] mx-auto sm:mx-0" />
             <TrialForm variant="footer" sourceForm="footer" />
           </ScrollReveal>
 
@@ -163,7 +163,7 @@ export function Footer() {
             <h3 className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0C2340] dark:text-white">
               Application
             </h3>
-            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] mx-auto sm:mx-0" />
+            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#38BDF8] dark:to-[#F5B942] mx-auto sm:mx-0" />
             <ul className="divide-y divide-[#CFE4F7] dark:divide-[#27272A]/65 text-sm">
               {siteConfig.footerApplicationLinks.map((link) => (
                 <li key={link.href}>
@@ -180,7 +180,7 @@ export function Footer() {
             <h3 className="mt-7 font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0C2340] dark:text-white">
               Partner With Us
             </h3>
-            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] mx-auto sm:mx-0" />
+            <div className="mt-2.5 mb-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#38BDF8] dark:to-[#F5B942] mx-auto sm:mx-0" />
             <ul className="divide-y divide-[#CFE4F7] dark:divide-[#27272A]/65 text-sm">
               {siteConfig.footerPartnerLinks.map((link) => (
                 <li key={link.href}>
@@ -220,13 +220,13 @@ export function Footer() {
                     GLOBAL HR
                   </span>
                   <span
-                    className="hidden dark:block font-heading font-black uppercase leading-[0.9] tracking-[0.06em] whitespace-nowrap bg-gradient-to-b from-[#FFFFFF]/40 via-[#FFFFFF]/25 to-[#18181B]/0 bg-clip-text text-transparent px-4 sm:px-7"
+                    className="hidden dark:block font-heading font-black uppercase leading-[0.9] tracking-[0.06em] whitespace-nowrap bg-gradient-to-b from-[#38BDF8]/35 via-[#E0F2FE]/22 to-[#F5B942]/0 bg-clip-text text-transparent px-4 sm:px-7"
                     style={{ fontSize: "clamp(2.4rem, 11vw, 9.5rem)" }}
                   >
                     GLOBAL HR
                   </span>
                   <span
-                    className="h-2.5 w-2.5 sm:h-4 sm:w-4 shrink-0 rounded-full bg-[#0284C7]/30 dark:bg-[#FFFFFF]/30"
+                    className="h-2.5 w-2.5 sm:h-4 sm:w-4 shrink-0 rounded-full bg-[#0284C7]/30 dark:bg-[#F5B942]/40"
                   />
                 </div>
               ))}

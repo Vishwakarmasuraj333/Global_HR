@@ -886,15 +886,15 @@ export function AdminConsoleClient({ data }: { data: AdminConsoleData }) {
                       onClick={() => navigateSection(item.id)}
                       title={compact ? item.label : undefined}
                       className={cn(
-                        "relative flex w-full items-center rounded-lg text-[13px] font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#FFFFFF]",
+                        "relative flex w-full items-center rounded-lg text-[13px] font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8]",
                         compact ? "justify-center px-2 py-2" : "justify-between px-2.5 py-1.5",
                         active
-                          ? "bg-[#0284C7] text-white font-semibold shadow-sm dark:bg-[#FFFFFF] dark:text-[#050506]"
-                          : "text-[#334E68] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-[#A1A1AA] dark:hover:bg-[#18181C] dark:hover:text-white"
+                          ? "bg-[#0284C7] text-white font-semibold shadow-sm dark:bg-gradient-to-r dark:from-[#0284C7] dark:to-[#0EA5E9] dark:text-white dark:shadow-[0_0_20px_-6px_rgba(56,189,248,0.45)]"
+                          : "text-[#334E68] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-[#A1A1AA] dark:hover:bg-[#18181F] dark:hover:text-white"
                       )}
                     >
                       {active && !compact && (
-                        <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#7DD3FC] dark:bg-[#D4D4D8]" />
+                        <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#7DD3FC] dark:bg-[#F5B942]" />
                       )}
                       <span className={cn("flex items-center min-w-0", compact ? "" : "gap-2.5")}>
                         <Icon className="h-4 w-4 shrink-0" />
@@ -905,8 +905,8 @@ export function AdminConsoleClient({ data }: { data: AdminConsoleData }) {
                           className={cn(
                             "ml-2 rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums",
                             active
-                              ? "bg-white/25 text-white dark:bg-[#050506]/25 dark:text-[#050506]"
-                              : "bg-[#E0F2FE] text-[#0284C7] dark:bg-[#FFFFFF]/20 dark:text-white"
+                              ? "bg-white/25 text-white dark:bg-[#050811]/35 dark:text-[#FDE68A]"
+                              : "bg-[#E0F2FE] text-[#0284C7] dark:bg-[#0EA5E9]/20 dark:text-[#7DD3FC]"
                           )}
                         >
                           {count}

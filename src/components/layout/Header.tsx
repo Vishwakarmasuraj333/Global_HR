@@ -83,10 +83,10 @@ export function Header() {
 
           <Link
             href="/register"
-            className="btn-cinematic-pill group h-9 bg-[#0284C7] pl-4 pr-1.5 text-[13px] font-bold text-white shadow-[0_6px_20px_-6px_rgba(2,132,199,0.55)] hover:bg-[#0369A1] dark:bg-[#FFFFFF] dark:text-[#050506] dark:shadow-[0_0_24px_-6px_rgba(255,255,255,0.28)] dark:hover:bg-[#E4E4E7] whitespace-nowrap"
+            className="btn-cinematic-pill group h-9 bg-[#0284C7] pl-4 pr-1.5 text-[13px] font-bold text-white shadow-[0_6px_20px_-6px_rgba(2,132,199,0.55)] hover:bg-[#0369A1] dark:bg-gradient-to-r dark:from-[#0EA5E9] dark:to-[#38BDF8] dark:text-[#04101E] dark:shadow-[0_0_24px_-6px_rgba(56,189,248,0.45)] dark:hover:brightness-110 whitespace-nowrap"
           >
             <span>Free Trial</span>
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#050506] dark:text-white">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#050811] dark:text-[#38BDF8]">
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
           </Link>

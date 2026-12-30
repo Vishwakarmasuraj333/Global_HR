@@ -245,7 +245,7 @@ export function TrialForm({ variant, sourceForm }: TrialFormProps) {
               required
               aria-required="true"
               {...register("name")}
-              className="h-[48px] w-full rounded-xl border border-[#D4D4D8]/20 bg-[#050506]/70 px-4 text-sm text-white placeholder:text-[#A1A1AA] transition-all focus:border-white focus:outline-none focus:ring-2 focus:ring-white/35"
+              className="h-[48px] w-full rounded-xl border border-[#38BDF8]/20 bg-[#050811]/75 px-4 text-sm text-white placeholder:text-[#94A3B8] transition-all focus:border-[#38BDF8] focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/30"
             />
             {errors.name && (
               <p role="alert" className="mt-1.5 text-left text-xs font-medium text-red-400">
@@ -265,7 +265,7 @@ export function TrialForm({ variant, sourceForm }: TrialFormProps) {
               required
               aria-required="true"
               {...register("email")}
-              className="h-[48px] w-full rounded-xl border border-[#D4D4D8]/20 bg-[#050506]/70 px-4 text-sm text-white placeholder:text-[#A1A1AA] transition-all focus:border-white focus:outline-none focus:ring-2 focus:ring-white/35"
+              className="h-[48px] w-full rounded-xl border border-[#38BDF8]/20 bg-[#050811]/75 px-4 text-sm text-white placeholder:text-[#94A3B8] transition-all focus:border-[#38BDF8] focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/30"
             />
             {errors.email && (
               <p role="alert" className="mt-1.5 text-left text-xs font-medium text-red-400">
@@ -285,7 +285,7 @@ export function TrialForm({ variant, sourceForm }: TrialFormProps) {
               required
               aria-required="true"
               {...register("companyName")}
-              className="h-[48px] w-full rounded-xl border border-[#D4D4D8]/20 bg-[#050506]/70 px-4 text-sm text-white placeholder:text-[#A1A1AA] transition-all focus:border-white focus:outline-none focus:ring-2 focus:ring-white/35"
+              className="h-[48px] w-full rounded-xl border border-[#38BDF8]/20 bg-[#050811]/75 px-4 text-sm text-white placeholder:text-[#94A3B8] transition-all focus:border-[#38BDF8] focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/30"
             />
             {errors.companyName && (
               <p role="alert" className="mt-1.5 text-left text-xs font-medium text-red-400">
@@ -297,14 +297,14 @@ export function TrialForm({ variant, sourceForm }: TrialFormProps) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="btn-cinematic-pill group h-[48px] w-full bg-[#FFFFFF] pl-5 pr-2 text-sm font-bold text-[#050506] shadow-[0_0_32px_-6px_rgba(255,255,255,0.28)] hover:bg-[#E4E4E7] disabled:opacity-70"
+            className="btn-cinematic-pill group h-[48px] w-full bg-gradient-to-r from-[#0EA5E9] to-[#38BDF8] pl-5 pr-2 text-sm font-bold text-[#04101E] shadow-[0_0_32px_-6px_rgba(56,189,248,0.45)] hover:brightness-110 disabled:opacity-70"
           >
             {isSubmitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <>
                 <span className="flex-1 text-center">Start Free Trial</span>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#050506] text-[#FFFFFF] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#050811] text-[#38BDF8] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12">
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </>

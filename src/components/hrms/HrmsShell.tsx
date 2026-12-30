@@ -244,7 +244,7 @@ export function HrmsShell({
                 <BrandLogo variant="light" size="sm" className="block dark:hidden h-8 w-auto" />
                 <BrandLogo variant="dark" size="sm" className="hidden dark:block h-8 w-auto" />
                 <span className="inline-block h-6 w-px bg-[#CFE4F7] dark:bg-[#27272A] shrink-0" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] dark:text-white leading-tight">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8] leading-tight">
                   HRMS<br />Suite
                 </span>
               </div>
@@ -265,7 +265,7 @@ export function HrmsShell({
         {/* Tenant Workspace / Admin Switcher */}
         {!compact && (
           <div className="shrink-0 border-b border-[#CFE4F7] dark:border-[#27272A] px-4 py-3">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] dark:text-white">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] dark:text-[#F5B942]">
               Tenant Workspace
             </p>
             {isAdmin && availableOrgs.length > 0 ? (
@@ -274,7 +274,7 @@ export function HrmsShell({
                 value={activeOrgId ?? ""}
                 disabled={switchingOrg}
                 onChange={(e) => handleSwitchOrg(e.target.value)}
-                className="mt-1.5 h-8 w-full rounded-lg border border-[#BAE6FD] bg-white px-2.5 text-xs font-semibold text-[#0C2340] focus:border-[#0284C7] focus:outline-none dark:border-[#27272A] dark:bg-[#050506] dark:text-white dark:focus:border-[#FFFFFF] disabled:opacity-60"
+                className="mt-1.5 h-8 w-full rounded-lg border border-[#BAE6FD] bg-white px-2.5 text-xs font-semibold text-[#0C2340] focus:border-[#0284C7] focus:outline-none dark:border-[#27272A] dark:bg-[#050506] dark:text-white dark:focus:border-[#38BDF8] disabled:opacity-60"
               >
                 {availableOrgs.map((org) => (
                   <option key={org.id} value={org.id}>
@@ -309,12 +309,12 @@ export function HrmsShell({
                   "relative flex items-center rounded-lg py-2 text-[13px] font-medium transition-colors duration-150",
                   compact ? "justify-center px-2" : "gap-2.5 px-2.5",
                   active
-                    ? "bg-[#0284C7] text-white font-semibold shadow-sm dark:bg-[#FFFFFF] dark:text-[#050506]"
-                    : "text-[#334E68] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-[#A1A1AA] dark:hover:bg-[#18181C] dark:hover:text-white"
+                    ? "bg-[#0284C7] text-white font-semibold shadow-sm dark:bg-gradient-to-r dark:from-[#0284C7] dark:to-[#0EA5E9] dark:text-white dark:shadow-[0_0_20px_-6px_rgba(56,189,248,0.42)]"
+                    : "text-[#334E68] hover:bg-[#E0F2FE] hover:text-[#0C2340] dark:text-[#A1A1AA] dark:hover:bg-[#18181F] dark:hover:text-white"
                 )}
               >
                 {active && (
-                  <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#7DD3FC] dark:bg-[#D4D4D8]" />
+                  <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#7DD3FC] dark:bg-[#F5B942]" />
                 )}
                 <Icon className="h-4 w-4 shrink-0" />
                 {!compact && <span className="truncate">{item.label}</span>}
@@ -340,7 +340,7 @@ export function HrmsShell({
             <div className="rounded-lg bg-white border border-[#CFE4F7] dark:bg-[#121216] dark:border-[#27272A] px-3 py-2">
               <p className="truncate text-xs font-bold text-[#0C2340] dark:text-white">{userName}</p>
               <p className="truncate text-[11px] text-[#4A6580] dark:text-[#A1A1AA]">{userEmail}</p>
-              <span className="mt-1 inline-block rounded-full bg-[#E0F2FE] text-[#0284C7] dark:bg-[#FFFFFF]/20 px-2 py-0.5 text-[10px] font-semibold dark:text-white">
+              <span className="mt-1 inline-block rounded-full bg-[#E0F2FE] text-[#0284C7] dark:bg-[#0EA5E9]/20 px-2 py-0.5 text-[10px] font-semibold dark:text-[#7DD3FC]">
                 {roleName}
               </span>
             </div>
@@ -456,7 +456,7 @@ export function HrmsShell({
               >
                 <Bell className="h-4 w-4" />
                 {unread > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0284C7] px-1 text-[10px] font-bold text-white shadow-sm dark:bg-white dark:text-[#050506]">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0284C7] px-1 text-[10px] font-bold text-white shadow-sm dark:bg-[#F5B942] dark:text-[#050811]">
                     {unread}
                   </span>
                 )}

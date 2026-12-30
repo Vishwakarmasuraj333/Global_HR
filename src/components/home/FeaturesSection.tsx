@@ -47,17 +47,17 @@ export function FeaturesSection() {
       <SectionStarfield density="rich" showGrid className="text-[#38BDF8] dark:text-white" />
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden dark:block absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-[520px] w-[900px] max-w-full rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.13)_0%,rgba(24,24,27,0.06)_48%,transparent_74%)] blur-3xl"
+        className="pointer-events-none hidden dark:block absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-[520px] w-[900px] max-w-full rounded-full bg-[radial-gradient(ellipse,rgba(14,165,233,0.14)_0%,rgba(245,185,66,0.05)_48%,transparent_74%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.18)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.14)_0%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.18)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(245,185,66,0.10)_0%,transparent_70%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         {/* Editorial Heading */}
         <ScrollReveal direction="down" className="text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] dark:border-[#FFFFFF]/35 dark:bg-[#18181B]/70 dark:text-[#D4D4D8]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] dark:border-[#38BDF8]/30 dark:bg-[#121622]/75 dark:text-[#7DD3FC]">
             Core Capabilities
           </span>
           <h2
@@ -78,19 +78,19 @@ export function FeaturesSection() {
             const Icon = feature.icon;
             return (
               <ScrollReveal key={feature.title} direction="up" delay={idx * 90}>
-                <TiltCard3D className="glass-emerald p-6 sm:p-7 hover:border-[#38BDF8] dark:hover:border-[#FFFFFF]/45 group">
+                <TiltCard3D className="glass-emerald p-6 sm:p-7 hover:border-[#38BDF8] dark:hover:border-[#38BDF8]/45 group">
                   <div className="flex h-full flex-col justify-between gap-6">
                     <div>
                       <div className="flex items-start justify-between gap-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] shadow-sm dark:border-[#FFFFFF]/35 dark:bg-[#18181B]/90 dark:text-white dark:shadow-[0_0_24px_-6px_rgba(255,255,255,0.28)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] shadow-sm dark:border-[#38BDF8]/30 dark:bg-[#0D1A2B]/90 dark:text-[#38BDF8] dark:shadow-[0_0_24px_-6px_rgba(56,189,248,0.32)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
                           <Icon className="h-6 w-6" strokeWidth={1.85} aria-hidden="true" />
                         </div>
-                        <span className="font-heading text-xs font-bold tracking-[0.2em] text-[#0284C7]/45 dark:text-[#D4D4D8]/45">
+                        <span className="font-heading text-xs font-bold tracking-[0.2em] text-[#0284C7]/50 dark:text-[#F5B942]/75">
                           {feature.number}
                         </span>
                       </div>
 
-                      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0284C7] dark:text-white">
+                      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0284C7] dark:text-[#38BDF8]">
                         {feature.metric}
                       </p>
                       <h3 className="mt-1.5 font-heading text-xl font-bold text-[#0C2340] dark:text-white leading-snug">
@@ -120,7 +120,7 @@ export function FeaturesSection() {
           <ScrollReveal direction="left" className="lg:col-span-5 space-y-5">
             <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#0C2340] dark:text-white leading-tight">
               One unified command center across{" "}
-              <span className="text-[#0284C7] dark:text-white">every device.</span>
+              <span className="text-[#0284C7] dark:text-[#38BDF8]">every device.</span>
             </h3>
             <p className="text-sm sm:text-base text-[#4A6580] dark:text-[#A1A1AA] leading-relaxed">
               Manage attendance, appraisals, goals, recruitment pipelines, and leave workflows from desktop, laptop, or mobile with enterprise speed and real-time synchronization.
@@ -128,10 +128,10 @@ export function FeaturesSection() {
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/showcase"
-                className="btn-cinematic-pill group h-11 bg-[#0284C7] pl-6 pr-2 text-xs sm:text-sm font-bold text-white shadow-[0_10px_28px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-white dark:text-[#050506] dark:shadow-[0_0_28px_-6px_rgba(255,255,255,0.28)] dark:hover:bg-[#E4E4E7]"
+                className="btn-cinematic-pill group h-11 bg-[#0284C7] pl-6 pr-2 text-xs sm:text-sm font-bold text-white shadow-[0_10px_28px_-6px_rgba(2,132,199,0.5)] hover:bg-[#0369A1] dark:bg-gradient-to-r dark:from-[#0EA5E9] dark:to-[#38BDF8] dark:text-[#04101E] dark:shadow-[0_0_28px_-6px_rgba(56,189,248,0.4)] dark:hover:brightness-110"
               >
                 <span>Explore All 40 Modules</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#050506] dark:text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0284C7] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12 dark:bg-[#050811] dark:text-[#38BDF8]">
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </Link>

@@ -267,10 +267,10 @@ export function ShowcaseModulesClient() {
                 aria-label={`View details for ${mod.name}`}
               >
                 {/* Signature Global HR Dual-Theme Module Tile (Sky-Blue in Light, Monochrome Black & White in Dark) */}
-                <div className="relative flex aspect-[16/11] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#0C2340] via-[#0369A1] to-[#0284C7] dark:from-[#18181B] dark:via-[#27272A] dark:to-[#09090B] p-4 sm:p-5">
+                <div className="relative flex aspect-[16/11] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#0C2340] via-[#0369A1] to-[#0284C7] dark:from-[#091220] dark:via-[#0F2440] dark:to-[#0A0F1A] p-4 sm:p-5">
                   {/* Subtle radial top-left sheen */}
                   <div
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.28),transparent_62%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.16),transparent_62%)]"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.28),transparent_62%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.22),rgba(245,185,66,0.08)_50%,transparent_72%)]"
                     aria-hidden="true"
                   />
                   {/* Glossy hover sweep animation */}
@@ -279,9 +279,9 @@ export function ShowcaseModulesClient() {
                     aria-hidden="true"
                   />
                   {/* Bold icon pop container */}
-                  <div className="relative flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-[#7DD3FC]/45 backdrop-blur-[1px] transition-all duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-white/25 group-hover:ring-white/75 group-hover:shadow-[0_0_24px_-4px_rgba(56,189,248,0.7)] dark:bg-[#FFFFFF]/15 dark:ring-[#FFFFFF]/30 dark:group-hover:bg-[#FFFFFF]/25 dark:group-hover:ring-[#FFFFFF]/65 dark:group-hover:shadow-[0_0_24px_-4px_rgba(255,255,255,0.28)]">
+                  <div className="relative flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-[#7DD3FC]/45 backdrop-blur-[1px] transition-all duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-white/25 group-hover:ring-white/75 group-hover:shadow-[0_0_24px_-4px_rgba(56,189,248,0.7)] dark:bg-[#0EA5E9]/15 dark:ring-[#38BDF8]/35 dark:group-hover:bg-[#0EA5E9]/25 dark:group-hover:ring-[#F5B942]/65 dark:group-hover:shadow-[0_0_24px_-4px_rgba(56,189,248,0.45)]">
                     <Icon
-                      className="h-8 w-8 sm:h-9 sm:w-9 text-[#E0F2FE] dark:text-white drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+                      className="h-8 w-8 sm:h-9 sm:w-9 text-[#E0F2FE] dark:text-[#BAE6FD] drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
                       strokeWidth={2}
                       aria-hidden="true"
                     />
@@ -318,7 +318,7 @@ export function ShowcaseModulesClient() {
         {selected && SelectedIcon && (
           <div className="space-y-5">
             <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#18181B] to-[#FFFFFF] text-[#D4D4D8] shadow-md">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0C2340] via-[#0369A1] to-[#0284C7] text-[#E0F2FE] shadow-md ring-1 ring-[#38BDF8]/30">
                 <SelectedIcon className="h-7 w-7" strokeWidth={1.8} />
               </div>
               <div className="min-w-0">

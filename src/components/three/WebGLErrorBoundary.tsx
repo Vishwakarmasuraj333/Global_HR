@@ -36,7 +36,7 @@ export class WebGLErrorBoundary extends React.Component<
   }
 
   componentDidCatch() {
-    // Gracefully degrade to static glowing emerald sphere fallback
+    // Gracefully degrade to static glowing blue-gold sphere fallback
   }
 
   render() {
@@ -48,7 +48,7 @@ export class WebGLErrorBoundary extends React.Component<
 }
 
 /**
- * Lightweight, zero-GPU cinematic emerald sphere fallback for reduced-motion,
+ * Lightweight, zero-GPU cinematic blue-white-gold sphere fallback for reduced-motion,
  * SSR, low-power devices, or browsers without WebGL support.
  */
 export function EmeraldSphereFallback({
@@ -69,31 +69,33 @@ export function EmeraldSphereFallback({
       className={`pointer-events-none flex items-center justify-center ${className}`}
     >
       <div className={`relative ${sizeClass}`}>
-        <div className="animate-pulse-glow absolute inset-[-18%] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.30)_0%,rgba(24,24,27,0.18)_45%,transparent_72%)] blur-2xl" />
-        <div className="animate-spin-slow absolute inset-[4%] rounded-full border border-[#FFFFFF]/20 border-dashed" />
+        {/* Dual blue + restrained gold ambient halo */}
+        <div className="animate-pulse-glow absolute inset-[-18%] rounded-full bg-[radial-gradient(circle_at_36%_50%,rgba(56,189,248,0.28)_0%,rgba(2,132,199,0.12)_42%,transparent_72%)] blur-2xl" />
+        <div className="animate-pulse-glow absolute inset-[-14%] rounded-full bg-[radial-gradient(circle_at_70%_50%,rgba(245,185,66,0.18)_0%,transparent_55%)] blur-2xl" />
+        <div className="animate-spin-slow absolute inset-[4%] rounded-full border border-[#38BDF8]/25 border-dashed" />
         <div
-          className="absolute inset-[-6%] rounded-full border border-[#FFFFFF]/18"
+          className="absolute inset-[-6%] rounded-full border border-[#F5B942]/22"
           style={{ transform: "rotateX(68deg) rotateZ(18deg)" }}
         />
         <div
           className="absolute inset-[10%] rounded-full"
           style={{
             background:
-              "radial-gradient(circle at 38% 32%, rgba(212,212,216,0.55) 0%, rgba(255,255,255,0.28) 28%, rgba(255,255,255,0.16) 52%, rgba(24,24,27,0.45) 74%, rgba(5,5,6,0.92) 100%)",
+              "radial-gradient(circle at 30% 42%, rgba(56,189,248,0.52) 0%, rgba(2,132,199,0.28) 32%, rgba(12,35,64,0.42) 58%, rgba(245,185,66,0.22) 78%, rgba(5,5,6,0.88) 100%)",
             boxShadow:
-              "inset 0 0 56px rgba(255,255,255,0.35), 0 0 70px rgba(255,255,255,0.32)",
+              "inset 0 0 56px rgba(56,189,248,0.32), 0 0 70px rgba(2,132,199,0.28)",
           }}
         />
         <svg
           viewBox="0 0 200 200"
-          className="animate-spin-slow relative h-full w-full opacity-55"
+          className="animate-spin-slow relative h-full w-full opacity-60"
         >
           <defs>
-            <radialGradient id={`ghr-dot-fade-${variant}`} cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#D4D4D8" stopOpacity="0.95" />
-              <stop offset="58%" stopColor="#FFFFFF" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#18181B" stopOpacity="0" />
-            </radialGradient>
+            <linearGradient id={`ghr-dot-fade-${variant}`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.95" />
+              <stop offset="52%" stopColor="#E0F2FE" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#F5B942" stopOpacity="0.85" />
+            </linearGradient>
           </defs>
           {Array.from({ length: 7 }).map((_, i) => {
             const ry = 22 + i * 11;

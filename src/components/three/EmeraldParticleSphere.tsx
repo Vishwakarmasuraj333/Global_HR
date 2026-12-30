@@ -11,15 +11,17 @@ import {
 } from "@/components/three/WebGLErrorBoundary";
 
 /* --------------------------------------------------------------------------
-   GLSL Shaders — High-Luminance Organic Emerald Particle Sphere
-   Faithfully recreates reference Images 1 & 2 (crisp mint-white crests,
-   rich emerald turbulence tendrils, additive silk aurora ribbons)
+   GLSL Shaders — Cinematic Global HR Particle Globe (Blue / White / Gold)
+   Inspired by the reference 3D particle sphere: deep cobalt-cyan hemisphere,
+   crisp silver-white crests, restrained luminous gold opposing hemisphere,
+   flowing organic lateral plumes, Fresnel rim light, and pointer attraction.
    -------------------------------------------------------------------------- */
 const SPHERE_VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uPixelRatio;
   uniform vec2 uPointer;
   uniform float uMorph;
+  uniform float uIntro;
 
   attribute float aSeed;
   attribute float aLayer;
@@ -28,105 +30,144 @@ const SPHERE_VERTEX_SHADER = /* glsl */ `
   varying float vIntensity;
   varying float vRim;
   varying float vLayer;
+  varying float vGoldMix;
+  varying float vDepth;
 
   float fbmWave(vec3 p, float t) {
     float n = 0.0;
-    n += sin(p.x * 2.4 + t * 0.72) * cos(p.y * 2.1 - t * 0.58) * 0.42;
-    n += sin(p.z * 3.1 - t * 0.65) * cos(p.x * 2.7 + t * 0.44) * 0.28;
-    n += sin((p.x + p.y + p.z) * 4.2 + t * 1.12) * 0.14;
-    n += cos((p.x - p.z) * 5.6 - t * 0.90) * 0.09;
+    n += sin(p.x * 2.35 + t * 0.68) * cos(p.y * 2.05 - t * 0.54) * 0.42;
+    n += sin(p.z * 3.05 - t * 0.62) * cos(p.x * 2.65 + t * 0.42) * 0.28;
+    n += sin((p.x + p.y + p.z) * 4.1 + t * 1.08) * 0.14;
+    n += cos((p.x - p.z) * 5.4 - t * 0.86) * 0.09;
     return n;
   }
 
   void main() {
     vec3 dir = normalize(position);
     float baseR = length(position);
-    float t = uTime * 0.58;
+    float t = uTime * 0.54;
 
-    float wave = fbmWave(dir * 1.5, t + aSeed * 1.2);
+    float wave = fbmWave(dir * 1.55, t + aSeed * 1.25);
 
-    // Expressive organic lateral plumes like Image 1
-    float lateralBand = pow(abs(dir.x), 2.8) * (1.0 - abs(dir.y) * 1.05);
-    float tendril = max(0.0, lateralBand) * (0.40 + 0.30 * sin(t * 1.3 + aSeed * 9.0 + dir.y * 5.0));
+    // Expressive organic lateral plumes flowing off the sphere (matching Image 1)
+    float lateralBand = pow(abs(dir.x), 2.5) * (1.0 - abs(dir.y) * 0.92);
+    float tendril = max(0.0, lateralBand) * (0.36 + 0.32 * sin(t * 1.2 + aSeed * 8.5 + dir.y * 4.6));
+    float leftPlume = smoothstep(-0.15, -0.95, dir.x) * (1.0 - abs(dir.y) * 0.72) * (0.28 + 0.26 * cos(t * 0.95 + dir.y * 5.2 + aSeed * 6.0));
+    float rightBurst = smoothstep(0.32, 0.96, dir.x) * (1.0 - abs(dir.y) * 0.85) * (0.20 + 0.18 * sin(t * 1.35 + dir.z * 4.4 + aSeed * 7.2));
 
-    vec3 pointerDir = normalize(vec3(uPointer.x * 1.2, uPointer.y * 1.2, 1.0));
-    float pointerPull = pow(max(0.0, dot(dir, pointerDir)), 3.6) * 0.24;
+    // Smooth pointer-responsive magnetic attraction
+    vec3 pointerDir = normalize(vec3(uPointer.x * 1.15, uPointer.y * 1.15, 1.0));
+    float pointerPull = pow(max(0.0, dot(dir, pointerDir)), 3.2) * 0.26;
+
+    // Cinematic entrance dispersion -> reformation
+    float scatter = (1.0 - uIntro) * (1.25 + aSeed * 2.1);
 
     float disp = 0.0;
     if (aLayer < 0.5) {
-      disp = wave * 0.26 + tendril * 0.62 + pointerPull;
+      // Dense core continent-like particle shell with billowing plumes
+      disp = wave * 0.22 + tendril * 0.52 + leftPlume * 0.72 + rightBurst * 0.36 + pointerPull;
     } else if (aLayer < 1.5) {
-      disp = wave * 0.18 + sin(dir.y * 10.0 - t * 2.0) * 0.065 + sin(dir.x * 8.0 + t * 1.5) * 0.045;
+      // Outer orbital latitude/longitude matrix
+      disp = wave * 0.15 + sin(dir.y * 9.5 - t * 1.8) * 0.06 + cos(dir.x * 7.5 + t * 1.4) * 0.04;
     } else {
-      disp = wave * 0.46 + sin(t * 0.65 + aSeed * 12.0) * 0.22;
+      // Floating atmospheric dust embers
+      disp = wave * 0.44 + sin(t * 0.6 + aSeed * 12.0) * 0.26;
     }
 
-    vec3 transformed = dir * (baseR + disp + uMorph * 0.28 * sin(aSeed * 6.28));
+    vec3 swirlOffset = vec3(
+      sin(aSeed * 6.283 + t * 0.4),
+      cos(aSeed * 5.14 + t * 0.35),
+      sin(aSeed * 3.71 - t * 0.3)
+    ) * scatter * 0.45;
+
+    vec3 transformed = dir * (baseR + disp + uMorph * 0.30 * sin(aSeed * 6.283) + scatter * 0.55) + swirlOffset;
 
     vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0);
     gl_Position = projectionMatrix * mvPosition;
 
     vec3 normalView = normalize(normalMatrix * dir);
     float rim = 1.0 - max(0.0, abs(normalView.z));
-    vRim = pow(rim, 1.4);
+    vRim = pow(rim, 1.45);
 
-    float crest = smoothstep(-0.22, 0.48, wave + tendril * 0.85 + pointerPull);
-    vIntensity = clamp(crest * 0.72 + vRim * 0.95 + 0.28, 0.0, 1.45);
+    // Subtle organic split between luminous blue-white (left) and restrained gold (right)
+    float hemisphereWave = dir.x * 0.95 + sin(dir.y * 3.4 + t * 0.32) * 0.24 + cos(dir.z * 2.8 - t * 0.25) * 0.18;
+    vGoldMix = smoothstep(0.08, 0.72, hemisphereWave + (aSeed - 0.5) * 0.35);
+
+    float crest = smoothstep(-0.24, 0.50, wave + tendril * 0.7 + leftPlume * 0.5 + pointerPull);
+    vIntensity = clamp(crest * 0.74 + vRim * 1.02 + 0.24, 0.0, 1.55);
     vLayer = aLayer;
+    vDepth = clamp((-mvPosition.z - 2.0) / 8.5, 0.0, 1.0);
 
-    // Larger, sharper glowing particle sprites visible on both GPU and software WebGL
-    float distAtten = 280.0 / max(1.0, -mvPosition.z);
-    float ptSize = aSize * distAtten * uPixelRatio * 0.025;
-    gl_PointSize = clamp(ptSize * (0.95 + crest * 0.65), 1.8, 9.5);
+    float distAtten = 290.0 / max(1.0, -mvPosition.z);
+    float ptSize = aSize * distAtten * uPixelRatio * 0.024;
+    gl_PointSize = clamp(ptSize * (0.9 + crest * 0.68 + vRim * 0.32), 1.6, 9.2);
   }
 `;
 
 const SPHERE_FRAGMENT_SHADER = /* glsl */ `
   uniform float uIsSky;
+  uniform float uIntro;
   varying float vIntensity;
   varying float vRim;
   varying float vLayer;
+  varying float vGoldMix;
+  varying float vDepth;
 
   void main() {
     vec2 uv = gl_PointCoord - vec2(0.5);
     float d = length(uv);
     if (d > 0.5) discard;
 
-    float core = smoothstep(0.5, 0.04, d);
-    float sparkle = smoothstep(0.22, 0.0, d);
+    float core = smoothstep(0.5, 0.03, d);
+    float sparkle = smoothstep(0.20, 0.0, d);
 
     vec3 col;
-    float alpha = core;
+    float alpha = core * (0.35 + 0.65 * uIntro);
 
     if (uIsSky > 0.5) {
-      vec3 deepOcean = vec3(0.027, 0.349, 0.522);   // #075985 rich navy-sky shadow
-      vec3 skyBlue   = vec3(0.008, 0.518, 0.780);   // #0284C7 vivid sky
-      vec3 brightSky = vec3(0.220, 0.741, 0.973);   // #38BDF8 luminous cyan crest
+      // Light theme: Crisp enterprise ocean-blue, sky-blue, silver & delicate champagne gold
+      vec3 deepBlue   = vec3(0.047, 0.137, 0.251);  // #0C2340
+      vec3 brandBlue  = vec3(0.008, 0.518, 0.780);  // #0284C7
+      vec3 brightSky  = vec3(0.220, 0.741, 0.973);  // #38BDF8
+      vec3 subtleGold = vec3(0.831, 0.631, 0.290);  // #D4A14A
 
-      col = mix(deepOcean, skyBlue, smoothstep(0.18, 0.68, vIntensity));
-      col = mix(col, brightSky, smoothstep(0.72, 1.22, vIntensity) * 0.85 + sparkle * 0.35);
+      vec3 blueCol = mix(deepBlue, brandBlue, smoothstep(0.16, 0.68, vIntensity));
+      blueCol = mix(blueCol, brightSky, smoothstep(0.74, 1.24, vIntensity) * 0.78 + sparkle * 0.22);
+
+      col = mix(blueCol, subtleGold, vGoldMix * 0.52);
 
       if (vLayer < 0.5) {
-        alpha *= (0.64 + vIntensity * 0.36);
+        alpha *= (0.48 + vIntensity * 0.34);
       } else if (vLayer < 1.5) {
-        alpha *= (0.42 + vRim * 0.52);
+        alpha *= (0.28 + vRim * 0.42);
       } else {
-        alpha *= (0.50 + vIntensity * 0.36);
+        alpha *= (0.34 + vIntensity * 0.28);
       }
     } else {
-      vec3 emerald   = vec3(0.000, 0.784, 0.459);   // #FFFFFF
-      vec3 neonGreen = vec3(0.224, 1.000, 0.533);   // #FFFFFF
-      vec3 softMint  = vec3(0.840, 1.000, 0.900);   // #D6FFE6
+      // Dark theme: Cinematic midnight blue -> sky cyan -> incandescent white + restrained gold hemisphere
+      vec3 navyCore   = vec3(0.055, 0.275, 0.560);  // rich royal blue base
+      vec3 cyanBlue   = vec3(0.110, 0.620, 0.960);  // electric sky blue
+      vec3 iceWhite   = vec3(0.920, 0.970, 1.000);  // crisp silver-white crest
 
-      col = mix(emerald, neonGreen, smoothstep(0.22, 0.78, vIntensity));
-      col = mix(col, softMint, smoothstep(0.76, 1.28, vIntensity) * 0.85 + sparkle * 0.35);
+      vec3 amberDeep  = vec3(0.680, 0.420, 0.110);  // warm bronze-gold shadow
+      vec3 warmGold   = vec3(0.960, 0.725, 0.260);  // luminous champagne gold
+      vec3 goldPeak   = vec3(1.000, 0.915, 0.680);  // sunlit gold sparkle
 
+      vec3 coolCol = mix(navyCore, cyanBlue, smoothstep(0.18, 0.72, vIntensity));
+      coolCol = mix(coolCol, iceWhite, smoothstep(0.78, 1.32, vIntensity) * 0.85 + sparkle * 0.38);
+
+      vec3 warmCol = mix(amberDeep, warmGold, smoothstep(0.20, 0.76, vIntensity));
+      warmCol = mix(warmCol, goldPeak, smoothstep(0.80, 1.32, vIntensity) * 0.85 + sparkle * 0.35);
+
+      col = mix(coolCol, warmCol, vGoldMix);
+
+      float depthFade = mix(1.0, 0.52, vDepth * 0.65);
       if (vLayer < 0.5) {
-        alpha *= (0.58 + vIntensity * 0.42);
+        alpha *= (0.56 + vIntensity * 0.44) * depthFade;
       } else if (vLayer < 1.5) {
-        alpha *= (0.34 + vRim * 0.56);
+        alpha *= (0.30 + vRim * 0.58) * depthFade;
       } else {
-        alpha *= (0.38 + vIntensity * 0.35);
+        alpha *= (0.34 + vIntensity * 0.34) * depthFade;
       }
     }
 
@@ -142,11 +183,11 @@ const RIBBON_VERTEX_SHADER = /* glsl */ `
   void main() {
     vUv = uv;
     vec3 p = position;
-    float w1 = sin(p.x * 1.3 + uTime * 0.55 + p.z * 0.8) * 0.38;
-    float w2 = cos(p.y * 1.8 - uTime * 0.48 + p.x * 0.6) * 0.22;
+    float w1 = sin(p.x * 1.25 + uTime * 0.52 + p.z * 0.78) * 0.36;
+    float w2 = cos(p.y * 1.75 - uTime * 0.44 + p.x * 0.58) * 0.22;
     p.y += w1;
     p.z += w2;
-    vWave = clamp((w1 + w2) * 0.8 + 0.55, 0.0, 1.0);
+    vWave = clamp((w1 + w2) * 0.82 + 0.54, 0.0, 1.0);
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
   }
 `;
@@ -154,22 +195,30 @@ const RIBBON_VERTEX_SHADER = /* glsl */ `
 const RIBBON_FRAGMENT_SHADER = /* glsl */ `
   uniform float uOpacity;
   uniform float uIsSky;
+  uniform float uWarm;
   varying vec2 vUv;
   varying float vWave;
 
   void main() {
     float edgeFade = sin(vUv.x * 3.14159265) * sin(vUv.y * 3.14159265);
-    float gridY = abs(sin(vUv.y * 96.0));
-    float strands = smoothstep(0.72, 0.99, gridY);
-    float shimmer = 0.62 + 0.38 * vWave;
+    float gridY = abs(sin(vUv.y * 88.0));
+    float strands = smoothstep(0.74, 0.99, gridY);
+    float shimmer = 0.60 + 0.40 * vWave;
 
-    vec3 c1 = uIsSky > 0.5 ? vec3(0.027, 0.349, 0.522) : vec3(0.02, 0.48, 0.25);
-    vec3 c2 = uIsSky > 0.5 ? vec3(0.008, 0.518, 0.780) : vec3(0.00, 0.82, 0.48);
-    vec3 c3 = uIsSky > 0.5 ? vec3(0.055, 0.647, 0.914) : vec3(0.32, 1.00, 0.60);
+    vec3 c1 = uIsSky > 0.5
+      ? vec3(0.047, 0.137, 0.251)
+      : (uWarm > 0.5 ? vec3(0.55, 0.34, 0.08) : vec3(0.04, 0.26, 0.54));
+    vec3 c2 = uIsSky > 0.5
+      ? vec3(0.008, 0.518, 0.780)
+      : (uWarm > 0.5 ? vec3(0.95, 0.72, 0.26) : vec3(0.08, 0.64, 0.96));
+    vec3 c3 = uIsSky > 0.5
+      ? vec3(0.220, 0.741, 0.973)
+      : (uWarm > 0.5 ? vec3(1.00, 0.90, 0.66) : vec3(0.86, 0.95, 1.00));
+
     vec3 col = mix(c1, c2, vWave);
-    col = mix(col, c3, strands * 0.72);
+    col = mix(col, c3, strands * 0.74);
 
-    float alpha = edgeFade * (0.20 + strands * 0.72) * shimmer * uOpacity;
+    float alpha = edgeFade * (0.14 + strands * 0.66) * shimmer * uOpacity;
     gl_FragColor = vec4(col, alpha);
   }
 `;
@@ -187,6 +236,7 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
   const ring2Ref = React.useRef<THREE.Mesh>(null);
   const starsRef = React.useRef<THREE.Points>(null);
   const pointerTargetRef = React.useRef(new THREE.Vector2(0, 0));
+  const introRef = React.useRef(0);
   const { gl } = useThree();
 
   const {
@@ -203,9 +253,9 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
     ringMat1,
     ringMat2,
   } = React.useMemo(() => {
-    const coreCount = isMobile ? 3800 : 9600;
-    const shellCount = isMobile ? 1600 : 3800;
-    const emberCount = isMobile ? 260 : 600;
+    const coreCount = isMobile ? 3600 : 10800;
+    const shellCount = isMobile ? 1400 : 3800;
+    const emberCount = isMobile ? 280 : 720;
     const total = coreCount + shellCount + emberCount;
 
     const positions = new Float32Array(total * 3);
@@ -221,48 +271,52 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
       return x - Math.floor(x);
     };
 
+    // Core Fibonacci sphere with subtle organic clumping for continent-like luminous clusters
     for (let i = 0; i < coreCount; i++, idx++) {
       const y = 1 - (i / (coreCount - 1)) * 2;
       const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
-      const theta = goldenAngle * i + pseudoRand(i) * 0.25;
-      const r = 1.98 + (pseudoRand(i + 17) - 0.5) * 0.2;
+      const clusterJitter = Math.sin(y * 7.5 + pseudoRand(i) * 4.0) * 0.22;
+      const theta = goldenAngle * i + clusterJitter;
+      const r = 1.98 + (pseudoRand(i + 17) - 0.5) * 0.22;
       positions[idx * 3] = Math.cos(theta) * radiusAtY * r;
       positions[idx * 3 + 1] = y * r;
       positions[idx * 3 + 2] = Math.sin(theta) * radiusAtY * r;
       seeds[idx] = pseudoRand(i + 99);
       layers[idx] = 0.0;
-      sizes[idx] = 0.95 + pseudoRand(i + 31) * 1.45;
+      sizes[idx] = 0.88 + pseudoRand(i + 31) * 1.55;
     }
 
-    const latSteps = isMobile ? 36 : 56;
-    const lonSteps = isMobile ? 44 : 68;
+    // Precision outer latitude/longitude shell
+    const latSteps = isMobile ? 34 : 54;
+    const lonSteps = isMobile ? 42 : 68;
     let shellPlaced = 0;
     for (let lat = 0; lat < latSteps && shellPlaced < shellCount; lat++) {
       const phi = ((lat + 0.5) / latSteps) * Math.PI;
       for (let lon = 0; lon < lonSteps && shellPlaced < shellCount; lon++) {
         const theta = (lon / lonSteps) * Math.PI * 2;
-        const r = 2.62;
+        const r = 2.58;
         positions[idx * 3] = Math.sin(phi) * Math.cos(theta) * r;
         positions[idx * 3 + 1] = Math.cos(phi) * r;
         positions[idx * 3 + 2] = Math.sin(phi) * Math.sin(theta) * r;
         seeds[idx] = pseudoRand(idx + 201);
         layers[idx] = 1.0;
-        sizes[idx] = 0.72 + pseudoRand(idx + 41) * 0.65;
+        sizes[idx] = 0.68 + pseudoRand(idx + 41) * 0.72;
         idx++;
         shellPlaced++;
       }
     }
 
+    // Atmospheric drifting dust & embers
     for (let i = 0; i < emberCount && idx < total; i++, idx++) {
       const theta = pseudoRand(idx * 1.3) * Math.PI * 2;
       const phi = Math.acos(2 * pseudoRand(idx * 2.1) - 1);
-      const r = 2.3 + pseudoRand(idx * 3.7) * 1.5;
+      const r = 2.25 + pseudoRand(idx * 3.7) * 1.8;
       positions[idx * 3] = Math.sin(phi) * Math.cos(theta) * r;
       positions[idx * 3 + 1] = Math.cos(phi) * r;
       positions[idx * 3 + 2] = Math.sin(phi) * Math.sin(theta) * r;
       seeds[idx] = pseudoRand(idx + 55);
       layers[idx] = 2.0;
-      sizes[idx] = 1.1 + pseudoRand(idx + 77) * 1.7;
+      sizes[idx] = 0.95 + pseudoRand(idx + 77) * 1.8;
     }
 
     const sGeo = new THREE.BufferGeometry();
@@ -279,6 +333,7 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
         uPixelRatio: { value: Math.min(gl.getPixelRatio(), 2) },
         uPointer: { value: new THREE.Vector2(0, 0) },
         uMorph: { value: 0 },
+        uIntro: { value: 0 },
         uIsSky: { value: isSky ? 1.0 : 0.0 },
       },
       transparent: true,
@@ -286,14 +341,15 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
       blending: isSky ? THREE.NormalBlending : THREE.AdditiveBlending,
     });
 
-    const rGeo1 = new THREE.PlaneGeometry(9.2, 2.4, 72, 24);
+    const rGeo1 = new THREE.PlaneGeometry(9.4, 2.5, 72, 24);
     const rMat1 = new THREE.ShaderMaterial({
       vertexShader: RIBBON_VERTEX_SHADER,
       fragmentShader: RIBBON_FRAGMENT_SHADER,
       uniforms: {
         uTime: { value: 0 },
-        uOpacity: { value: isSky ? 0.88 : 0.92 },
+        uOpacity: { value: isSky ? 0.42 : 0.56 },
         uIsSky: { value: isSky ? 1.0 : 0.0 },
+        uWarm: { value: 0.0 },
       },
       transparent: true,
       side: THREE.DoubleSide,
@@ -301,14 +357,15 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
       blending: isSky ? THREE.NormalBlending : THREE.AdditiveBlending,
     });
 
-    const rGeo2 = new THREE.PlaneGeometry(8.4, 2.1, 64, 20);
+    const rGeo2 = new THREE.PlaneGeometry(8.2, 2.0, 64, 20);
     const rMat2 = new THREE.ShaderMaterial({
       vertexShader: RIBBON_VERTEX_SHADER,
       fragmentShader: RIBBON_FRAGMENT_SHADER,
       uniforms: {
         uTime: { value: 1.8 },
-        uOpacity: { value: isSky ? 0.72 : 0.7 },
+        uOpacity: { value: isSky ? 0.28 : 0.42 },
         uIsSky: { value: isSky ? 1.0 : 0.0 },
+        uWarm: { value: 1.0 },
       },
       transparent: true,
       side: THREE.DoubleSide,
@@ -316,38 +373,38 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
       blending: isSky ? THREE.NormalBlending : THREE.AdditiveBlending,
     });
 
-    const starCount = isMobile ? 320 : 720;
+    const starCount = isMobile ? 280 : 680;
     const starPos = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
-      starPos[i * 3] = (pseudoRand(i * 3.1 + 11) - 0.5) * 18;
-      starPos[i * 3 + 1] = (pseudoRand(i * 5.7 + 23) - 0.5) * 12;
+      starPos[i * 3] = (pseudoRand(i * 3.1 + 11) - 0.5) * 19;
+      starPos[i * 3 + 1] = (pseudoRand(i * 5.7 + 23) - 0.5) * 13;
       starPos[i * 3 + 2] = -2 - pseudoRand(i * 7.3 + 47) * 10;
     }
     const stGeo = new THREE.BufferGeometry();
     stGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
     const stMat = new THREE.PointsMaterial({
-      color: new THREE.Color(isSky ? "#0369A1" : "#D4D4D8"),
-      size: isSky ? 0.072 : 0.042,
+      color: new THREE.Color(isSky ? "#0284C7" : "#BAE6FD"),
+      size: isSky ? 0.064 : 0.044,
       transparent: true,
-      opacity: isSky ? 0.65 : 0.52,
+      opacity: isSky ? 0.42 : 0.55,
       depthWrite: false,
       blending: isSky ? THREE.NormalBlending : THREE.AdditiveBlending,
     });
 
-    const rg1 = new THREE.TorusGeometry(2.85, 0.013, 10, 140);
+    const rg1 = new THREE.TorusGeometry(2.92, 0.011, 10, 140);
     const rm1 = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(isSky ? "#0284C7" : "#FFFFFF"),
+      color: new THREE.Color(isSky ? "#0284C7" : "#38BDF8"),
       transparent: true,
-      opacity: isSky ? 0.58 : 0.42,
+      opacity: isSky ? 0.36 : 0.36,
       blending: isSky ? THREE.NormalBlending : THREE.AdditiveBlending,
       depthWrite: false,
     });
 
-    const rg2 = new THREE.TorusGeometry(3.25, 0.009, 10, 140);
+    const rg2 = new THREE.TorusGeometry(3.32, 0.008, 10, 140);
     const rm2 = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(isSky ? "#0EA5E9" : "#FFFFFF"),
+      color: new THREE.Color(isSky ? "#D4A14A" : "#F5B942"),
       transparent: true,
-      opacity: isSky ? 0.46 : 0.3,
+      opacity: isSky ? 0.32 : 0.28,
       blending: isSky ? THREE.NormalBlending : THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -403,6 +460,9 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
     const t = state.clock.getElapsedTime();
     const scrollProgress = scrollRef.current;
 
+    // Smooth cinematic dispersion -> reformation entrance over ~1.4s
+    introRef.current = THREE.MathUtils.lerp(introRef.current, 1.0, dt * 2.1);
+    sphereMat.uniforms.uIntro.value = introRef.current;
     sphereMat.uniforms.uTime.value = t;
     pointerTargetRef.current.set(pointerRef.current.x, pointerRef.current.y);
     sphereMat.uniforms.uPointer.value.lerp(pointerTargetRef.current, 0.06);
@@ -416,27 +476,27 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
     ribbonMat2.uniforms.uTime.value = t + 2.4;
 
     if (groupRef.current) {
-      const targetRotY = t * 0.14 + pointerRef.current.x * 0.36;
+      const targetRotY = t * 0.12 + pointerRef.current.x * 0.34;
       const targetRotX =
-        Math.sin(t * 0.24) * 0.08 - pointerRef.current.y * 0.22 + scrollProgress * 0.32;
-      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, dt * 2.5);
-      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, dt * 2.5);
-      const targetScale = 1 - Math.min(scrollProgress * 0.2, 0.2);
+        Math.sin(t * 0.22) * 0.07 - pointerRef.current.y * 0.2 + scrollProgress * 0.28;
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, dt * 2.4);
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, dt * 2.4);
+      const targetScale = 1 - Math.min(scrollProgress * 0.18, 0.18);
       groupRef.current.scale.setScalar(
         THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, dt * 3)
       );
       groupRef.current.position.y = THREE.MathUtils.lerp(
         groupRef.current.position.y,
-        scrollProgress * 0.65,
+        scrollProgress * 0.55,
         dt * 3
       );
     }
 
-    if (ring1Ref.current) ring1Ref.current.rotation.z += dt * 0.08;
-    if (ring2Ref.current) ring2Ref.current.rotation.z -= dt * 0.055;
+    if (ring1Ref.current) ring1Ref.current.rotation.z += dt * 0.07;
+    if (ring2Ref.current) ring2Ref.current.rotation.z -= dt * 0.05;
     if (starsRef.current) {
-      starsRef.current.rotation.y = t * 0.015 + pointerRef.current.x * 0.05;
-      starsRef.current.rotation.x = pointerRef.current.y * 0.04;
+      starsRef.current.rotation.y = t * 0.014 + pointerRef.current.x * 0.04;
+      starsRef.current.rotation.x = pointerRef.current.y * 0.03;
     }
   });
 
@@ -448,13 +508,13 @@ function OrganicSphereGroup({ isMobile, isSky, pointerRef, scrollRef }: Particle
         <mesh
           geometry={ribbonGeo1}
           material={ribbonMat1}
-          position={[0.1, -0.35, -0.9]}
+          position={[-0.35, -0.35, -0.95]}
           rotation={[0.42, 0.18, -0.36]}
         />
         <mesh
           geometry={ribbonGeo2}
           material={ribbonMat2}
-          position={[-0.25, 0.45, -1.25]}
+          position={[0.45, 0.42, -1.35]}
           rotation={[-0.48, -0.22, 0.44]}
         />
         <mesh
@@ -479,11 +539,13 @@ export function EmeraldParticleSphereCanvas({
   palette = "emerald",
 }: {
   className?: string;
-  palette?: "emerald" | "sky";
+  palette?: "emerald" | "sky" | "dark";
 }) {
   const isSky = palette === "sky";
   const [mode, setMode] = React.useState<"loading" | "webgl" | "fallback">("loading");
   const [isMobile, setIsMobile] = React.useState(false);
+  const [inView, setInView] = React.useState(true);
+  const wrapRef = React.useRef<HTMLDivElement>(null);
   const pointerRef = React.useRef({ x: 0, y: 0 });
   const scrollRef = React.useRef(0);
 
@@ -497,6 +559,7 @@ export function EmeraldParticleSphereCanvas({
     setMode("webgl");
 
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
       pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointerRef.current.y = -((e.clientY / window.innerHeight) * 2 - 1);
     };
@@ -512,6 +575,18 @@ export function EmeraldParticleSphereCanvas({
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
+
+  // Pause WebGL render loop completely when scrolled out of viewport
+  React.useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.01 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [mode]);
 
   if (mode !== "webgl") {
     return (
@@ -529,10 +604,11 @@ export function EmeraldParticleSphereCanvas({
         </div>
       }
     >
-      <div className={`pointer-events-none ${className}`} aria-hidden="true">
+      <div ref={wrapRef} className={`pointer-events-none ${className}`} aria-hidden="true">
         <Canvas
+          frameloop={inView ? "always" : "demand"}
           dpr={[1, isMobile ? 1.5 : 2]}
-          camera={{ position: [0, 0, isMobile ? 7.4 : 6.1], fov: 44, near: 0.1, far: 40 }}
+          camera={{ position: [0, 0, isMobile ? 8.2 : 7.1], fov: 44, near: 0.1, far: 40 }}
           onCreated={({ gl }) => {
             const onLost = (e: Event) => {
               e.preventDefault();

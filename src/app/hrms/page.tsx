@@ -106,7 +106,7 @@ export default async function HrmsOverviewPage() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0C2340] via-[#0369A1] to-[#0284C7] border border-[#0284C7]/25 dark:from-[#050506] dark:via-[#18181B] dark:to-[#008F54] dark:border-[#FFFFFF]/30 p-6 text-white shadow-card">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0C2340] via-[#0369A1] to-[#0284C7] border border-[#0284C7]/25 dark:from-[#050B18] dark:via-[#09152B] dark:to-[#0284C7] dark:border-[#38BDF8]/30 p-6 text-white shadow-card">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-[#BAE6FD] dark:text-[#D4D4D8]">
             Live Database Overview
@@ -189,7 +189,7 @@ export default async function HrmsOverviewPage() {
                     </div>
                     <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E0F2FE] dark:bg-[#232329]">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF] transition-all duration-500"
+                        className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#0284C7] dark:via-[#38BDF8] dark:to-[#F5B942] transition-all duration-500"
                         style={{ width: `${Math.max(6, pct)}%` }}
                       />
                     </div>

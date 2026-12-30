@@ -1,5 +1,6 @@
-import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
+import { describe, it, expect, beforeAll, beforeEach, afterAll, vi } from "vitest";
 import { NextRequest } from "next/server";
+import { RoleSlug, UserStatus } from "@prisma/client";
 
 const cookieJar = new Map<string, string>();
 vi.mock("next/headers", () => ({
@@ -42,6 +43,9 @@ const runId = `${Date.now()}-${Math.floor(Math.random() * 10000)}`;
 const contactEmailToClean: string[] = [];
 const trialEmailToClean: string[] = [];
 const orgIdsToClean: string[] = [];
+const authUserIdsToClean: string[] = [];
+let testAdminUser: { id: string; email: string; name: string };
+let testEmployeeUser: { id: string; email: string; name: string };
 
 function makeJsonReq(url: string, method: string, body?: unknown, ip = "10.99.0.1") {
   return new NextRequest(url, {
@@ -54,6 +58,55 @@ function makeJsonReq(url: string, method: string, body?: unknown, ip = "10.99.0.
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
 }
+
+beforeAll(async () => {
+  const adminRole = await prisma.role.upsert({
+    where: { slug: RoleSlug.SUPER_ADMIN },
+    update: {},
+    create: {
+      slug: RoleSlug.SUPER_ADMIN,
+      name: "Super Admin",
+      description: "Test fixture super admin role",
+      isSystem: true,
+    },
+  });
+  const employeeRole = await prisma.role.upsert({
+    where: { slug: RoleSlug.EMPLOYEE },
+    update: {},
+    create: {
+      slug: RoleSlug.EMPLOYEE,
+      name: "Employee",
+      description: "Test fixture employee role",
+      isSystem: true,
+    },
+  });
+
+  testAdminUser = await prisma.user.create({
+    data: {
+      email: `api-admin-${runId}@example.com`,
+      name: "API Test Super Admin",
+      passwordHash: "$2a$12$testfixturehashnotforlogin00000000000000000000000000",
+      status: UserStatus.ACTIVE,
+      emailVerifiedAt: new Date(),
+      roleId: adminRole.id,
+    },
+    select: { id: true, email: true, name: true },
+  });
+  authUserIdsToClean.push(testAdminUser.id);
+
+  testEmployeeUser = await prisma.user.create({
+    data: {
+      email: `api-emp-${runId}@example.com`,
+      name: "API Test Employee",
+      passwordHash: "$2a$12$testfixturehashnotforlogin00000000000000000000000000",
+      status: UserStatus.ACTIVE,
+      emailVerifiedAt: new Date(),
+      roleId: employeeRole.id,
+    },
+    select: { id: true, email: true, name: true },
+  });
+  authUserIdsToClean.push(testEmployeeUser.id);
+});
 
 beforeEach(() => {
   resetRateLimitStore();
@@ -70,6 +123,9 @@ afterAll(async () => {
     await prisma.trial.deleteMany({ where: { contactEmail: { in: trialEmailToClean } } });
     await prisma.registration.deleteMany({ where: { email: { in: trialEmailToClean } } });
     await prisma.user.deleteMany({ where: { email: { in: trialEmailToClean } } });
+  }
+  if (authUserIdsToClean.length > 0) {
+    await prisma.user.deleteMany({ where: { id: { in: authUserIdsToClean } } });
   }
   if (orgIdsToClean.length > 0) {
     await prisma.subscription.deleteMany({ where: { organizationId: { in: orgIdsToClean } } });
@@ -332,11 +388,23 @@ describe("Auth API Route Handlers", () => {
     expect(res.status).toBe(400);
   });
 
+  it("rejects synthetic session UUID not present in DB with 401", async () => {
+    const tok = await signSessionToken({
+      sub: "99999999-9999-9999-9999-999999999999",
+      email: "ghost-admin@example.com",
+      name: "Non-existent User",
+      role: "SUPER_ADMIN",
+      organizationId: null,
+    });
+    cookieJar.set(SESSION_COOKIE_NAME, tok);
+    expect((await adminOverviewGET()).status).toBe(401);
+  });
+
   it("denies non-admin EMPLOYEE from GET /api/admin/overview with 403", async () => {
     const tok = await signSessionToken({
-      sub: "22222222-2222-2222-2222-222222222222",
-      email: "emp@example.com",
-      name: "Employee",
+      sub: testEmployeeUser.id,
+      email: testEmployeeUser.email,
+      name: testEmployeeUser.name,
       role: "EMPLOYEE",
       organizationId: null,
     });
@@ -346,9 +414,9 @@ describe("Auth API Route Handlers", () => {
 
   it("allows SUPER_ADMIN to fetch GET /api/admin/overview and paginated audit logs", async () => {
     const tok = await signSessionToken({
-      sub: "11111111-1111-1111-1111-111111111111",
-      email: "admin@globalhr.local",
-      name: "Super Admin",
+      sub: testAdminUser.id,
+      email: testAdminUser.email,
+      name: testAdminUser.name,
       role: "SUPER_ADMIN",
       organizationId: null,
     });
@@ -372,9 +440,9 @@ describe("Auth API Route Handlers", () => {
 
   it("rejects malformed UUIDs with 400 across all admin PATCH handlers", async () => {
     const tok = await signSessionToken({
-      sub: "11111111-1111-1111-1111-111111111111",
-      email: "admin@globalhr.local",
-      name: "Super Admin",
+      sub: testAdminUser.id,
+      email: testAdminUser.email,
+      name: testAdminUser.name,
       role: "SUPER_ADMIN",
       organizationId: null,
     });

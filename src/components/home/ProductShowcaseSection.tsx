@@ -220,7 +220,7 @@ export function ProductShowcaseSection() {
             style={{ fontSize: "clamp(1.9rem, 3.8vw, 3.25rem)" }}
           >
             Built for every{" "}
-            <span className="bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#38BDF8] bg-clip-text text-transparent dark:from-[#D4D4D8] dark:via-[#FFFFFF] dark:to-[#FFFFFF]">
+            <span className="bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#38BDF8] bg-clip-text text-transparent dark:from-[#7DD3FC] dark:via-[#FFFFFF] dark:to-[#FDE68A]">
               people workflow.
             </span>
           </h2>
@@ -248,8 +248,8 @@ export function ProductShowcaseSection() {
                 className={cn(
                   "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 border",
                   active
-                    ? "border-[#0284C7] bg-[#0284C7] text-white shadow-[0_8px_22px_-6px_rgba(2,132,199,0.55)] dark:border-[#FFFFFF]/70 dark:bg-[#FFFFFF] dark:text-[#050506] dark:shadow-[0_0_26px_-6px_rgba(255,255,255,0.28)]"
-                    : "border-[#CFE4F7] bg-white/85 text-[#4A6580] hover:border-[#0284C7]/60 hover:text-[#0C2340] dark:border-[#27272A] dark:bg-[#121216]/80 dark:text-[#A1A1AA] dark:hover:border-[#FFFFFF]/50 dark:hover:text-white"
+                    ? "border-[#0284C7] bg-[#0284C7] text-white shadow-[0_8px_22px_-6px_rgba(2,132,199,0.55)] dark:border-[#38BDF8]/70 dark:bg-gradient-to-r dark:from-[#0EA5E9] dark:to-[#38BDF8] dark:text-[#04101E] dark:shadow-[0_0_26px_-6px_rgba(56,189,248,0.42)]"
+                    : "border-[#CFE4F7] bg-white/85 text-[#4A6580] hover:border-[#0284C7]/60 hover:text-[#0C2340] dark:border-[#27272A] dark:bg-[#121216]/80 dark:text-[#A1A1AA] dark:hover:border-[#38BDF8]/50 dark:hover:text-white"
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -272,10 +272,10 @@ export function ProductShowcaseSection() {
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="glass-emerald rounded-2xl p-6 sm:p-8"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] dark:border-[#FFFFFF]/40 dark:bg-[#18181B] dark:text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] dark:border-[#38BDF8]/35 dark:bg-[#0E1B2D] dark:text-[#38BDF8]">
                   <CurrentIcon className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] dark:text-white">
+                <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0284C7] dark:text-[#F5B942]">
                   {current.label}
                 </p>
                 <h3 className="mt-2 font-heading text-2xl font-bold text-[#0C2340] dark:text-white leading-snug">
@@ -355,7 +355,7 @@ export function ProductShowcaseSection() {
                         <p className="mt-1 font-heading text-lg sm:text-2xl font-bold text-[#0C2340] dark:text-white tabular-nums">
                           <AnimatedKpiValue raw={kpi.value} />
                         </p>
-                        <span className="mt-1 inline-block rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[10px] font-semibold text-[#0284C7] dark:bg-[#FFFFFF]/15 dark:text-white">
+                        <span className="mt-1 inline-block rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[10px] font-semibold text-[#0284C7] dark:bg-[#0EA5E9]/18 dark:text-[#7DD3FC]">
                           {kpi.delta}
                         </span>
                       </motion.div>
@@ -401,7 +401,11 @@ export function ProductShowcaseSection() {
                                 ease: [0.22, 1, 0.36, 1],
                               }}
                               style={{ transformOrigin: "bottom" }}
-                              className="relative w-full overflow-hidden rounded-t-md bg-gradient-to-t from-[#0369A1] via-[#0284C7] to-[#38BDF8] shadow-[0_6px_16px_-6px_rgba(2,132,199,0.5)] dark:from-[#18181B] dark:via-[#FFFFFF] dark:to-[#FFFFFF] dark:shadow-[0_0_18px_-4px_rgba(255,255,255,0.28)]"
+                              className={`relative w-full overflow-hidden rounded-t-md shadow-[0_6px_16px_-6px_rgba(2,132,199,0.5)] ${
+                                idx === current.bars.length - 1
+                                  ? "bg-gradient-to-t from-[#0369A1] via-[#0EA5E9] to-[#F5B942] dark:from-[#0369A1] dark:via-[#38BDF8] dark:to-[#FDE68A]"
+                                  : "bg-gradient-to-t from-[#0369A1] via-[#0284C7] to-[#38BDF8] dark:from-[#0C2340] dark:via-[#0284C7] dark:to-[#38BDF8]"
+                              }`}
                             >
                               <span
                                 aria-hidden="true"
@@ -445,7 +449,7 @@ export function ProductShowcaseSection() {
                               delay: 0.2 + idx * 0.08,
                               ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#FFFFFF] dark:to-[#FFFFFF]"
+                            className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] dark:from-[#0284C7] dark:via-[#38BDF8] dark:to-[#F5B942]"
                           />
                         </div>
                       </motion.div>

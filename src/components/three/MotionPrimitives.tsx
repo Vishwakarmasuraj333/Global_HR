@@ -6,7 +6,7 @@ import { useTheme } from "@/components/theme/ThemeProvider";
 import { cn } from "@/lib/utils";
 
 /**
- * Interactive 3D perspective card with cursor-tracked tilt and emerald specular glow.
+ * Interactive 3D perspective card with cursor-tracked tilt and blue/gold specular glow.
  */
 export function TiltCard3D({
   children,
@@ -60,14 +60,14 @@ export function TiltCard3D({
           className
         )}
       >
-        {/* Dynamic theme-aware radial spotlight following pointer (Sky in Light, Emerald in Dark) */}
+        {/* Dynamic theme-aware radial spotlight following pointer */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
             opacity: spot.active ? 1 : 0,
             background: isDark
-              ? `radial-gradient(380px circle at ${spot.x}% ${spot.y}%, rgba(255, 255, 255, 0.14), rgba(212, 212, 216, 0.05) 42%, transparent 72%)`
+              ? `radial-gradient(380px circle at ${spot.x}% ${spot.y}%, rgba(56, 189, 248, 0.16), rgba(245, 185, 66, 0.06) 44%, transparent 72%)`
               : `radial-gradient(380px circle at ${spot.x}% ${spot.y}%, rgba(14, 165, 233, 0.18), rgba(56, 189, 248, 0.08) 42%, transparent 72%)`,
           }}
         />
@@ -121,7 +121,7 @@ export function MagneticWrap({
 }
 
 /**
- * Vertical cinematic emerald scan beam (inspired by reference video 13.4s).
+ * Vertical cinematic blue-gold light scan beam.
  */
 export function EmeraldScanBeam({ className }: { className?: string }) {
   return (
@@ -132,8 +132,8 @@ export function EmeraldScanBeam({ className }: { className?: string }) {
         className
       )}
     >
-      <div className="animate-scan-beam absolute inset-x-1/2 top-0 h-full w-[3px] -translate-x-1/2 bg-gradient-to-b from-transparent via-[#FFFFFF] to-transparent opacity-70 shadow-[0_0_28px_8px_rgba(255,255,255,0.45)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.18)_0%,rgba(24,24,27,0.08)_42%,transparent_72%)]" />
+      <div className="animate-scan-beam absolute inset-x-1/2 top-0 h-full w-[3px] -translate-x-1/2 bg-gradient-to-b from-transparent via-[#38BDF8] to-transparent opacity-70 shadow-[0_0_28px_8px_rgba(56,189,248,0.35)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(14,165,233,0.16)_0%,rgba(245,185,66,0.06)_44%,transparent_72%)]" />
     </div>
   );
 }

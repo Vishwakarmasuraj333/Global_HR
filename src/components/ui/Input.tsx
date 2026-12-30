@@ -27,7 +27,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             htmlFor={inputId}
             className={cn(
               "block text-xs font-semibold mb-1.5",
-              theme === "dark" ? "text-[#A1A1AA]" : "text-[#546B5E] dark:text-[#A1A1AA]"
+              theme === "dark" ? "text-[#A1A1AA]" : "text-[#4A6580] dark:text-[#A1A1AA]"
             )}
           >
             {label}
@@ -43,8 +43,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               "w-full h-11 px-3.5 text-sm rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2",
               isPassword && "pr-11",
               theme === "dark"
-                ? "bg-[#0D0D10]/80 border border-[#27272A] text-white placeholder:text-[#6B8777] focus:border-[#FFFFFF] focus:ring-[#FFFFFF]/35"
-                : "bg-white border border-[#D8E5DD] text-[#0E0E12] placeholder:text-slate-400 focus:border-[#FFFFFF] focus:ring-[#FFFFFF]/25 dark:bg-[#0D0D10] dark:border-[#27272A] dark:text-white dark:placeholder:text-[#6B8777]",
+                ? "bg-[#0D0D10]/85 border border-[#27272A] text-white placeholder:text-[#71717A] focus:border-[#38BDF8] focus:ring-[#38BDF8]/30"
+                : "bg-white border border-[#CFE4F7] text-[#0C2340] placeholder:text-slate-400 focus:border-[#0284C7] focus:ring-[#0284C7]/25 dark:bg-[#0D0D10] dark:border-[#27272A] dark:text-white dark:placeholder:text-[#71717A] dark:focus:border-[#38BDF8] dark:focus:ring-[#38BDF8]/25",
               error && "border-red-500 focus:border-red-500 focus:ring-red-200",
               className
             )}
@@ -58,7 +58,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               aria-pressed={showPassword}
               title={showPassword ? "Hide password" : "Show password"}
               className={cn(
-                "absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]",
+                "absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8]",
                 theme === "dark"
                   ? "text-[#A1A1AA] hover:bg-white/10 hover:text-white"
                   : "text-slate-500 hover:bg-slate-100 hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#232329] dark:hover:text-white"
